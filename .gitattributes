@@ -1,0 +1,10 @@
+# Checksummed release files and shell scripts keep LF bytes under core.autocrlf.
+* text=auto eol=lf
+
+# Raw MIME bytes and serialized experiment artifacts must survive checkout intact.
+*.eml -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+*.pkl -text
+*.npz -text
+
+# Two trailing spaces are meaningful Markdown line breaks.
+*.md whitespace=-blank-at-eol

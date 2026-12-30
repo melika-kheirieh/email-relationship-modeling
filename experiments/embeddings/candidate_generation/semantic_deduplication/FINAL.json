@@ -1,0 +1,179 @@
+{
+  "experiment": "semantic_deduplication_v1",
+  "status": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+  "source_main_sha": "63ca04a5a11a394827f86055ab14204bf88d5f1e",
+  "canonical_result": "development_results.json",
+  "development_gate": "FAILED",
+  "development_gate_detail": {
+    "recall_at_1_floor_met": false,
+    "recall_at_3_floor_met": false,
+    "mrr_floor_met": true,
+    "pairwise_preference_floor_met": true,
+    "semantic_win_breadth_gate_failed": true,
+    "genuine_semantic_wins": 1,
+    "winning_categories": [
+      "vocabulary_shift_duplicate"
+    ],
+    "min_genuine_semantic_wins_required": 3,
+    "min_hard_categories_required": 2,
+    "hard_categories_with_wins": 1,
+    "catastrophic_lexical_duplicate_regression": false,
+    "dangerous_top1_rate_qwen": 1.0,
+    "dangerous_top1_rate_max_required": 0.3333333333333333,
+    "repeated_material_confusion": true,
+    "repeated_material_failure_patterns": {
+      "instance_number": 2,
+      "percentage": 2
+    },
+    "verdict": "DO_NOT_OPEN_FINAL"
+  },
+  "final_status": "SEALED_UNOPENED",
+  "final_scored": false,
+  "final_rankings_inspected": false,
+  "production_integration_authorised": false,
+  "canonical_representation_contract": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "instruction": "Represent this professional knowledge record for identifying another record that describes the same underlying event, decision, commitment, or fact.",
+    "instruction_sha256": "64c6fa496e3a8af60fb63cd3f5488cc8df96fc61308b3ad04ac6a8493fd8d051",
+    "query_format": "Instruct: {instruction}\\nQuery:{text}",
+    "document_format": "raw_text_no_prefix",
+    "device": "cpu",
+    "pooling": "last_token",
+    "normalization": "l2",
+    "padding": "left",
+    "max_input_length": 8192,
+    "truncation_policy": "reject_overlength",
+    "trust_remote_code": false,
+    "cache_namespace": "semantic_deduplication_v1"
+  },
+  "canonical_dev_metrics": {
+    "bm25": {
+      "recall_at_1": 0.333,
+      "recall_at_3": 0.778,
+      "recall_at_5": 0.889,
+      "mrr": 0.533,
+      "ndcg_at_3": 0.57,
+      "ndcg_at_5": 0.613,
+      "pairwise_preference_accuracy": 0.772
+    },
+    "qwen": {
+      "recall_at_1": 0.556,
+      "recall_at_3": 0.889,
+      "recall_at_5": 1.0,
+      "mrr": 0.75,
+      "ndcg_at_3": 0.766,
+      "ndcg_at_5": 0.814,
+      "pairwise_preference_accuracy": 0.938
+    },
+    "rrf": {
+      "recall_at_1": 0.556,
+      "recall_at_3": 0.778,
+      "recall_at_5": 0.889,
+      "mrr": 0.713,
+      "ndcg_at_3": 0.696,
+      "ndcg_at_5": 0.744,
+      "pairwise_preference_accuracy": 0.877
+    }
+  },
+  "deltas": {
+    "qwen_minus_bm25_mrr": 0.217,
+    "qwen_minus_bm25_recall_at_1": 0.222,
+    "qwen_minus_bm25_pairwise_preference": 0.167
+  },
+  "bootstrap_95_ci": {
+    "qwen_minus_bm25_mrr": {
+      "low": 0.074,
+      "high": 0.378
+    },
+    "qwen_minus_bm25_recall_at_1": {
+      "low": 0.0,
+      "high": 0.556
+    },
+    "qwen_minus_bm25_pairwise_preference": {
+      "low": 0.056,
+      "high": 0.34
+    }
+  },
+  "genuine_semantic_wins": 1,
+  "winning_families": [
+    {
+      "family_id": "SDDEV03",
+      "query_id": "QDDEV03",
+      "category": "vocabulary_shift_duplicate",
+      "bm25_first_duplicate_rank": 10,
+      "qwen_first_duplicate_rank": 2
+    }
+  ],
+  "winning_categories": [
+    "vocabulary_shift_duplicate"
+  ],
+  "dangerous_top1_rate": {
+    "bm25": "3/3",
+    "qwen": "3/3",
+    "rrf": "3/3"
+  },
+  "material_instance_failures": [
+    {
+      "family_id": "SDDEV02",
+      "category": "paraphrase_duplicate",
+      "material_conflict": "deadline"
+    },
+    {
+      "family_id": "SDDEV03",
+      "category": "vocabulary_shift_duplicate",
+      "material_conflict": "instance_number"
+    },
+    {
+      "family_id": "SDDEV06",
+      "category": "detail_asymmetry_duplicate",
+      "material_conflict": "quantity"
+    },
+    {
+      "family_id": "SDDEV09",
+      "category": "same_decision_type_wrong_instance",
+      "material_conflict": "percentage"
+    }
+  ],
+  "failure_modes": [
+    {
+      "family_id": "SDDEV02",
+      "category": "paraphrase_duplicate",
+      "note": "ALL_FAIL; Qwen top-1 is a deadline-distinct near duplicate"
+    },
+    {
+      "family_id": "SDDEV03",
+      "category": "vocabulary_shift_duplicate",
+      "note": "genuine win recovers gold to rank 2, but a same-type wrong instance remains top-1"
+    },
+    {
+      "family_id": "SDDEV06",
+      "category": "detail_asymmetry_duplicate",
+      "note": "quantity-distinct reprint outranks the duplicate"
+    },
+    {
+      "family_id": "SDDEV09",
+      "category": "same_decision_type_wrong_instance",
+      "note": "15% markdown outranks the 25% gold duplicate"
+    }
+  ],
+  "conclusion": "Within deterministic scope-constrained duplicate-candidate pools, Qwen showed meaningful semantic signal and materially improved several MATCH-family aggregate metrics over BM25, including MRR and pairwise duplicate-vs-distinct preference. However, the preregistered development gate was not met: Qwen produced only one genuine semantic win, failed the NO-MATCH dangerous-top-1 safety requirement, and showed repeated material-instance confusion involving dates, quantities, percentages, and repeated-event identity. The experiment therefore does not justify opening the sealed final set or integrating embedding-based deduplication.",
+  "does_not_claim": [
+    "embeddings do not work",
+    "semantic deduplication is disproven",
+    "Qwen is generally worse than BM25",
+    "production merge or trusted identity is justified"
+  ],
+  "dataset_hashes": {
+    "records": "af2274a65b3b4eca94fb05fd56dc907fe14d43ed1228de7e22744112a177da78",
+    "development": "91aead46371d923adde904cdaef7db86701b43db4a11cc7e35b9e57c8b060db0",
+    "final": "2db33eb69b6ab0f87ac57d24d9b8916e5225756a17461e735f5e5b4000a26609",
+    "labels": "91d8464cbc1e519bcb92f86e826fcd6a3e8dbaf7f61aca69950bb9ca1b769bae",
+    "candidate_pools": "4f96e03b4b4e0ad4054ceaecff95335df03e9e946021ba618780d4ff9d5630a6",
+    "families": "91973e4d7ef97a18f8e02e76dbdaff9ee02727d9f7034b1a578898095d09fa9e",
+    "pool_rule": "bc6b7c7638d9da874645b2ee65fe6f5100e79015a04ab3f488b70df71b0c77c7",
+    "config": "5a9861e15d72cfe4fa56ed124b4a2d9545e9709618d13e363b1d7173ebda7228",
+    "freeze_payload": "2bd39b8727be5cb2b135d27ec2aba0fd9202472e2125ecebe8dfcde37cdac9b7"
+  }
+}

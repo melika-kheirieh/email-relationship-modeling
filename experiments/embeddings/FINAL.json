@@ -1,0 +1,79 @@
+{
+  "program": "embedding_evaluation",
+  "program_status": "CLOSED_NO_INTEGRATION",
+  "semantic_decision": {
+    "status": "CLOSED_NO_INTEGRATION",
+    "canonical_closeout": "semantic_decision/FINAL.json",
+    "canonical_closeout_sha256": "1109f3009e6da1f545502c1df5df74a4af536818afd43716dfa0eaba3f3f678d",
+    "prototype_margin": {
+      "historical_version": "v1",
+      "decision": "REJECT",
+      "representation_conclusion": "INCONCLUSIVE"
+    },
+    "encoder_comparison": {
+      "historical_version": "v2",
+      "e5_small": "DROP",
+      "e5_base": "DROP",
+      "qwen3_06b": "DROP",
+      "model_screen_status": "OPENED_AND_SCORED_ONCE"
+    },
+    "linear_probe": {
+      "historical_version": "v3",
+      "development_status": "READY_FOR_CONFIRMATION",
+      "confirmation_status": "OPENED_AND_SCORED_ONCE",
+      "final_decision": "REJECT"
+    }
+  },
+  "candidate_generation": {
+    "status": "CLOSED_NO_INTEGRATION",
+    "evidence_retrieval": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+    "semantic_linking": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+    "semantic_deduplication": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+    "further_experiments_planned": false
+  },
+  "hybrid_verification": {
+    "status": "CLOSED_NO_INTEGRATION",
+    "verified_semantic_deduplication": {
+      "status": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+      "decision": "REJECT_HYBRID",
+      "final_status": "SEALED_UNOPENED",
+      "final_opened": false,
+      "canonical_closeout": "hybrid/verified_semantic_deduplication/FINAL.json",
+      "canonical_closeout_sha256": "dc640c837a9fc2827e7893b1ede5388e1b2c4aabb3823a1f030799a025741a8e"
+    },
+    "graph_identity_verified_retrieval": {
+      "status": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+      "decision": "REJECT_GRAPH_IDENTITY_HYBRID",
+      "final_status": "SEALED_UNOPENED",
+      "final_opened": false,
+      "canonical_closeout": "hybrid/graph_identity_verified_retrieval/FINAL.json",
+      "canonical_closeout_sha256": "83f7f903eced715d5316523a38338a6436fa9722e47242f767f7279f2951b722"
+    },
+    "further_experiments_planned": false
+  },
+  "production_changed": false,
+  "canonical_documents": {
+    "program_synthesis": "docs/embeddings/FINAL.md",
+    "semantic_decision_synthesis": "docs/embeddings/semantic_decision/FINAL.md",
+    "portability": "docs/embeddings/PORTABILITY.md",
+    "prototype_margin": "docs/embeddings/semantic_decision/01_prototype_margin/EXPERIMENT.md",
+    "encoder_comparison": "docs/embeddings/semantic_decision/02_encoder_comparison/PHASE_C.md",
+    "linear_probe": "docs/embeddings/semantic_decision/03_linear_probe/FINAL.md",
+    "evidence_retrieval": "docs/embeddings/candidate_generation/evidence_retrieval/FINAL.md",
+    "semantic_linking": "docs/embeddings/candidate_generation/semantic_linking/FINAL.md",
+    "semantic_deduplication": "docs/embeddings/candidate_generation/semantic_deduplication/FINAL.md",
+    "hybrid_verified_semantic_deduplication": "docs/embeddings/hybrid/verified_semantic_deduplication/FINAL.md",
+    "hybrid_graph_identity_verified_retrieval": "docs/embeddings/hybrid/graph_identity_verified_retrieval/FINAL.md"
+  },
+  "canonical_seals": {
+    "historical_semantic_decision_final_json_sha256": "1109f3009e6da1f545502c1df5df74a4af536818afd43716dfa0eaba3f3f678d",
+    "v3_pre_fit_config_hash": "91e133a6178ad5dcf7be3bb975227bccfb117f471a1240d535166bf54c08a33c",
+    "v3_development_fit_seal_sha256": "c2252fcf4583929bfb826466f6efce22a34d01d3386623a571998e3d9f0ba0db",
+    "v3_final_candidate_seal_sha256": "9bd9a63fb378a2cb3c5298c56ab238187d9a6f5f6e924abb10a6adf9394da3cd",
+    "v3_confirmation_seal_sha256": "c2b43faca26ee924cb2e4d09091fe006f464b773d9b00e5ecf3e473b52ebec2b",
+    "v3_confirmation_data_sha256": "f316f96c8a7e49b1339e2cdfdbe914562da75e17daaf20ab938ae70f79131457",
+    "hybrid_verified_semantic_deduplication_final_json_sha256": "dc640c837a9fc2827e7893b1ede5388e1b2c4aabb3823a1f030799a025741a8e",
+    "hybrid_graph_identity_verified_retrieval_final_json_sha256": "83f7f903eced715d5316523a38338a6436fa9722e47242f767f7279f2951b722",
+    "hybrid_graph_identity_verified_retrieval_final_md_sha256": "c39ec5a03ad7ae2e425d74bd7909458fcd4ca123546359919a65115accd784e0"
+  }
+}

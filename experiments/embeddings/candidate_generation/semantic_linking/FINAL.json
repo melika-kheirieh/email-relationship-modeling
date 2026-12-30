@@ -1,0 +1,148 @@
+{
+  "experiment": "semantic_linking_v1",
+  "status": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+  "source_main_sha": "4ed06ae437967d4e1f52af2ea97f9fe00b2302d1",
+  "canonical_result": "development_results.json",
+  "development_gate": "FAILED",
+  "development_gate_detail": {
+    "recall_at_1_floor_met": true,
+    "recall_at_3_floor_met": true,
+    "mrr_floor_met": true,
+    "semantic_win_breadth_gate_failed": true,
+    "genuine_semantic_wins": 2,
+    "winning_categories": [
+      "same_project_wrong_decision",
+      "temporally_close_events"
+    ],
+    "min_genuine_semantic_wins_required": 3,
+    "min_hard_categories_required": 2,
+    "hard_categories_with_wins": 2,
+    "catastrophic_lexical_easy_regression": false,
+    "repeated_same_entity_wrong_event_false_linking": false,
+    "verdict": "DO_NOT_OPEN_FINAL"
+  },
+  "final_status": "SEALED_UNOPENED",
+  "final_scored": false,
+  "final_rankings_inspected": false,
+  "production_integration_authorised": false,
+  "canonical_representation_contract": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "instruction": "Represent this professional email reference for identifying the prior event, decision, or commitment it refers to.",
+    "instruction_sha256": "65073ff00f069332997c9b676e24b9623e9c4605f761a662274f8c820da7d2fb",
+    "query_format": "Instruct: {instruction}\\nQuery:{text}",
+    "document_format": "raw_text_no_prefix",
+    "device": "cpu",
+    "pooling": "last_token",
+    "normalization": "l2",
+    "padding": "left",
+    "max_input_length": 8192,
+    "truncation_policy": "reject_overlength",
+    "trust_remote_code": false,
+    "cache_namespace": "semantic_linking_v1"
+  },
+  "canonical_dev_metrics": {
+    "bm25": {
+      "recall_at_1": 0.542,
+      "recall_at_3": 0.833,
+      "recall_at_5": 0.917,
+      "mrr": 0.741,
+      "ndcg_at_3": 0.741,
+      "ndcg_at_5": 0.777,
+      "hard_negative_above_all_relevant_rate": 0.167
+    },
+    "qwen": {
+      "recall_at_1": 0.625,
+      "recall_at_3": 0.917,
+      "recall_at_5": 1.0,
+      "mrr": 0.812,
+      "ndcg_at_3": 0.824,
+      "ndcg_at_5": 0.86,
+      "hard_negative_above_all_relevant_rate": 0.333
+    },
+    "rrf": {
+      "recall_at_1": 0.625,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.806,
+      "ndcg_at_3": 0.855,
+      "ndcg_at_5": 0.855,
+      "hard_negative_above_all_relevant_rate": 0.333
+    }
+  },
+  "deltas": {
+    "qwen_minus_bm25_mrr": 0.071,
+    "qwen_minus_bm25_recall_at_1": 0.083
+  },
+  "bootstrap_95_ci": {
+    "qwen_minus_bm25_mrr": {
+      "low": -0.042,
+      "high": 0.235
+    },
+    "qwen_minus_bm25_recall_at_1": {
+      "low": 0.0,
+      "high": 0.25
+    }
+  },
+  "genuine_semantic_wins": 2,
+  "winning_families": [
+    {
+      "family_id": "SLDEV07",
+      "query_id": "QDEV07",
+      "category": "same_project_wrong_decision",
+      "bm25_first_relevant_rank": 7,
+      "qwen_first_relevant_rank": 1
+    },
+    {
+      "family_id": "SLDEV11",
+      "query_id": "QDEV11",
+      "category": "temporally_close_events",
+      "bm25_first_relevant_rank": 4,
+      "qwen_first_relevant_rank": 2
+    }
+  ],
+  "winning_categories": [
+    "same_project_wrong_decision",
+    "temporally_close_events"
+  ],
+  "failure_modes": [
+    {
+      "family_id": "SLDEV03",
+      "category": "indirect_reference",
+      "note": "Qwen top-1 hard negative"
+    },
+    {
+      "family_id": "SLDEV04",
+      "category": "sparse_reference",
+      "note": "Qwen rank 4 vs BM25 rank 2"
+    },
+    {
+      "family_id": "SLDEV10",
+      "category": "numerical_attribute_hard_negative",
+      "note": "wrong 6% instance ranks above gold 5.5%"
+    },
+    {
+      "family_id": "SLDEV11",
+      "category": "temporally_close_events",
+      "note": "Qwen improves materially but still ranks a nearby outage first"
+    }
+  ],
+  "conclusion": "Within deterministic context-constrained candidate pools, Qwen semantic ranking showed meaningful aggregate improvement over BM25 and produced two genuine semantic wins across two hard categories. However, the preregistered development gate required at least three genuine semantic wins, and the development evidence also showed hard-negative and reference-resolution failure modes. The experiment therefore does not justify opening the sealed final set.",
+  "does_not_claim": [
+    "embeddings do not work",
+    "semantic linking is disproven",
+    "Qwen is generally worse than BM25",
+    "production linking is justified"
+  ],
+  "dataset_hashes": {
+    "events": "037535c4357dbe9f53fba3524c0d98362ac35360889c8ce2d6f8e4068be9759b",
+    "development": "dd38e036f3629e79b96752e6cade6b74c6c31338c7bd58fad8b9a24c66d43099",
+    "final": "cdec5da9fc9fe30035edffd698de8b4dfced3e6b6633e14dd67a9f373aba8650",
+    "relevance": "35e7f2924d68cd74375f15d697f570b70aa217a63bb6772d1083330529aba269",
+    "candidate_pools": "2eb0eae7e4a66b2396e80e8bd2a2f8d858738a67cb6420d3b75d6efe449c9018",
+    "families": "9f4c74b72e7978683dc531a1ff5ba8d9e0dae7766125e8bdacd9713c4935a61c",
+    "deterministic_pool_rule": "046c4d0b3e81d12bd056217596a0b3f4f5940d3032169c5478105f210d6411f4",
+    "config": "6387c1aacefb7432b8346b7b0450754b8f7959a0908dfd030ae899da90720eaf"
+  }
+}

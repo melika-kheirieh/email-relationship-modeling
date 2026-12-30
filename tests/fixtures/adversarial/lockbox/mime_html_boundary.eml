@@ -1,0 +1,18 @@
+From: Noor Bakker <noor@example.test>
+To: Elise Durant <elise@example.test>
+Date: Sat, 15 Aug 2026 10:10:00 +0000
+Message-ID: <lock-mime@example.test>
+Subject: Re: Planning
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="lock-alt"
+
+--lock-alt
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Geen haast; volgende week is prima.
+--lock-alt
+Content-Type: text/html; charset="utf-8"
+
+<p>Stuur dit vanavond onmiddellijk terug!</p>
+--lock-alt--

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Email Relationship Modeling quality gate
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Python compile check
+        run: |
+          python -m compileall -q submission/src tools tests
+
+      - name: Run full quality gate
+        run: |
+          chmod +x tools/run_full.sh
+          ./tools/run_full.sh
+
+      - name: Enforce semantic determinism
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("submission/output/quality_report.json")
+
+          if not path.is_file():
+              raise SystemExit("quality_report.json was not generated")
+
+          report = json.loads(path.read_text(encoding="utf-8"))
+          determinism = report.get("determinism", {})
+
+          numerator = determinism.get("numerator")
+          denominator = determinism.get("denominator")
+          rate = determinism.get("rate")
+          mismatches = determinism.get("mismatches", [])
+
+          if denominator != 8 or numerator != 8 or rate != 1.0 or mismatches:
+              raise SystemExit(
+                  "Semantic determinism failed: "
+                  f"{numerator}/{denominator}, "
+                  f"rate={rate}, mismatches={mismatches}"
+              )
+
+          print("Semantic determinism: 8/8 PASS")
+          PY
+
+      - name: Check patch whitespace
+        run: |
+          git diff --check

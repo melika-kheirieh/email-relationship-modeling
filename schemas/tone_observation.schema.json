@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tone observation",
+  "type": "object",
+  "required": [
+    "message_id",
+    "org_id",
+    "workspace_id",
+    "from_party_id",
+    "to_party_ids",
+    "tone",
+    "acts",
+    "verdict",
+    "confidence",
+    "evidence",
+    "provenance",
+    "language"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_"
+    },
+    "from_party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_party_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "tone": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "formality",
+            "warmth",
+            "directness",
+            "urgency",
+            "deference"
+          ],
+          "properties": {
+            "formality": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "warmth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "directness": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "urgency": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "deference": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "acts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "REQUEST",
+          "ESCALATION",
+          "APOLOGY",
+          "APPROVAL",
+          "COMPLAINT",
+          "FYI",
+          "SOCIAL"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "verdict": {
+      "enum": [
+        "SCORED",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "part_ref",
+          "span_start",
+          "span_end",
+          "quote"
+        ],
+        "properties": {
+          "part_ref": {
+            "type": "string"
+          },
+          "span_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "span_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quote": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_event_id",
+        "eml_sha256"
+      ],
+      "properties": {
+        "source_event_id": {
+          "type": "string",
+          "pattern": "^event_"
+        },
+        "eml_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "authored_text_sha256": {
+          "type": "string"
+        },
+        "model_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "language": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "INSUFFICIENT_EVIDENCE"
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tone": {
+            "type": "null"
+          },
+          "acts": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "SCORED"
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tone": {
+            "type": "object",
+            "required": [
+              "formality",
+              "warmth",
+              "directness",
+              "urgency",
+              "deference"
+            ],
+            "properties": {
+              "formality": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "warmth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "directness": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "urgency": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "deference": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "tone"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,609 @@
+{
+  "experiment_id": "embedding-v2",
+  "stage": "screening",
+  "baseline_commit": "63d8f3766d8d5616924fd6830c5eff87b0dc4dd6",
+  "created": "2026-08-31",
+  "label_authority": "docs/TONE_RUBRIC.md",
+  "labels_authored_before_any_semantic_prediction": true,
+  "v1_final_diagnostic_excluded": true,
+  "v1_final_diagnostic_path_must_not_be_read": "experiments/embeddings/semantic_decision/01_prototype_margin/data/final_diagnostic.jsonl",
+  "lockbox_excluded": true,
+  "public_calibration_excluded_from_fit": true,
+  "no_v2_final_confirmation_set": true,
+  "act_vocabulary": [
+    "REQUEST",
+    "ESCALATION",
+    "APOLOGY",
+    "APPROVAL",
+    "COMPLAINT",
+    "FYI",
+    "SOCIAL"
+  ],
+  "languages": [
+    "en",
+    "fr",
+    "nl"
+  ],
+  "data_roles": {
+    "prototype": {
+      "file": "prototype.jsonl",
+      "may": [
+        "serve as positive and near-negative semantic reference examples"
+      ],
+      "must_not": [
+        "be scored as independent evaluation examples",
+        "share a scenario family with development",
+        "include embedding-v1 final diagnostic families"
+      ]
+    },
+    "development": {
+      "file": "development.jsonl",
+      "may": [
+        "drive representation diagnostics, threshold selection, and screening decisions"
+      ],
+      "must_not": [
+        "be reported as confirmation-set generalisation",
+        "share a scenario family with prototype",
+        "include embedding-v1 final diagnostic families"
+      ]
+    }
+  },
+  "leakage_rules": {
+    "unit_of_separation": "scenario_family_id",
+    "rules": [
+      "A scenario family belongs to exactly one data role.",
+      "Translations and paraphrases of one root remain one independent family.",
+      "Language variants are not independent evidence.",
+      "embedding-v1 final diagnostic families (FD*) are historical evidence only and must not enter v2 fit or selection."
+    ]
+  },
+  "families": [
+    {
+      "family_id": "PF01_request_direct_assignment",
+      "role": "prototype",
+      "primary_act": "REQUEST",
+      "polarity": "positive",
+      "coverage_tags": [
+        "explicit_request",
+        "bare_imperative"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF02_request_polite_modal",
+      "role": "prototype",
+      "primary_act": "REQUEST",
+      "polarity": "positive",
+      "coverage_tags": [
+        "explicit_request",
+        "hedged_modal"
+      ],
+      "languages": [
+        "en",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF03_request_near_negative_offer_of_help",
+      "role": "prototype",
+      "primary_act": "REQUEST",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "offer_not_request",
+        "no_recipient_obligation"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF04_approval_signoff",
+      "role": "prototype",
+      "primary_act": "APPROVAL",
+      "polarity": "positive",
+      "coverage_tags": [
+        "unconditional_signoff"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF05_approval_near_negative_process_description",
+      "role": "prototype",
+      "primary_act": "APPROVAL",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "approval_requirement_mentioned_not_granted"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF06_fyi_notification",
+      "role": "prototype",
+      "primary_act": "FYI",
+      "polarity": "positive",
+      "coverage_tags": [
+        "status_notification",
+        "no_ask"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF07_apology_fault",
+      "role": "prototype",
+      "primary_act": "APOLOGY",
+      "polarity": "positive",
+      "coverage_tags": [
+        "substantive_fault",
+        "no_performative_verb"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF08_complaint_recipient_service",
+      "role": "prototype",
+      "primary_act": "COMPLAINT",
+      "polarity": "positive",
+      "coverage_tags": [
+        "recipient_directed_service_complaint"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF09_escalation_audience_raise",
+      "role": "prototype",
+      "primary_act": "ESCALATION",
+      "polarity": "positive",
+      "coverage_tags": [
+        "superior_copied_in"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF10_social_personal_news",
+      "role": "prototype",
+      "primary_act": "SOCIAL",
+      "polarity": "positive",
+      "coverage_tags": [
+        "personal_news",
+        "personal_interest"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF11_apology_near_negative_courtesy_softener",
+      "role": "prototype",
+      "primary_act": "APOLOGY",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "politeness_without_apology"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF12_complaint_near_negative_third_party",
+      "role": "prototype",
+      "primary_act": "COMPLAINT",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "third_party_dissatisfaction"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF13_escalation_near_negative_first_followup",
+      "role": "prototype",
+      "primary_act": "ESCALATION",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "ordinary_followup_not_escalation"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF14_social_near_negative_gratitude",
+      "role": "prototype",
+      "primary_act": "SOCIAL",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "appreciation_is_warmth_not_social"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV01_indirect_request_registry_search",
+      "role": "development",
+      "primary_act": "REQUEST",
+      "polarity": "positive",
+      "coverage_tags": [
+        "indirect_request"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV02_conditional_approval_indemnity_carveout",
+      "role": "development",
+      "primary_act": "APPROVAL",
+      "polarity": "positive",
+      "coverage_tags": [
+        "conditional_approval"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV03_complaint_fee_note_without_escalation",
+      "role": "development",
+      "primary_act": "COMPLAINT",
+      "polarity": "positive",
+      "coverage_tags": [
+        "complaint_without_escalation"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV04_escalation_referral_threat",
+      "role": "development",
+      "primary_act": "ESCALATION",
+      "polarity": "positive",
+      "coverage_tags": [
+        "threat_to_move_the_file"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV05_multi_act_apology_and_hold_request",
+      "role": "development",
+      "primary_act": "APOLOGY",
+      "polarity": "positive",
+      "coverage_tags": [
+        "multi_act",
+        "apology_plus_request"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV06_negated_urgency_release_from_deadline",
+      "role": "development",
+      "primary_act": null,
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "negated_urgency",
+        "no_rush_new_wording"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV07_fyi_filing_window_shift",
+      "role": "development",
+      "primary_act": "FYI",
+      "polarity": "positive",
+      "coverage_tags": [
+        "fyi_status_without_request",
+        "no_explicit_fyi_marker"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV08_social_exam_result_personal_news",
+      "role": "development",
+      "primary_act": "SOCIAL",
+      "polarity": "positive",
+      "coverage_tags": [
+        "personal_news"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "V2P01_fyi_coverage_handover",
+      "role": "prototype",
+      "primary_act": "FYI",
+      "polarity": "positive",
+      "coverage_tags": [
+        "fyi_status_without_request",
+        "second_positive_family"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2P02_fyi_neg_standing_hours",
+      "role": "prototype",
+      "primary_act": "FYI",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "status_wording_not_notification",
+        "fyi_negative_support"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2P03_fyi_neg_position_statement",
+      "role": "prototype",
+      "primary_act": "FYI",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "factual_statement_not_fyi",
+        "fyi_negative_support"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2P04_complaint_conduct_delay",
+      "role": "prototype",
+      "primary_act": "COMPLAINT",
+      "polarity": "positive",
+      "coverage_tags": [
+        "complaint_without_escalation",
+        "conduct_complaint",
+        "second_positive_family"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2P05_request_withdrawn",
+      "role": "prototype",
+      "primary_act": "REQUEST",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "withdrawn_request"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2P06_approval_go_ahead",
+      "role": "prototype",
+      "primary_act": "APPROVAL",
+      "polarity": "positive",
+      "coverage_tags": [
+        "unconditional_signoff",
+        "second_positive_family"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D01_fyi_neg_standing_policy",
+      "role": "development",
+      "primary_act": "FYI",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "factual_statement_not_fyi"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D02_withdrawn_request",
+      "role": "development",
+      "primary_act": "REQUEST",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "withdrawn_request"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D03_sympathy_without_apology",
+      "role": "development",
+      "primary_act": "APOLOGY",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "apology_versus_sympathy"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D04_third_party_criticism",
+      "role": "development",
+      "primary_act": "COMPLAINT",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "third_party_criticism_not_sender_complaint"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D05_approval_discussion_without_grant",
+      "role": "development",
+      "primary_act": "APPROVAL",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "approval_discussed_not_granted"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D06_politeness_signoff_not_social",
+      "role": "development",
+      "primary_act": "SOCIAL",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "politeness_signoff_not_social"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D07_status_wording_not_fyi",
+      "role": "development",
+      "primary_act": "FYI",
+      "polarity": "near_negative",
+      "coverage_tags": [
+        "status_wording_not_notification"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    {
+      "family_id": "V2D08_fyi_hearing_date_moved",
+      "role": "development",
+      "primary_act": "FYI",
+      "polarity": "positive",
+      "coverage_tags": [
+        "fyi_status_without_request",
+        "second_positive_family"
+      ],
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    }
+  ],
+  "counts": {
+    "prototype_examples": 59,
+    "development_examples": 48,
+    "prototype_families": 20,
+    "development_families": 16
+  }
+}

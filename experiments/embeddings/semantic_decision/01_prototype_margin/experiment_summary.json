@@ -1,0 +1,127 @@
+{
+  "experiment_id": "embedding-v1",
+  "track": "A",
+  "status": "COMPLETE",
+  "decision": "REJECT",
+  "decision_scope": "tested_candidate_not_embeddings_in_general",
+  "integration_decision": "REJECT",
+  "representation_conclusion": "INCONCLUSIVE",
+  "decision_wording": "The tested semantic candidate is rejected for integration. This experiment does not isolate the quality of the e5-small representation itself from the sparse prototype design and inconsistent FYI score scale, so representation-level conclusions remain inconclusive. It produced no genuinely useful recovery across the 19 independent final scenario families and introduced over-claim behaviour on controls. The existing deterministic runtime therefore remains unchanged. This rejects integration of this exact candidate, not embeddings as a general technique.",
+  "track_b": "NOT_STARTED",
+  "track_b_note": "Not justified for this candidate. No runtime integration.",
+  "hybrid_implemented": false,
+  "canonical_report": "docs/embedding/v1/EXPERIMENT.md",
+  "baseline_commit": "63d8f3766d8d5616924fd6830c5eff87b0dc4dd6",
+  "model": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "tokenizer_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "prefix": "query: ",
+    "pooling_strategy": "mean",
+    "normalization_strategy": "l2",
+    "embedding_dimensionality": 384,
+    "max_input_length": 512,
+    "device": "cpu",
+    "backend": "transformers"
+  },
+  "classifier": {
+    "method": "prototype_family_centroid_margin",
+    "independent_act_decisions": true,
+    "shared_threshold": 0.04,
+    "threshold_grid": [-0.05, -0.02, 0.0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2],
+    "fyi_negative_prototype_families": 0,
+    "fyi_score_kind_when_no_negatives": "positive_similarity_only",
+    "score_is_probability": false,
+    "prototype_bank_fingerprint": "9cdd09f5a24193791a765365a63d77939245fdcba5b05e6e5d713ab48fc3e8d1"
+  },
+  "data": {
+    "prototype_examples": 41,
+    "prototype_independent_families": 14,
+    "development_examples": 24,
+    "development_independent_families": 8,
+    "final_diagnostic_examples": 57,
+    "final_diagnostic_independent_families": 19,
+    "final_diagnostic_sha256": "413d134fa0770f37b39c4b0d14bb6521edb468831b3fc518a52991d1de22b7ae",
+    "translations_independently_reviewed": false,
+    "lockbox_is_fresh_holdout": false
+  },
+  "development_metrics": {
+    "split": "development_only",
+    "threshold": 0.04,
+    "macro_precision": 0.2857,
+    "macro_recall": 0.1905,
+    "macro_f1": 0.2143,
+    "total_tp": 4,
+    "total_fp": 0,
+    "total_fn": 20,
+    "fyi_fired_on_all_rows": true
+  },
+  "final_metrics": {
+    "split": "final_diagnostic_once",
+    "threshold": 0.04,
+    "macro_precision": 0.2,
+    "macro_recall": 0.1667,
+    "macro_f1": 0.1224,
+    "total_tp": 7,
+    "total_fp": 11,
+    "total_fn": 32,
+    "unscored_extra_total": 45,
+    "insufficiency_overclaim_rows": 6,
+    "semantic_coverage": 1.0,
+    "not_comparable_to_public_acts_macro_f1": true
+  },
+  "aligned_deterministic_final": {
+    "adapter": "submission.src.tone.score_acts",
+    "input": "authored_text_only",
+    "macro_precision": 0.1429,
+    "macro_recall": 0.0159,
+    "macro_f1": 0.0286,
+    "total_tp": 1,
+    "total_fp": 0,
+    "total_fn": 38,
+    "selection_effect": "final_set_avoids_rule_encoded_surfaces"
+  },
+  "family_level": {
+    "independent_families": 19,
+    "genuine_useful_recoveries": 0,
+    "genuine_useful_family_ids": [],
+    "fyi_predicted_family_count": 19,
+    "forbidden_control_failure_families": [
+      "FD09_short_neutral_position_statement",
+      "FD10_insufficient_evidence_greeting_and_signoff_only",
+      "FD11_automated_case_acknowledgement_control"
+    ],
+    "cross_language_consistent_families": 17
+  },
+  "production_guard": {
+    "acts_macro_f1": 0.9362,
+    "hard_merge_precision": 1.0,
+    "over_claim": 0.0,
+    "identity_macro_f1": 0.9101,
+    "semantic_artifacts_match_a1": "8/8",
+    "requirements_txt": "pytest==9.1.1"
+  },
+  "decision_reason_ids": [
+    "zero_genuine_useful_independent_recoveries",
+    "fyi_default_on_all_final_families",
+    "forbidden_act_failures_on_controls",
+    "insufficiency_overclaim",
+    "no_precision_preserving_signal",
+    "no_development_evidence_for_hybrid"
+  ],
+  "limitations": [
+    "small_independent_family_counts",
+    "sparse_prototype_support_for_six_acts",
+    "fyi_missing_negative_prototypes",
+    "synthetic_unreviewed_fr_nl_translations",
+    "text_only_aligned_baseline_not_full_production",
+    "final_diagnostic_is_hard_novel_wording_slice",
+    "no_statistical_significance_claim"
+  ],
+  "reproduction": {
+    "a6_predictions_identical_to_a5": true,
+    "a6_family_decision_unchanged": true,
+    "a6_timestamp_utc": "2026-08-31T14:05:55.266209+00:00",
+    "note": "Timing variation is expected and is not semantic nondeterminism."
+  }
+}

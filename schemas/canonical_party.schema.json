@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical party",
+  "type": "object",
+  "required": [
+    "party_id",
+    "org_id",
+    "party_kind",
+    "display_label",
+    "addresses",
+    "member_occurrence_ids"
+  ],
+  "properties": {
+    "party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "workspace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "party_kind": {
+      "enum": [
+        "PERSON",
+        "ROLE_MAILBOX",
+        "DISTRIBUTION_LIST",
+        "AUTOMATED",
+        "UNKNOWN"
+      ]
+    },
+    "display_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "addresses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "display_name_variants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "member_occurrence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^occ_"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "inferred_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "role_evidence_message_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

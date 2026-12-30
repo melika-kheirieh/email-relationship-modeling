@@ -1,0 +1,32 @@
+{
+  "experiment_id": "verified_semantic_deduplication_v1",
+  "branch": "experiment/hybrid-semantic-verification-v1",
+  "protocol_commit_ancestor": "26faf601bc9a2e369f4db5a52d5aa8ccf3e2e2f3",
+  "protocol_sha256": "627b02c4791b9b33a6681d37b18eac3b71ff31fa90d320b4b39c865f0bce5135",
+  "implementation_status": "IMPLEMENTATION_FROZEN_BENCHMARK_NOT_CREATED",
+  "benchmark_status": "NOT_CREATED",
+  "development_status": "NOT_SCORED",
+  "final_status": "NOT_CREATED",
+  "IMPLEMENTATION_FIXTURES_EXCLUDED_FROM_BENCHMARK": true,
+  "python_version": "3.11.9",
+  "hybrid_test_count": 136,
+  "full_suite_passed": 585,
+  "full_suite_skipped": 1,
+  "quoted_current_text_input_assumption": "RecordEnvelope.text is assumed to contain the current knowledge-record body already selected for evaluation. The Hybrid extractor does NOT perform authored-region / quoted-text filtering. Quoted or forwarded material included inside text may therefore be parsed as current evidence. This is a known frozen limitation, not permission to add a new preprocessing layer after benchmark inspection.",
+  "source_sha256": {
+    "src/__init__.py": "25677914fdbaf9b0a45ca7fe3d7df66ee35c26304d1d28b7ddde63461cb7f291",
+    "src/models.py": "5a36f46d797e9ad4556989b22da4873b87bc15ac5a75540adb7ebc2188506189",
+    "src/normalization.py": "9140ebf07f6eab9e14a839ef0d0c230ef77d708b0a5a8df539fffaf8140b3070",
+    "src/extraction.py": "12df0330f4e73a8c9f73770efcd36bc1c2a1b3e2fc1b8a6f24b3fa3c52792915",
+    "src/verification.py": "3783a2a1ef95525ab2e70286bf1c3f51c8fca19d0327047427e3207f492423dc",
+    "src/eligibility.py": "6e3795acb4b6caae90da968382e55bc221f0447310964b8952154be23a728384",
+    "src/bm25.py": "bc295a971065244ed717992ca105c06d96db3448233505598fe2930d2a0a9d15",
+    "src/deterministic_ranker.py": "b2372703194bde2bf05f3b28b1d12c386beb44b1bb767f66e2a71c8b56e08409",
+    "src/hybrid_policy.py": "b35c31d388a2082afa8f4cd0dc0733aee057b8dd6a632d02f75334c5c9a19baf",
+    "src/walk.py": "4a61371daf38191a4abf443587cda6391ed35d8d921f5fd2a79cb5e147e33841"
+  },
+  "runtime_helper_sha256": {
+    "tests/helpers/embeddings/hybrid_vsd.py": "9a7adabc686a8fa37a2a7bd566cf885129d9d3cc30044ad17e249d940f53b93d"
+  },
+  "post_freeze_rule": "After this implementation freeze, benchmark construction and scoring may NOT change the frozen deterministic implementation. If a genuine implementation bug is discovered after benchmark creation: do not patch in place; do not continue scoring as if nothing happened; stop the experiment; document the issue; require a new preregistered implementation version / experiment if needed. No post-benchmark tuning."
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference tone label",
+  "type": "object",
+  "required": [
+    "message_id",
+    "org_id",
+    "verdict",
+    "tone",
+    "acts",
+    "masked_axes",
+    "language"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "verdict": {
+      "enum": [
+        "SCORED",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "tone": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "formality",
+            "warmth",
+            "directness",
+            "urgency",
+            "deference"
+          ],
+          "properties": {
+            "formality": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            },
+            "warmth": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            },
+            "directness": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            },
+            "urgency": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            },
+            "deference": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "acts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "REQUEST",
+          "ESCALATION",
+          "APOLOGY",
+          "APPROVAL",
+          "COMPLAINT",
+          "FYI",
+          "SOCIAL"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "masked_axes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "formality",
+          "warmth",
+          "directness",
+          "urgency",
+          "deference"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "language": {
+      "enum": [
+        "en",
+        "fr",
+        "nl"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,34 @@
+{
+  "benchmark_manifest_sha256": "f17ee605b279e0a03804ba277523f739fe4eedcb04fa93a5aec22631b15f018b",
+  "development_gate_constants": {
+    "inspection_k": 3,
+    "max_review_burden": "8/28",
+    "max_review_burden_delta": "4/28",
+    "min_D_vs_A": 3,
+    "min_D_vs_C": 2,
+    "min_hard_categories": 2,
+    "min_semantic_useful": 3,
+    "min_useful_review_precision": 0.5,
+    "n_families": 28,
+    "n_match": 16,
+    "n_nomatch": 12,
+    "semantic_reserved_max": 1
+  },
+  "evaluator_source_sha256": {
+    "__init__.py": "9b489147636df3b32436d433d8dde7d8b5045a17e92283e35868f22d5d2110d8",
+    "artifacts.py": "9f86340718a632437c882d3e18d0edf9830f6eff0b73c5a8d82edd5319bcda0d",
+    "cache.py": "e0ffbbbfce1a0c48ff73eda3dd493dfc0178a1852b06103072caf2cbb0246f33",
+    "constants.py": "489f597256025b65a9ef604ced115f8745a5b9d0e9ef9131f0e9c52f7346e0c8",
+    "encoder.py": "42c2961b6af7963eeb4262ba81d4a590fd367ddb7108644235f87133e995cb0a",
+    "execute.py": "cdc0a2c1b175b5d5e8f5ba64d0b39343fcb0098b47064ea3d32a5cee49e5fbe9",
+    "gate.py": "b199383c1372c74d0fa0562c62d2baa499337ece502a529e63a2147b39218df6",
+    "loader.py": "86a057f452e9e413809c11358c0ef6543e6f5f846d32c9c1a5ee315f1e6191e7",
+    "metrics.py": "fc7e1a2207e4f076d398c324a76dd9c64eeba70eb52b28b06dc85f4d8c8421d4",
+    "runner.py": "da4f97efbeadc4319e81983e79266779eec202fd23237f0cb6a829e2d5cabb9e"
+  },
+  "experiment_id": "graph_identity_verified_retrieval_v1",
+  "final_access": false,
+  "implementation_manifest_sha256": "a5083be93d2872a26ecfe723526725388a89efdfd17d5a606a2b1a1179432205",
+  "model_execution_not_yet_started": true,
+  "protocol_sha256": "857d9da20401336bb45a74c3524576275353e461c74d07ed197b3fb6af332443"
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message participants",
+  "type": "object",
+  "required": [
+    "message_id",
+    "org_id",
+    "workspace_id",
+    "from_party_id",
+    "to_party_ids",
+    "cc_party_ids",
+    "audience_completeness",
+    "thread_id",
+    "thread_evidence",
+    "is_automated"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_"
+    },
+    "from_party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "on_behalf_of_party_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to_party_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "cc_party_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "audience_completeness": {
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE_BCC_SUSPECTED",
+        "UNKNOWN"
+      ]
+    },
+    "thread_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reply_to_message_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "thread_evidence": {
+      "enum": [
+        "HEADER",
+        "SUBJECT_PARTICIPANT",
+        "TIME_PROXIMITY",
+        "NONE"
+      ]
+    },
+    "is_automated": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

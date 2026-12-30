@@ -1,0 +1,518 @@
+{
+  "migration_type": "provenance_preserving_path_migration",
+  "scientific_content_changed": false,
+  "sealed_artifacts_rewritten": false,
+  "historical_program": "semantic_decision",
+  "path_changed": true,
+  "sealed_file_hash_checks": [
+    {
+      "new_path": "experiments/embeddings/semantic_decision/FINAL.json",
+      "sha256_before": "a504d267df04dfb224fdb426e0bbb2c4438d1fb1fb3030455ddf685398d50685",
+      "sha256_after": "a504d267df04dfb224fdb426e0bbb2c4438d1fb1fb3030455ddf685398d50685",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/01_prototype_margin/experiment_summary.json",
+      "sha256_before": "57adaee123d12b7d9cf2a4158cf7b34b0b9178a91282bf71499046ea75c41125",
+      "sha256_after": "57adaee123d12b7d9cf2a4158cf7b34b0b9178a91282bf71499046ea75c41125",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/01_prototype_margin/data/final_diagnostic.jsonl",
+      "sha256_before": "413d134fa0770f37b39c4b0d14bb6521edb468831b3fc518a52991d1de22b7ae",
+      "sha256_after": "413d134fa0770f37b39c4b0d14bb6521edb468831b3fc518a52991d1de22b7ae",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/01_prototype_margin/data/FINAL_DIAGNOSTIC_SHA256.txt",
+      "sha256_before": "0138820535588375b4b1ab0956d9a62de4dcfcdc3afc527f24080bcd2fb157af",
+      "sha256_after": "0138820535588375b4b1ab0956d9a62de4dcfcdc3afc527f24080bcd2fb157af",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/01_prototype_margin/data/development.jsonl",
+      "sha256_before": "ab2213fb45ebecd734112d016a356254f9335a8e6cb328d409630116a1d003c4",
+      "sha256_after": "ab2213fb45ebecd734112d016a356254f9335a8e6cb328d409630116a1d003c4",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/01_prototype_margin/data/prototype.jsonl",
+      "sha256_before": "e0bed4261124319a59ef3554d3e9a65bf0fe404e3ca12f45485c7db25c4a8c8e",
+      "sha256_after": "e0bed4261124319a59ef3554d3e9a65bf0fe404e3ca12f45485c7db25c4a8c8e",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/01_prototype_margin/data/scenario_families.json",
+      "sha256_before": "1dfb4c9e4f1597c7ac62c7beade3e83890a70a9df2c6ba5c34c39435d7caacc6",
+      "sha256_after": "1dfb4c9e4f1597c7ac62c7beade3e83890a70a9df2c6ba5c34c39435d7caacc6",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/freeze_manifest.json",
+      "sha256_before": "6008bac1d4d547ee683d8689fddced399b0d0f38435fc022dfcd1e39b29e01f6",
+      "sha256_after": "6008bac1d4d547ee683d8689fddced399b0d0f38435fc022dfcd1e39b29e01f6",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/freeze_manifest.phase_c.json",
+      "sha256_before": "30cee6d6838797c9aca74473b19fcb11ee944d2957ed25124dbfeae9e9bb0093",
+      "sha256_after": "30cee6d6838797c9aca74473b19fcb11ee944d2957ed25124dbfeae9e9bb0093",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/data/prototype.jsonl",
+      "sha256_before": "5e2cc7f1ebd60657c6f58ba470dd91536d9d69f1315084b81d18bf05897a6730",
+      "sha256_after": "5e2cc7f1ebd60657c6f58ba470dd91536d9d69f1315084b81d18bf05897a6730",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/data/threshold_dev.jsonl",
+      "sha256_before": "e7d4747d26e7f6c9ba93b3dc15c47e04b8f5ad6a4adb6c660a1f6a53a6e85228",
+      "sha256_after": "e7d4747d26e7f6c9ba93b3dc15c47e04b8f5ad6a4adb6c660a1f6a53a6e85228",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/data/model_screen.jsonl",
+      "sha256_before": "02eaa285d93d84afae57e8a3a0d94c9658ded759320fe6b330d05f1cd3bd0424",
+      "sha256_after": "02eaa285d93d84afae57e8a3a0d94c9658ded759320fe6b330d05f1cd3bd0424",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/data/scenario_families.json",
+      "sha256_before": "672d01566dc69f4b8d209e69ebb5aedcd419bf80f1b9b0cd0873f2b0e4a1fe7b",
+      "sha256_after": "672d01566dc69f4b8d209e69ebb5aedcd419bf80f1b9b0cd0873f2b0e4a1fe7b",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/data/DATA_SHA256.txt",
+      "sha256_before": "be3d0382d53117d32a5cb8db628f899c0f2ee25dc5fffef3ee5df2b80e2b25ed",
+      "sha256_after": "be3d0382d53117d32a5cb8db628f899c0f2ee25dc5fffef3ee5df2b80e2b25ed",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/models.json",
+      "sha256_before": "610ef617c7460f117ef290819af6c4494eae70104fdfacfc1a001df991f40195",
+      "sha256_after": "610ef617c7460f117ef290819af6c4494eae70104fdfacfc1a001df991f40195",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/qwen_instruction.txt",
+      "sha256_before": "39cf1b8725fea735bff92af049bee6223d8f47819be86ff709604e3ee0d0aa4e",
+      "sha256_after": "39cf1b8725fea735bff92af049bee6223d8f47819be86ff709604e3ee0d0aa4e",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/02_encoder_comparison/policy.py",
+      "sha256_before": "3f815d411b411d9bc6a92634f4a5f45b4de62ddd0ed9184f70cd6797ddd9510e",
+      "sha256_after": "3f815d411b411d9bc6a92634f4a5f45b4de62ddd0ed9184f70cd6797ddd9510e",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/freeze_manifest.json",
+      "sha256_before": "3b4f04e4357357ba7c0ccd61319b99220a40d7f619335c695bbffd0c763150ea",
+      "sha256_after": "3b4f04e4357357ba7c0ccd61319b99220a40d7f619335c695bbffd0c763150ea",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/freeze_manifest.development_fit.json",
+      "sha256_before": "c2252fcf4583929bfb826466f6efce22a34d01d3386623a571998e3d9f0ba0db",
+      "sha256_after": "c2252fcf4583929bfb826466f6efce22a34d01d3386623a571998e3d9f0ba0db",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/freeze_manifest.final_candidate.json",
+      "sha256_before": "9bd9a63fb378a2cb3c5298c56ab238187d9a6f5f6e924abb10a6adf9394da3cd",
+      "sha256_after": "9bd9a63fb378a2cb3c5298c56ab238187d9a6f5f6e924abb10a6adf9394da3cd",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/freeze_manifest.confirmation.json",
+      "sha256_before": "c2b43faca26ee924cb2e4d09091fe006f464b773d9b00e5ecf3e473b52ebec2b",
+      "sha256_after": "c2b43faca26ee924cb2e4d09091fe006f464b773d9b00e5ecf3e473b52ebec2b",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/data/confirmation.jsonl",
+      "sha256_before": "f316f96c8a7e49b1339e2cdfdbe914562da75e17daaf20ab938ae70f79131457",
+      "sha256_after": "f316f96c8a7e49b1339e2cdfdbe914562da75e17daaf20ab938ae70f79131457",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/data/development.jsonl",
+      "sha256_before": "79287390cc23fbfeef3fe4e66e121ea429d8d93fbc323844da55ea5acc8dfc2d",
+      "sha256_after": "79287390cc23fbfeef3fe4e66e121ea429d8d93fbc323844da55ea5acc8dfc2d",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/data/folds.json",
+      "sha256_before": "9bca48792948193381323cfa05f830115fe6538cfed14017cee01cb6e25c96c2",
+      "sha256_after": "9bca48792948193381323cfa05f830115fe6538cfed14017cee01cb6e25c96c2",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/data/scenario_families.json",
+      "sha256_before": "90fc0cd6d76c00c6b5cf75f9ab7540b8c7e471e9ba31440c89e70fbcd2ea236f",
+      "sha256_after": "90fc0cd6d76c00c6b5cf75f9ab7540b8c7e471e9ba31440c89e70fbcd2ea236f",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/data/historical_qwen_development_vectors.jsonl",
+      "sha256_before": "fc36cf320d20eb560c548d3e781de391e6cfc4bfaac4ae5aa5d0693322bf7c13",
+      "sha256_after": "fc36cf320d20eb560c548d3e781de391e6cfc4bfaac4ae5aa5d0693322bf7c13",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/data/DATA_SHA256.txt",
+      "sha256_before": "d81b9ef1a44a5abe1e797f6c40ef8b8ccbc8f1c2406da2c877ef785439e7a97f",
+      "sha256_after": "d81b9ef1a44a5abe1e797f6c40ef8b8ccbc8f1c2406da2c877ef785439e7a97f",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/models.json",
+      "sha256_before": "2902158b71b8d38f882f08a723003b7b12b13ba5954f166e5d8964fab8bce752",
+      "sha256_after": "2902158b71b8d38f882f08a723003b7b12b13ba5954f166e5d8964fab8bce752",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/qwen_instruction.txt",
+      "sha256_before": "39cf1b8725fea735bff92af049bee6223d8f47819be86ff709604e3ee0d0aa4e",
+      "sha256_after": "39cf1b8725fea735bff92af049bee6223d8f47819be86ff709604e3ee0d0aa4e",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/policy.py",
+      "sha256_before": "f8728873985be9468310b7ca7c7bc5bcb5c0ec6617b9115577e4672a9c5b7321",
+      "sha256_after": "f8728873985be9468310b7ca7c7bc5bcb5c0ec6617b9115577e4672a9c5b7321",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/classifier.py",
+      "sha256_before": "fd5fdddf12a0906a476b77cd3e648da100f7584196a5e833a68a70dc4bfdef60",
+      "sha256_after": "fd5fdddf12a0906a476b77cd3e648da100f7584196a5e833a68a70dc4bfdef60",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/cv.py",
+      "sha256_before": "295a7df5d6f4b0511164b5e79e3a6a0c3e144739369c1f11f0581d637dc7f103",
+      "sha256_after": "295a7df5d6f4b0511164b5e79e3a6a0c3e144739369c1f11f0581d637dc7f103",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/folds.py",
+      "sha256_before": "08121366c59d61e629d31996da02df25d9e1b6316bcc2bee12102f5443dc321c",
+      "sha256_after": "08121366c59d61e629d31996da02df25d9e1b6316bcc2bee12102f5443dc321c",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/representation.py",
+      "sha256_before": "e8add7aa3039a75e1d439549704c4682d431f0d3a1482d5b608f9a7fdba1ed63",
+      "sha256_after": "e8add7aa3039a75e1d439549704c4682d431f0d3a1482d5b608f9a7fdba1ed63",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/ready_for_confirmation.json",
+      "sha256_before": "c9e647883b37acf44c94a6f11fe7c73513a46061d8f1383eb093a2cdb8a93386",
+      "sha256_after": "c9e647883b37acf44c94a6f11fe7c73513a46061d8f1383eb093a2cdb8a93386",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/selected_C.json",
+      "sha256_before": "29cb88a85671fe227fbb821acdc5889e979e4e82728759c633b1384415aa79d7",
+      "sha256_after": "29cb88a85671fe227fbb821acdc5889e979e4e82728759c633b1384415aa79d7",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/thresholds.json",
+      "sha256_before": "8a0b04c2da81d42f0d55cb6713cd3b172e48eeda5b62d487ba46cf7f6ca4ce17",
+      "sha256_after": "8a0b04c2da81d42f0d55cb6713cd3b172e48eeda5b62d487ba46cf7f6ca4ce17",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads.json",
+      "sha256_before": "40ed3962417dc3614d08d83223770b1f0e9318100964b60ab802c34c71fbb5e9",
+      "sha256_after": "40ed3962417dc3614d08d83223770b1f0e9318100964b60ab802c34c71fbb5e9",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/freeze_manifest.final_candidate.json",
+      "sha256_before": "9bd9a63fb378a2cb3c5298c56ab238187d9a6f5f6e924abb10a6adf9394da3cd",
+      "sha256_after": "9bd9a63fb378a2cb3c5298c56ab238187d9a6f5f6e924abb10a6adf9394da3cd",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/REQUEST.json",
+      "sha256_before": "d5eda2e69cf7c87631bb0bf4be4d40adc1c457ac0bb12b8066972d12754a22de",
+      "sha256_after": "d5eda2e69cf7c87631bb0bf4be4d40adc1c457ac0bb12b8066972d12754a22de",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/REQUEST.npz",
+      "sha256_before": "66dcacb3887112335eb562e5a848015741a88977d64543bfdf758dfad437e708",
+      "sha256_after": "66dcacb3887112335eb562e5a848015741a88977d64543bfdf758dfad437e708",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/REQUEST.pkl",
+      "sha256_before": "7584e0fb2562d5f310e007569d05fbb5c4bc92bb2f4caaa58a9000761f14cb88",
+      "sha256_after": "7584e0fb2562d5f310e007569d05fbb5c4bc92bb2f4caaa58a9000761f14cb88",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/APPROVAL.json",
+      "sha256_before": "cef1b68ef2860ba348e80256138800cc32ad47ee3d559b8fb7a033ae73c6bbaa",
+      "sha256_after": "cef1b68ef2860ba348e80256138800cc32ad47ee3d559b8fb7a033ae73c6bbaa",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/APPROVAL.npz",
+      "sha256_before": "073f97122af8643db684bef62f90db21689d572cedc582cff3cff43a810909ce",
+      "sha256_after": "073f97122af8643db684bef62f90db21689d572cedc582cff3cff43a810909ce",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/APPROVAL.pkl",
+      "sha256_before": "36bbde43416c205652b00c4b5c0546d5f39b707fd2dbbd87c96d9f81ed691743",
+      "sha256_after": "36bbde43416c205652b00c4b5c0546d5f39b707fd2dbbd87c96d9f81ed691743",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/FYI.json",
+      "sha256_before": "063e16bc9f9034987d2edd8bbc672109b314918639c655dff5acaebf5a201802",
+      "sha256_after": "063e16bc9f9034987d2edd8bbc672109b314918639c655dff5acaebf5a201802",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/FYI.npz",
+      "sha256_before": "49d20a69c6a0ec4fedfbed6add31ac1166cb77e916d320d6f57cfa0a63b6433d",
+      "sha256_after": "49d20a69c6a0ec4fedfbed6add31ac1166cb77e916d320d6f57cfa0a63b6433d",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/FYI.pkl",
+      "sha256_before": "e0fd6abc30a5b3d8e0e6bbb574bb371d07e5c850adc5ffbb5bb93487e935dfc8",
+      "sha256_after": "e0fd6abc30a5b3d8e0e6bbb574bb371d07e5c850adc5ffbb5bb93487e935dfc8",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/APOLOGY.json",
+      "sha256_before": "756166cf5549b60e164ff9ef5de87612ec7a095650e94de0827be64d34f42137",
+      "sha256_after": "756166cf5549b60e164ff9ef5de87612ec7a095650e94de0827be64d34f42137",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/APOLOGY.npz",
+      "sha256_before": "6f5b515f4a804d2e2ec9a5470d55e14f2b84db907cf6c1c6b83b0928a54dcd44",
+      "sha256_after": "6f5b515f4a804d2e2ec9a5470d55e14f2b84db907cf6c1c6b83b0928a54dcd44",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/APOLOGY.pkl",
+      "sha256_before": "c2eecfb99db474a3738d8bbd4bb7fc859de342cedc83e9b7ba786b6df4cc680b",
+      "sha256_after": "c2eecfb99db474a3738d8bbd4bb7fc859de342cedc83e9b7ba786b6df4cc680b",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/COMPLAINT.json",
+      "sha256_before": "be2d4364a48638b923d73945ad8fe34bb09c8e313547056bdf37c0ecbad3d7fa",
+      "sha256_after": "be2d4364a48638b923d73945ad8fe34bb09c8e313547056bdf37c0ecbad3d7fa",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/COMPLAINT.npz",
+      "sha256_before": "ddff11865530fc600be6d91c8f0887dd08b2350432f0b801363ea9204fc4ceb6",
+      "sha256_after": "ddff11865530fc600be6d91c8f0887dd08b2350432f0b801363ea9204fc4ceb6",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/COMPLAINT.pkl",
+      "sha256_before": "79f0807babab5edcb4a964615241a2f17db8e96ff7e80f81f3584eb1aea29583",
+      "sha256_after": "79f0807babab5edcb4a964615241a2f17db8e96ff7e80f81f3584eb1aea29583",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/ESCALATION.json",
+      "sha256_before": "5c6a4c6f10bb1fb1ab3e45bf1ce95bcb80aae93076f1f346691c5b91f901561d",
+      "sha256_after": "5c6a4c6f10bb1fb1ab3e45bf1ce95bcb80aae93076f1f346691c5b91f901561d",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/ESCALATION.npz",
+      "sha256_before": "9d0c2701985da98c88c5cccc27d116463de0c0d4ec6550a0cd7d1e3e77bff476",
+      "sha256_after": "9d0c2701985da98c88c5cccc27d116463de0c0d4ec6550a0cd7d1e3e77bff476",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/ESCALATION.pkl",
+      "sha256_before": "b19e418f02a084eed84ade2c23ad3ffffc4ed258d688fefbdfa834a86042c99b",
+      "sha256_after": "b19e418f02a084eed84ade2c23ad3ffffc4ed258d688fefbdfa834a86042c99b",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/SOCIAL.json",
+      "sha256_before": "0ebb482a2e6cb8c3c34772e41e0bc3d07ab8e161f7ad2cc8fd9858162c02ea09",
+      "sha256_after": "0ebb482a2e6cb8c3c34772e41e0bc3d07ab8e161f7ad2cc8fd9858162c02ea09",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/heads/SOCIAL.npz",
+      "sha256_before": "71a9d54e6ba6e09f1b20820a21d439188d97a903e220035ed60962e24fc7aa8a",
+      "sha256_after": "71a9d54e6ba6e09f1b20820a21d439188d97a903e220035ed60962e24fc7aa8a",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    },
+    {
+      "new_path": "experiments/embeddings/semantic_decision/03_linear_probe/final_candidate/sklearn/SOCIAL.pkl",
+      "sha256_before": "379ca1234c31b73c66b61675254fd800963a6588d6b26134f6a462628079e3c7",
+      "sha256_after": "379ca1234c31b73c66b61675254fd800963a6588d6b26134f6a462628079e3c7",
+      "match": true,
+      "classification": "SEALED_CONTENT_DO_NOT_EDIT"
+    }
+  ],
+  "path_compatibility_mechanisms": [
+    {
+      "mechanism": "test_side_virtual_package_loader",
+      "file": "tests/embedding_sd.py",
+      "reason": "01_prototype_margin / 02_encoder_comparison / 03_linear_probe are not valid Python identifiers; tests load historical modules as sd01_prototype_margin.* without editing sealed source."
+    },
+    {
+      "mechanism": "test_side_explicit_path_resolution",
+      "reason": "Pytest files resolve experiment directories from repo root rather than Path(__file__).parents[N] inside historical scripts."
+    },
+    {
+      "mechanism": "historical_invocation_context",
+      "reason": "Historical scripts keep Path(__file__).parents[3] (or parents[2] for v1 embedding_core / v2 build_data / v3 run_confirmation). After the extra semantic_decision/ depth those indices no longer point at the repo root. Ordinary pytest does not execute those CLI scripts. Reproduction of score_challenger / validate_data leak checks against sibling trees may require invoking them with the historical depth or a future non-sealed wrapper."
+    },
+    {
+      "mechanism": "portability_wrapper_path_repair",
+      "file": "tools/embedding_portability_smoke.py",
+      "reason": "Mutable smoke wrapper now reads 02_encoder_comparison models.json / qwen_instruction.txt."
+    }
+  ],
+  "intentionally_retained_historical_path_references": [
+    {
+      "file": "experiments/embeddings/semantic_decision/FINAL.json",
+      "reason": "Sealed historical closeout; canonical_documents still name docs/embedding/\u2026"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/01_prototype_margin/experiment_summary.json",
+      "reason": "Sealed; canonical_report remains docs/embedding/v1/EXPERIMENT.md"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/01_prototype_margin/data/FINAL_DIAGNOSTIC_SHA256.txt",
+      "reason": "Checksum line names experiments/embedding/v1/data/final_diagnostic.jsonl; tests key on that historical name"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/01_prototype_margin/validate_data.py",
+      "reason": "Looks up the historical checksum filename key"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/02_encoder_comparison/embedding_core.py",
+      "reason": "Hardcoded experiments/embedding/v1 final-diagnostic path used with suffix/lockbox markers; parents[3] is historical repo-root assumption"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/02_encoder_comparison/validate_data.py",
+      "reason": "Hardcoded experiments/embedding/v1 path; leak check is skipped if that path is absent"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/02_encoder_comparison/build_data.py",
+      "reason": "Provenance strings reused_from experiments/embedding/v1 and v1_final_diagnostic_path_must_not_be_read"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/02_encoder_comparison/data/scenario_families.json",
+      "reason": "Sealed/historical JSON records v1_final_diagnostic_path_must_not_be_read as experiments/embedding/v1/\u2026"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/03_linear_probe/embedding_core.py",
+      "reason": "Hardcoded experiments/embedding/v1 and v2 paths; file_hashes in freeze_manifest do not include this file but it is historical scientific code"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/03_linear_probe/validate_data.py",
+      "reason": "Hardcoded experiments/embedding/v2 qwen_instruction path; skipped if absent"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/03_linear_probe/build_data.py",
+      "reason": "Hardcoded experiments/embedding/v2 data/encode paths for historical rebuild"
+    },
+    {
+      "file": "experiments/embeddings/semantic_decision/01_prototype_margin/embedding_core.py",
+      "reason": "cache_namespace embedding_shadow_v1 is a historical technical identifier"
+    },
+    {
+      "file": "docs/embeddings/semantic_decision/01_prototype_margin/A5_FREEZE.md",
+      "reason": "Records embedding_shadow \u2192 embedding/v1 filesystem migration as historical provenance"
+    },
+    {
+      "file": "docs/embeddings/semantic_decision/01_prototype_margin/BASELINE.md",
+      "reason": "Mentions experiments/embedding_shadow as the original A2 location"
+    }
+  ],
+  "git_move_strategy": {
+    "historical_v1": "git mv of already-staged embedding_shadow \u2192 embedding/v1 index entries onto 01_prototype_margin; unstaged v1 edits remained unstaged",
+    "historical_v2": "filesystem mv of untracked tree",
+    "historical_v3": "filesystem mv of untracked tree including local .venv/.cache/runs",
+    "historical_FINAL.json": "filesystem mv, SHA-256 preserved",
+    "broad_git_add": false,
+    "commit": false,
+    "push": false
+  },
+  "record_scope": "Historical architecture migration. Recorded digests describe that event, before publication sanitization; PACKAGE_MANIFEST.sha256 describes current release bytes.",
+  "source_path_mapping_omitted": true
+}

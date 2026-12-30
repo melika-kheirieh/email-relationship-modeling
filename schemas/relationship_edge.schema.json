@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Relationship edge",
+  "type": "object",
+  "required": [
+    "org_id",
+    "from_party_id",
+    "to_party_id",
+    "relation",
+    "confidence",
+    "verdict"
+  ],
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "from_party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation": {
+      "enum": [
+        "REPORTS_TO",
+        "SUPERVISES",
+        "EXTERNAL_COUNSEL_FOR",
+        "CLIENT_OF",
+        "OPPOSING_COUNSEL_OF",
+        "COLLEAGUE_OF",
+        "UNKNOWN"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "verdict": {
+      "enum": [
+        "SCORED",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "evidence_message_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^msg_"
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": true
+}

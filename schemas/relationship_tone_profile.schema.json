@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Directional relationship tone profile",
+  "type": "object",
+  "required": [
+    "org_id",
+    "from_party_id",
+    "to_party_id",
+    "direction",
+    "tone",
+    "n_messages",
+    "n_scored_messages",
+    "provenance",
+    "verdict"
+  ],
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "workspace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "from_party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_party_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "const": "FROM_TO"
+    },
+    "tone": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "formality",
+            "warmth",
+            "directness",
+            "urgency",
+            "deference"
+          ],
+          "properties": {
+            "formality": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "warmth": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "directness": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "urgency": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "deference": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "acts_distribution": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "n_messages": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "n_scored_messages": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stability": {
+      "type": "object",
+      "properties": {
+        "per_axis_stddev": {
+          "type": "object"
+        },
+        "trend": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "first_message_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_message_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "message_ids"
+      ],
+      "properties": {
+        "message_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^msg_"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "verdict": {
+      "enum": [
+        "SCORED",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

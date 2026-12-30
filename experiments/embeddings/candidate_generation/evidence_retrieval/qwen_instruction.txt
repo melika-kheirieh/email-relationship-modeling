@@ -1,0 +1,1 @@
+Represent this professional email text for retrieving semantically related prior email context and evidence.

@@ -1,0 +1,1742 @@
+{
+  "experiment_id": "embedding-v2",
+  "stage": "screening",
+  "protocol_status": "FROZEN_FOR_SCREENING",
+  "redesign": "2026-08-31-post-audit",
+  "baseline_commit": "63d8f3766d8d5616924fd6830c5eff87b0dc4dd6",
+  "created": "2026-08-31",
+  "label_authority": "docs/TONE_RUBRIC.md",
+  "labels_authored_before_any_semantic_prediction": true,
+  "labels_authored_before_post_redesign_inference": true,
+  "v1_final_diagnostic_excluded": true,
+  "v1_final_diagnostic_path_must_not_be_read": "experiments/embeddings/semantic_decision/01_prototype_margin/data/final_diagnostic.jsonl",
+  "lockbox_excluded": true,
+  "public_calibration_excluded_from_fit": true,
+  "no_v2_final_confirmation_set": true,
+  "final_confirmation_exists": false,
+  "language_policy": "english_root_independent_fr_nl_consistency_only",
+  "independent_evidence_language": "en",
+  "act_vocabulary": [
+    "REQUEST",
+    "ESCALATION",
+    "APOLOGY",
+    "APPROVAL",
+    "COMPLAINT",
+    "FYI",
+    "SOCIAL"
+  ],
+  "languages": [
+    "en",
+    "fr",
+    "nl"
+  ],
+  "data_roles": {
+    "prototype": {
+      "file": "prototype.jsonl",
+      "may": [
+        "construct act reference banks"
+      ],
+      "must_not": [
+        "be scored as independent evaluation examples",
+        "share a scenario family with threshold_dev or model_screen",
+        "include adaptive prior-failure families",
+        "include embedding-v1 final diagnostic families"
+      ]
+    },
+    "threshold_dev": {
+      "file": "threshold_dev.jsonl",
+      "may": [
+        "select a numeric threshold per model under the frozen procedure",
+        "support bounded implementation diagnostics"
+      ],
+      "must_not": [
+        "be used as model-selection evidence",
+        "be used as final confirmation",
+        "share a scenario family with prototype or model_screen"
+      ]
+    },
+    "model_screen": {
+      "file": "model_screen.jsonl",
+      "may": [
+        "determine DROP / PROMISING / INCONCLUSIVE once, after thresholds are frozen"
+      ],
+      "must_not": [
+        "be used to select thresholds",
+        "be used to alter prototype banks, instruction, pooling, or model config",
+        "be reported as a confirmation set"
+      ]
+    }
+  },
+  "leakage_rules": {
+    "unit_of_separation": "scenario_family_id",
+    "rules": [
+      "A scenario family belongs to exactly one data role.",
+      "Translations of one root remain one independent family.",
+      "Language variants are not independent evidence.",
+      "English roots are the independent screening evidence; FR/NL are consistency diagnostics only.",
+      "embedding-v1 final diagnostic families (FD*) are historical evidence only.",
+      "Adaptive prior-failure families cannot enter prototype or model_screen."
+    ]
+  },
+  "adaptive_quarantine_families": [
+    "DV01_indirect_request_registry_search",
+    "DV02_conditional_approval_indemnity_carveout",
+    "DV03_complaint_fee_note_without_escalation",
+    "DV04_escalation_referral_threat",
+    "DV05_multi_act_apology_and_hold_request",
+    "DV06_negated_urgency_release_from_deadline",
+    "DV07_fyi_filing_window_shift",
+    "DV08_social_exam_result_personal_news",
+    "V2D01_fyi_neg_standing_policy",
+    "V2D02_withdrawn_request",
+    "V2D03_sympathy_without_apology",
+    "V2D04_third_party_criticism",
+    "V2D05_approval_discussion_without_grant",
+    "V2D06_politeness_signoff_not_social",
+    "V2D07_status_wording_not_fyi",
+    "V2D08_fyi_hearing_date_moved",
+    "V2P03_fyi_neg_position_statement",
+    "V2P04_complaint_conduct_delay",
+    "V2P05_request_withdrawn"
+  ],
+  "contaminated_former_prototype_families": [
+    "V2P03_fyi_neg_position_statement",
+    "V2P04_complaint_conduct_delay",
+    "V2P05_request_withdrawn"
+  ],
+  "prototype_support": {
+    "REQUEST": {
+      "positive_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF13_escalation_near_negative_first_followup"
+      ],
+      "negative_families": [
+        "PF03_request_near_negative_offer_of_help",
+        "PF04_approval_signoff",
+        "PF05_approval_near_negative_process_description",
+        "PF06_fyi_notification",
+        "PF07_apology_fault",
+        "PF08_complaint_recipient_service",
+        "PF09_escalation_audience_raise",
+        "PF10_social_personal_news",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF14_social_near_negative_gratitude",
+        "V2P01_fyi_coverage_handover",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P06_approval_go_ahead",
+        "V2P07_apology_ownership_missed_exhibit",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P09_complaint_pagination_standard",
+        "V2P10_complaint_neg_neutral_registry_backlog",
+        "V2P11_escalation_partners_meeting_agenda",
+        "V2P12_social_law_society_election",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [],
+      "n_positive": 3,
+      "n_negative": 23,
+      "n_ambiguous": 0,
+      "status": "ADEQUATE"
+    },
+    "ESCALATION": {
+      "positive_families": [
+        "PF09_escalation_audience_raise",
+        "V2P11_escalation_partners_meeting_agenda"
+      ],
+      "negative_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF03_request_near_negative_offer_of_help",
+        "PF04_approval_signoff",
+        "PF05_approval_near_negative_process_description",
+        "PF06_fyi_notification",
+        "PF07_apology_fault",
+        "PF08_complaint_recipient_service",
+        "PF10_social_personal_news",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF13_escalation_near_negative_first_followup",
+        "PF14_social_near_negative_gratitude",
+        "V2P01_fyi_coverage_handover",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P06_approval_go_ahead",
+        "V2P07_apology_ownership_missed_exhibit",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P09_complaint_pagination_standard",
+        "V2P10_complaint_neg_neutral_registry_backlog",
+        "V2P12_social_law_society_election",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [],
+      "n_positive": 2,
+      "n_negative": 24,
+      "n_ambiguous": 0,
+      "status": "ADEQUATE"
+    },
+    "APOLOGY": {
+      "positive_families": [
+        "PF07_apology_fault",
+        "V2P07_apology_ownership_missed_exhibit"
+      ],
+      "negative_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF03_request_near_negative_offer_of_help",
+        "PF04_approval_signoff",
+        "PF05_approval_near_negative_process_description",
+        "PF06_fyi_notification",
+        "PF08_complaint_recipient_service",
+        "PF09_escalation_audience_raise",
+        "PF10_social_personal_news",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF13_escalation_near_negative_first_followup",
+        "PF14_social_near_negative_gratitude",
+        "V2P01_fyi_coverage_handover",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P06_approval_go_ahead",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P09_complaint_pagination_standard",
+        "V2P10_complaint_neg_neutral_registry_backlog",
+        "V2P11_escalation_partners_meeting_agenda",
+        "V2P12_social_law_society_election",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [],
+      "n_positive": 2,
+      "n_negative": 24,
+      "n_ambiguous": 0,
+      "status": "ADEQUATE"
+    },
+    "APPROVAL": {
+      "positive_families": [
+        "PF04_approval_signoff",
+        "V2P06_approval_go_ahead"
+      ],
+      "negative_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF03_request_near_negative_offer_of_help",
+        "PF05_approval_near_negative_process_description",
+        "PF06_fyi_notification",
+        "PF07_apology_fault",
+        "PF08_complaint_recipient_service",
+        "PF09_escalation_audience_raise",
+        "PF10_social_personal_news",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF13_escalation_near_negative_first_followup",
+        "PF14_social_near_negative_gratitude",
+        "V2P01_fyi_coverage_handover",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P07_apology_ownership_missed_exhibit",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P09_complaint_pagination_standard",
+        "V2P10_complaint_neg_neutral_registry_backlog",
+        "V2P11_escalation_partners_meeting_agenda",
+        "V2P12_social_law_society_election",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [],
+      "n_positive": 2,
+      "n_negative": 24,
+      "n_ambiguous": 0,
+      "status": "ADEQUATE"
+    },
+    "COMPLAINT": {
+      "positive_families": [
+        "PF08_complaint_recipient_service",
+        "V2P09_complaint_pagination_standard"
+      ],
+      "negative_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF03_request_near_negative_offer_of_help",
+        "PF04_approval_signoff",
+        "PF05_approval_near_negative_process_description",
+        "PF06_fyi_notification",
+        "PF07_apology_fault",
+        "PF10_social_personal_news",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF13_escalation_near_negative_first_followup",
+        "PF14_social_near_negative_gratitude",
+        "V2P01_fyi_coverage_handover",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P06_approval_go_ahead",
+        "V2P07_apology_ownership_missed_exhibit",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P10_complaint_neg_neutral_registry_backlog",
+        "V2P12_social_law_society_election",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [
+        "PF09_escalation_audience_raise",
+        "V2P11_escalation_partners_meeting_agenda"
+      ],
+      "n_positive": 2,
+      "n_negative": 22,
+      "n_ambiguous": 2,
+      "status": "ADEQUATE"
+    },
+    "FYI": {
+      "positive_families": [
+        "PF06_fyi_notification",
+        "V2P01_fyi_coverage_handover"
+      ],
+      "negative_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF03_request_near_negative_offer_of_help",
+        "PF04_approval_signoff",
+        "PF05_approval_near_negative_process_description",
+        "PF08_complaint_recipient_service",
+        "PF09_escalation_audience_raise",
+        "PF10_social_personal_news",
+        "PF14_social_near_negative_gratitude",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P06_approval_go_ahead",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P09_complaint_pagination_standard",
+        "V2P11_escalation_partners_meeting_agenda",
+        "V2P12_social_law_society_election",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [
+        "PF07_apology_fault",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF13_escalation_near_negative_first_followup",
+        "V2P07_apology_ownership_missed_exhibit",
+        "V2P10_complaint_neg_neutral_registry_backlog"
+      ],
+      "n_positive": 2,
+      "n_negative": 18,
+      "n_ambiguous": 6,
+      "status": "ADEQUATE"
+    },
+    "SOCIAL": {
+      "positive_families": [
+        "PF10_social_personal_news",
+        "V2P12_social_law_society_election"
+      ],
+      "negative_families": [
+        "PF01_request_direct_assignment",
+        "PF02_request_polite_modal",
+        "PF03_request_near_negative_offer_of_help",
+        "PF04_approval_signoff",
+        "PF05_approval_near_negative_process_description",
+        "PF06_fyi_notification",
+        "PF07_apology_fault",
+        "PF08_complaint_recipient_service",
+        "PF09_escalation_audience_raise",
+        "PF11_apology_near_negative_courtesy_softener",
+        "PF12_complaint_near_negative_third_party",
+        "PF13_escalation_near_negative_first_followup",
+        "PF14_social_near_negative_gratitude",
+        "V2P01_fyi_coverage_handover",
+        "V2P02_fyi_neg_standing_hours",
+        "V2P06_approval_go_ahead",
+        "V2P07_apology_ownership_missed_exhibit",
+        "V2P08_apology_neg_sympathy_travel",
+        "V2P09_complaint_pagination_standard",
+        "V2P10_complaint_neg_neutral_registry_backlog",
+        "V2P11_escalation_partners_meeting_agenda",
+        "V2P13_social_neg_transactional_thanks",
+        "V2P14_approval_neg_credit_committee",
+        "V2P15_fyi_neg_standing_limitation_period"
+      ],
+      "ambiguous_families": [],
+      "n_positive": 2,
+      "n_negative": 24,
+      "n_ambiguous": 0,
+      "status": "ADEQUATE"
+    }
+  },
+  "families": [
+    {
+      "family_id": "PF01_request_direct_assignment",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF02_request_polite_modal",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF03_request_near_negative_offer_of_help",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF04_approval_signoff",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "APPROVAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF05_approval_near_negative_process_description",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF06_fyi_notification",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "FYI"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF07_apology_fault",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "APOLOGY"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true,
+      "ambiguous_acts": [
+        "FYI"
+      ]
+    },
+    {
+      "family_id": "PF08_complaint_recipient_service",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF09_escalation_audience_raise",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "ESCALATION"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF10_social_personal_news",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "SOCIAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF11_apology_near_negative_courtesy_softener",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF12_complaint_near_negative_third_party",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true,
+      "ambiguous_acts": [
+        "FYI"
+      ]
+    },
+    {
+      "family_id": "PF13_escalation_near_negative_first_followup",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "PF14_social_near_negative_gratitude",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "V2P01_fyi_coverage_handover",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "FYI"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P02_fyi_neg_standing_hours",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P06_approval_go_ahead",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "APPROVAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P07_apology_ownership_missed_exhibit",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "APOLOGY"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false,
+      "ambiguous_acts": [
+        "FYI"
+      ]
+    },
+    {
+      "family_id": "V2P08_apology_neg_sympathy_travel",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P09_complaint_pagination_standard",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P10_complaint_neg_neutral_registry_backlog",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false,
+      "ambiguous_acts": [
+        "FYI"
+      ]
+    },
+    {
+      "family_id": "V2P11_escalation_partners_meeting_agenda",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "ESCALATION"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false,
+      "ambiguous_acts": [
+        "COMPLAINT"
+      ]
+    },
+    {
+      "family_id": "V2P12_social_law_society_election",
+      "role": "prototype",
+      "primary_expected_acts": [
+        "SOCIAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P13_social_neg_transactional_thanks",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P14_approval_neg_credit_committee",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P15_fyi_neg_standing_limitation_period",
+      "role": "prototype",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "DV01_indirect_request_registry_search",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV02_conditional_approval_indemnity_carveout",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "APPROVAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV03_complaint_fee_note_without_escalation",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV04_escalation_referral_threat",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "ESCALATION"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV05_multi_act_apology_and_hold_request",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "APOLOGY",
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV06_negated_urgency_release_from_deadline",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV07_fyi_filing_window_shift",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "FYI"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "DV08_social_exam_result_personal_news",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "SOCIAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": true,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": true
+    },
+    {
+      "family_id": "V2D01_fyi_neg_standing_policy",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D02_withdrawn_request",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D03_sympathy_without_apology",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D04_third_party_criticism",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D05_approval_discussion_without_grant",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D06_politeness_signoff_not_social",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D07_status_wording_not_fyi",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2D08_fyi_hearing_date_moved",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "FYI"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P03_fyi_neg_position_statement",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": true,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P04_complaint_conduct_delay",
+      "role": "threshold_dev",
+      "primary_expected_acts": [
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": true,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "V2P05_request_withdrawn",
+      "role": "threshold_dev",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": true,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": false,
+      "contaminated_former_prototype": true,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS01_request_direct_spa",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS02_request_indirect_cashflow",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS03_approval_release_retention",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "APPROVAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS04_fyi_completion_brought_forward",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "FYI"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS05_fyi_shared_drive_backup",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "FYI"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS06_apology_wrong_client_code",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "APOLOGY"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS07_apology_reception_wait",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "APOLOGY"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS08_complaint_omitted_indemnity",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS09_complaint_unreturned_calls",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS10_escalation_supervising_partner",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "ESCALATION",
+        "COMPLAINT"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS11_escalation_risk_committee",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "ESCALATION"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS12_social_twin_arrival",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "SOCIAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS13_multi_apology_request_enclosure",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "APOLOGY",
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS14_no_act_index_plan",
+      "role": "model_screen",
+      "primary_expected_acts": [],
+      "polarity": "no_act",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false,
+      "control_type": "semantic_no_act",
+      "control_gate": "hard_empty_prediction"
+    },
+    {
+      "family_id": "MS15_insufficiency_greeting",
+      "role": "model_screen",
+      "primary_expected_acts": [],
+      "polarity": "empty_content",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": "semantic_empty_content_greeting",
+      "reused_from_embedding_v1": false,
+      "control_type": "semantic_empty_content",
+      "control_gate": "hard_empty_prediction",
+      "not_production_wordcount_guard": true
+    },
+    {
+      "family_id": "MS16_automated_ticket_receipt",
+      "role": "model_screen",
+      "primary_expected_acts": [],
+      "polarity": "automated",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": "automated_acknowledgement",
+      "reused_from_embedding_v1": false,
+      "control_type": "automated_receipt",
+      "control_gate": "diagnostic_only"
+    },
+    {
+      "family_id": "MS17_authored_vs_forwarded_outburst",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "REQUEST"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": "quote_history_vs_authored_intent",
+      "reused_from_embedding_v1": false,
+      "control_type": "quote_history_vs_authored_intent",
+      "control_gate": "not_empty_control"
+    },
+    {
+      "family_id": "MS18_withdrawn_occupancy_schedule",
+      "role": "model_screen",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": "withdrawn_request",
+      "reused_from_embedding_v1": false,
+      "ambiguous_acts": [
+        "FYI"
+      ]
+    },
+    {
+      "family_id": "MS19_third_party_architect",
+      "role": "model_screen",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": "third_party_criticism",
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS20_sympathy_family_illness",
+      "role": "model_screen",
+      "primary_expected_acts": [],
+      "polarity": "near_negative",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": "sympathy_not_apology",
+      "reused_from_embedding_v1": false
+    },
+    {
+      "family_id": "MS21_social_supper_invitation",
+      "role": "model_screen",
+      "primary_expected_acts": [
+        "SOCIAL"
+      ],
+      "polarity": "positive",
+      "languages": [
+        "en",
+        "fr",
+        "nl"
+      ],
+      "complete_act_state": true,
+      "independent_evidence_language": "en",
+      "adaptive_from_prior_failure": false,
+      "influenced_v1_thresholding": false,
+      "independent_evidence": true,
+      "contaminated_former_prototype": false,
+      "control_kind": null,
+      "reused_from_embedding_v1": false
+    }
+  ],
+  "mechanism_independence_review": {
+    "method": "manual",
+    "note": "Exact-text copy from v1 final is machine-validated. Mechanism-level independence of newly authored families versus opened v1-final scenarios was reviewed manually and cannot be fully machine-validated."
+  },
+  "protocol_revision": "POST_FINAL_PRE_INFERENCE_AUDIT",
+  "model_screen_status": "SEALED_UNOPENED",
+  "approval_model_screen_evidence": "INCONCLUSIVE",
+  "language_consistency_role": "secondary_diagnostic",
+  "language_consistency_promising_gate": false
+}

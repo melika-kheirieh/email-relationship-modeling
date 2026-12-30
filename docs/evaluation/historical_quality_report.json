@@ -1,0 +1,1593 @@
+{
+  "abstention": {
+    "confusion_matrix": {
+      "abstainable_total": 9,
+      "dodge": 2,
+      "over_claim": 0,
+      "scorable_total": 71,
+      "true_abstain": 9
+    },
+    "insufficient_evidence": 23,
+    "rate": 0.05721393034825871,
+    "scored": 379
+  },
+  "confidence_ranking": {
+    "authored_length_tokens_by_level": {
+      "HIGH": {
+        "mean": 28.618,
+        "median": 25,
+        "support": 191
+      },
+      "LOW": {
+        "mean": 27.206,
+        "median": 29.0,
+        "support": 34
+      },
+      "MEDIUM": {
+        "mean": 26.338,
+        "median": 26.0,
+        "support": 154
+      }
+    },
+    "by_reference_language": {
+      "en": {
+        "HIGH": 21,
+        "LOW": 2,
+        "MEDIUM": 18
+      },
+      "fr": {
+        "HIGH": 4,
+        "LOW": 1,
+        "MEDIUM": 1
+      },
+      "nl": {
+        "HIGH": 13,
+        "LOW": 1,
+        "MEDIUM": 8
+      }
+    },
+    "interpretation": "deterministic_ordinal_rank_not_probability",
+    "levels": {
+      "HIGH": 0.72,
+      "LOW": 0.46,
+      "MEDIUM": 0.58
+    },
+    "risk_by_level": {
+      "HIGH": {
+        "mean_absolute_error": 0.526316,
+        "reference_support": 38
+      },
+      "LOW": {
+        "mean_absolute_error": 0.65,
+        "reference_support": 4
+      },
+      "MEDIUM": {
+        "mean_absolute_error": 0.533333,
+        "reference_support": 27
+      }
+    },
+    "signals": [
+      "prediction_specific_cues",
+      "selected_evidence_is_cue_backed",
+      "independent_aligned_targets",
+      "explicit_act_alignment",
+      "authored_text_sparsity"
+    ],
+    "support_by_level": {
+      "HIGH": 191,
+      "LOW": 34,
+      "MEDIUM": 154
+    }
+  },
+  "configuration_fingerprint": "f7863cd3c2735c54d5b63814b83b951b44b87472557e84a18989c03bdbf3bea3",
+  "configuration_fingerprint_basis": [
+    "submission/src/authored.py",
+    "submission/src/common.py",
+    "submission/src/identity.py",
+    "submission/src/input_paths.py",
+    "submission/src/message_classification.py",
+    "submission/src/pipeline.py",
+    "submission/src/profiles.py",
+    "submission/src/source_text.py",
+    "submission/src/thread_resolution.py",
+    "submission/src/tone.py",
+    "tools/authored_region.py",
+    "requirements.txt"
+  ],
+  "coverage": {
+    "deterministic_hash_agreement": {
+      "denominator": 8,
+      "mismatches": [],
+      "numerator": 8,
+      "rate": 1.0
+    },
+    "evidence_span_validity": {
+      "denominator": 379,
+      "numerator": 379,
+      "rate": 1.0
+    },
+    "membership_uniqueness": {
+      "denominator": 833,
+      "numerator": 833,
+      "rate": 1.0
+    },
+    "message_participation": {
+      "denominator": 402,
+      "numerator": 402,
+      "rate": 1.0
+    },
+    "occurrence_assignment": {
+      "denominator": 833,
+      "numerator": 833,
+      "rate": 1.0
+    },
+    "party_membership": {
+      "denominator": 833,
+      "numerator": 833,
+      "rate": 1.0
+    },
+    "profile_provenance_validity": {
+      "denominator": 64,
+      "numerator": 64,
+      "rate": 1.0
+    },
+    "scope_violations": 0,
+    "tone_keys_in_identity_outputs": 0,
+    "tone_observation": {
+      "denominator": 402,
+      "numerator": 402,
+      "rate": 1.0
+    }
+  },
+  "determinism": {
+    "denominator": 8,
+    "mismatches": [],
+    "numerator": 8,
+    "rate": 1.0
+  },
+  "directionality": {
+    "dyad_symmetrisation": {
+      "denominator": 21,
+      "numerator": 0,
+      "rate": 0.0
+    }
+  },
+  "distributions": {
+    "party": {
+      "addresses_per_party": {
+        "histogram": {
+          "1": 17,
+          "2": 8
+        },
+        "max": 2,
+        "mean": 1.32,
+        "min": 1
+      },
+      "occurrences_per_party": {
+        "histogram": {
+          "1": 4,
+          "123": 1,
+          "15": 1,
+          "18": 1,
+          "198": 1,
+          "2": 2,
+          "27": 2,
+          "3": 2,
+          "4": 1,
+          "40": 1,
+          "42": 1,
+          "44": 1,
+          "49": 3,
+          "6": 2,
+          "60": 1,
+          "62": 1
+        },
+        "max": 198,
+        "mean": 33.32,
+        "min": 1
+      }
+    },
+    "tone_axes": {
+      "deference": {
+        "hist": {
+          "1": 4,
+          "2": 0,
+          "3": 343,
+          "4": 24,
+          "5": 8
+        },
+        "n": 379,
+        "sd": 0.4276
+      },
+      "directness": {
+        "hist": {
+          "1": 18,
+          "2": 12,
+          "3": 213,
+          "4": 125,
+          "5": 11
+        },
+        "n": 379,
+        "sd": 0.7742
+      },
+      "formality": {
+        "hist": {
+          "1": 0,
+          "2": 18,
+          "3": 222,
+          "4": 118,
+          "5": 21
+        },
+        "n": 379,
+        "sd": 0.6634
+      },
+      "urgency": {
+        "hist": {
+          "1": 28,
+          "2": 0,
+          "3": 234,
+          "4": 81,
+          "5": 36
+        },
+        "n": 379,
+        "sd": 0.9076
+      },
+      "warmth": {
+        "hist": {
+          "1": 34,
+          "2": 127,
+          "3": 150,
+          "4": 51,
+          "5": 17
+        },
+        "n": 379,
+        "sd": 0.9611
+      }
+    }
+  },
+  "evaluation_breakdown": {
+    "basis": "public_reference_labels",
+    "per_language": {
+      "en": {
+        "abstention": {
+          "coverage_of_scorable": 0.9761904761904762,
+          "dodge": 1,
+          "f1": 0.923076923076923,
+          "over_claim": 0,
+          "over_claim_rate": 0.0,
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "true_abstain": 6
+        },
+        "acts_macro_f1": 0.836734693877551,
+        "mean_axis_mae": 0.5571428571428572,
+        "mean_off_by_one": 0.9142857142857143,
+        "per_act": {
+          "APOLOGY": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4
+          },
+          "APPROVAL": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 14
+          },
+          "COMPLAINT": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 3
+          },
+          "ESCALATION": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1
+          },
+          "FYI": {
+            "f1": 0.8571428571428571,
+            "precision": 1.0,
+            "recall": 0.75,
+            "support": 4
+          },
+          "REQUEST": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 14
+          },
+          "SOCIAL": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 1
+          }
+        },
+        "per_axis": {
+          "deference": {
+            "confusion": {
+              "2->3": 12,
+              "3->3": 16,
+              "3->4": 2,
+              "3->5": 1,
+              "4->3": 6,
+              "4->4": 1,
+              "4->5": 1,
+              "5->3": 1,
+              "5->5": 1
+            },
+            "mae_penalised": 0.6428571428571429,
+            "n": 42,
+            "n_scored": 41,
+            "off_by_one_accuracy": 0.9285714285714286
+          },
+          "directness": {
+            "confusion": {
+              "1->1": 1,
+              "2->2": 2,
+              "2->3": 5,
+              "3->3": 6,
+              "3->4": 4,
+              "4->3": 6,
+              "4->4": 10,
+              "5->3": 3,
+              "5->4": 2,
+              "5->5": 2
+            },
+            "mae_penalised": 0.5952380952380952,
+            "n": 42,
+            "n_scored": 41,
+            "off_by_one_accuracy": 0.9047619047619048
+          },
+          "formality": {
+            "confusion": {
+              "1->2": 1,
+              "1->3": 6,
+              "2->2": 5,
+              "2->3": 13,
+              "3->3": 5,
+              "3->4": 2,
+              "4->4": 3,
+              "5->4": 6
+            },
+            "mae_penalised": 0.8571428571428571,
+            "n": 42,
+            "n_scored": 41,
+            "off_by_one_accuracy": 0.8333333333333334
+          },
+          "urgency": {
+            "confusion": {
+              "1->1": 2,
+              "3->3": 29,
+              "3->4": 1,
+              "4->4": 5,
+              "5->5": 4
+            },
+            "mae_penalised": 0.07142857142857142,
+            "n": 42,
+            "n_scored": 41,
+            "off_by_one_accuracy": 0.9761904761904762
+          },
+          "warmth": {
+            "confusion": {
+              "1->1": 2,
+              "1->3": 1,
+              "2->2": 9,
+              "2->3": 9,
+              "3->2": 3,
+              "3->3": 3,
+              "3->4": 1,
+              "4->3": 3,
+              "4->4": 2,
+              "5->3": 1,
+              "5->4": 4,
+              "5->5": 3
+            },
+            "mae_penalised": 0.6190476190476191,
+            "n": 42,
+            "n_scored": 41,
+            "off_by_one_accuracy": 0.9285714285714286
+          }
+        },
+        "predicted_distribution": {
+          "deference": {
+            "hist": [
+              0,
+              0,
+              35,
+              3,
+              3
+            ],
+            "n": 41,
+            "sd": 0.5636204882093337
+          },
+          "directness": {
+            "hist": [
+              1,
+              2,
+              20,
+              16,
+              2
+            ],
+            "n": 41,
+            "sd": 0.7611944650891335
+          },
+          "formality": {
+            "hist": [
+              0,
+              6,
+              24,
+              11,
+              0
+            ],
+            "n": 41,
+            "sd": 0.632267385210523
+          },
+          "urgency": {
+            "hist": [
+              2,
+              0,
+              29,
+              6,
+              4
+            ],
+            "n": 41,
+            "sd": 0.8198895762912981
+          },
+          "warmth": {
+            "hist": [
+              2,
+              12,
+              17,
+              7,
+              3
+            ],
+            "n": 41,
+            "sd": 0.9725561969452139
+          }
+        },
+        "worst_axis_mae": 0.8571428571428571
+      },
+      "fr": {
+        "abstention": {
+          "coverage_of_scorable": 1.0,
+          "dodge": 0,
+          "f1": 0.0,
+          "over_claim": 0,
+          "over_claim_rate": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "true_abstain": 0
+        },
+        "acts_macro_f1": 0.47619047619047616,
+        "mean_axis_mae": 0.3333333333333333,
+        "mean_off_by_one": 1.0,
+        "per_act": {
+          "APOLOGY": {
+            "f1": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 2
+          },
+          "APPROVAL": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          },
+          "COMPLAINT": {
+            "f1": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 2
+          },
+          "ESCALATION": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 4
+          },
+          "FYI": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          },
+          "REQUEST": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "SOCIAL": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          }
+        },
+        "per_axis": {
+          "deference": {
+            "confusion": {
+              "4->3": 6
+            },
+            "mae_penalised": 1.0,
+            "n": 6,
+            "n_scored": 6,
+            "off_by_one_accuracy": 1.0
+          },
+          "directness": {
+            "confusion": {
+              "3->3": 2,
+              "4->3": 2,
+              "4->4": 2
+            },
+            "mae_penalised": 0.3333333333333333,
+            "n": 6,
+            "n_scored": 6,
+            "off_by_one_accuracy": 1.0
+          },
+          "formality": {
+            "confusion": {
+              "5->4": 2,
+              "5->5": 4
+            },
+            "mae_penalised": 0.3333333333333333,
+            "n": 6,
+            "n_scored": 6,
+            "off_by_one_accuracy": 1.0
+          },
+          "urgency": {
+            "confusion": {
+              "3->3": 2,
+              "4->4": 2,
+              "5->5": 2
+            },
+            "mae_penalised": 0.0,
+            "n": 6,
+            "n_scored": 6,
+            "off_by_one_accuracy": 1.0
+          },
+          "warmth": {
+            "confusion": {
+              "1->1": 4,
+              "2->2": 2
+            },
+            "mae_penalised": 0.0,
+            "n": 6,
+            "n_scored": 6,
+            "off_by_one_accuracy": 1.0
+          }
+        },
+        "predicted_distribution": {
+          "deference": {
+            "hist": [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            "n": 6,
+            "sd": 0.0
+          },
+          "directness": {
+            "hist": [
+              0,
+              0,
+              4,
+              2,
+              0
+            ],
+            "n": 6,
+            "sd": 0.4714045207910317
+          },
+          "formality": {
+            "hist": [
+              0,
+              0,
+              0,
+              2,
+              4
+            ],
+            "n": 6,
+            "sd": 0.4714045207910317
+          },
+          "urgency": {
+            "hist": [
+              0,
+              0,
+              2,
+              2,
+              2
+            ],
+            "n": 6,
+            "sd": 0.816496580927726
+          },
+          "warmth": {
+            "hist": [
+              4,
+              2,
+              0,
+              0,
+              0
+            ],
+            "n": 6,
+            "sd": 0.4714045207910317
+          }
+        },
+        "worst_axis_mae": 1.0
+      },
+      "nl": {
+        "abstention": {
+          "coverage_of_scorable": 0.9565217391304348,
+          "dodge": 1,
+          "f1": 0.8571428571428571,
+          "over_claim": 0,
+          "over_claim_rate": 0.0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "true_abstain": 3
+        },
+        "acts_macro_f1": 0.6874236874236874,
+        "mean_axis_mae": 0.6782608695652173,
+        "mean_off_by_one": 0.8782608695652174,
+        "per_act": {
+          "APOLOGY": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 1
+          },
+          "APPROVAL": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6
+          },
+          "COMPLAINT": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          },
+          "ESCALATION": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          },
+          "FYI": {
+            "f1": 0.888888888888889,
+            "precision": 1.0,
+            "recall": 0.8,
+            "support": 5
+          },
+          "REQUEST": {
+            "f1": 0.923076923076923,
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "support": 7
+          },
+          "SOCIAL": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          }
+        },
+        "per_axis": {
+          "deference": {
+            "confusion": {
+              "1->3": 2,
+              "2->3": 8,
+              "3->3": 7,
+              "4->3": 1,
+              "4->5": 1,
+              "5->3": 2,
+              "5->4": 1
+            },
+            "mae_penalised": 0.9130434782608695,
+            "n": 23,
+            "n_scored": 22,
+            "off_by_one_accuracy": 0.782608695652174
+          },
+          "directness": {
+            "confusion": {
+              "1->1": 1,
+              "2->2": 1,
+              "2->3": 5,
+              "3->3": 4,
+              "4->4": 6,
+              "5->3": 3,
+              "5->5": 2
+            },
+            "mae_penalised": 0.5652173913043478,
+            "n": 23,
+            "n_scored": 22,
+            "off_by_one_accuracy": 0.8260869565217391
+          },
+          "formality": {
+            "confusion": {
+              "1->3": 1,
+              "2->2": 1,
+              "2->3": 11,
+              "3->3": 3,
+              "3->4": 1,
+              "5->4": 5
+            },
+            "mae_penalised": 0.9130434782608695,
+            "n": 23,
+            "n_scored": 22,
+            "off_by_one_accuracy": 0.9130434782608695
+          },
+          "urgency": {
+            "confusion": {
+              "1->1": 1,
+              "2->1": 1,
+              "3->3": 10,
+              "3->4": 5,
+              "4->4": 4,
+              "5->5": 1
+            },
+            "mae_penalised": 0.34782608695652173,
+            "n": 23,
+            "n_scored": 22,
+            "off_by_one_accuracy": 0.9565217391304348
+          },
+          "warmth": {
+            "confusion": {
+              "1->2": 1,
+              "2->2": 5,
+              "2->3": 7,
+              "3->2": 1,
+              "3->3": 1,
+              "4->3": 1,
+              "4->4": 2,
+              "5->3": 1,
+              "5->4": 1,
+              "5->5": 2
+            },
+            "mae_penalised": 0.6521739130434783,
+            "n": 23,
+            "n_scored": 22,
+            "off_by_one_accuracy": 0.9130434782608695
+          }
+        },
+        "predicted_distribution": {
+          "deference": {
+            "hist": [
+              0,
+              0,
+              20,
+              1,
+              1
+            ],
+            "n": 22,
+            "sd": 0.45681252823276774
+          },
+          "directness": {
+            "hist": [
+              1,
+              1,
+              12,
+              6,
+              2
+            ],
+            "n": 22,
+            "sd": 0.8731533051044794
+          },
+          "formality": {
+            "hist": [
+              0,
+              1,
+              15,
+              6,
+              0
+            ],
+            "n": 22,
+            "sd": 0.5162643950727521
+          },
+          "urgency": {
+            "hist": [
+              2,
+              0,
+              10,
+              9,
+              1
+            ],
+            "n": 22,
+            "sd": 0.9237455196773443
+          },
+          "warmth": {
+            "hist": [
+              0,
+              7,
+              10,
+              3,
+              2
+            ],
+            "n": 22,
+            "sd": 0.9045340337332909
+          }
+        },
+        "worst_axis_mae": 0.9130434782608695
+      }
+    },
+    "per_organisation": {
+      "org_original": {
+        "parties": {
+          "confusion": {
+            "DIFFERENT_PARTY->DIFFERENT_PARTY": 40,
+            "POSSIBLE_SAME_PARTY->DIFFERENT_PARTY": 6,
+            "POSSIBLE_SAME_PARTY->POSSIBLE_SAME_PARTY": 12,
+            "SAME_PARTY->SAME_PARTY": 24
+          },
+          "hard_merge_precision": 1.0,
+          "missing_assignments": 0,
+          "pair_macro_f1": 0.9100775193798448,
+          "per_class": {
+            "DIFFERENT_PARTY": {
+              "f1": 0.9302325581395349,
+              "precision": 0.8695652173913043,
+              "recall": 1.0,
+              "support": 40
+            },
+            "POSSIBLE_SAME_PARTY": {
+              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "support": 18
+            },
+            "SAME_PARTY": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 24
+            }
+          }
+        },
+        "tone": {
+          "abstention": {
+            "coverage_of_scorable": 0.971830985915493,
+            "dodge": 2,
+            "f1": 0.9,
+            "over_claim": 0,
+            "over_claim_rate": 0.0,
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "true_abstain": 9
+          },
+          "acts_macro_f1": 0.9362332112332112,
+          "mean_axis_mae": 0.5774647887323943,
+          "mean_off_by_one": 0.9098591549295774,
+          "per_act": {
+            "APOLOGY": {
+              "f1": 0.923076923076923,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "support": 7
+            },
+            "APPROVAL": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 20
+            },
+            "COMPLAINT": {
+              "f1": 0.888888888888889,
+              "precision": 1.0,
+              "recall": 0.8,
+              "support": 5
+            },
+            "ESCALATION": {
+              "f1": 0.888888888888889,
+              "precision": 1.0,
+              "recall": 0.8,
+              "support": 5
+            },
+            "FYI": {
+              "f1": 0.8750000000000001,
+              "precision": 1.0,
+              "recall": 0.7777777777777778,
+              "support": 9
+            },
+            "REQUEST": {
+              "f1": 0.9777777777777777,
+              "precision": 1.0,
+              "recall": 0.9565217391304348,
+              "support": 23
+            },
+            "SOCIAL": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            }
+          },
+          "per_axis": {
+            "deference": {
+              "confusion": {
+                "1->3": 2,
+                "2->3": 20,
+                "3->3": 23,
+                "3->4": 2,
+                "3->5": 1,
+                "4->3": 13,
+                "4->4": 1,
+                "4->5": 2,
+                "5->3": 3,
+                "5->4": 1,
+                "5->5": 1
+              },
+              "mae_penalised": 0.7605633802816901,
+              "n": 71,
+              "n_scored": 69,
+              "off_by_one_accuracy": 0.8873239436619719
+            },
+            "directness": {
+              "confusion": {
+                "1->1": 2,
+                "2->2": 3,
+                "2->3": 10,
+                "3->3": 12,
+                "3->4": 4,
+                "4->3": 8,
+                "4->4": 18,
+                "5->3": 6,
+                "5->4": 2,
+                "5->5": 4
+              },
+              "mae_penalised": 0.5633802816901409,
+              "n": 71,
+              "n_scored": 69,
+              "off_by_one_accuracy": 0.8873239436619719
+            },
+            "formality": {
+              "confusion": {
+                "1->2": 1,
+                "1->3": 7,
+                "2->2": 6,
+                "2->3": 24,
+                "3->3": 8,
+                "3->4": 3,
+                "4->4": 3,
+                "5->4": 13,
+                "5->5": 4
+              },
+              "mae_penalised": 0.8309859154929577,
+              "n": 71,
+              "n_scored": 69,
+              "off_by_one_accuracy": 0.8732394366197183
+            },
+            "urgency": {
+              "confusion": {
+                "1->1": 3,
+                "2->1": 1,
+                "3->3": 41,
+                "3->4": 6,
+                "4->4": 11,
+                "5->5": 7
+              },
+              "mae_penalised": 0.15492957746478872,
+              "n": 71,
+              "n_scored": 69,
+              "off_by_one_accuracy": 0.971830985915493
+            },
+            "warmth": {
+              "confusion": {
+                "1->1": 6,
+                "1->2": 1,
+                "1->3": 1,
+                "2->2": 16,
+                "2->3": 16,
+                "3->2": 4,
+                "3->3": 4,
+                "3->4": 1,
+                "4->3": 4,
+                "4->4": 4,
+                "5->3": 2,
+                "5->4": 5,
+                "5->5": 5
+              },
+              "mae_penalised": 0.5774647887323944,
+              "n": 71,
+              "n_scored": 69,
+              "off_by_one_accuracy": 0.9295774647887324
+            }
+          },
+          "predicted_distribution": {
+            "deference": {
+              "hist": [
+                0,
+                0,
+                61,
+                4,
+                4
+              ],
+              "n": 69,
+              "sd": 0.5095187197462883
+            },
+            "directness": {
+              "hist": [
+                2,
+                3,
+                36,
+                24,
+                4
+              ],
+              "n": 69,
+              "sd": 0.779650878626827
+            },
+            "formality": {
+              "hist": [
+                0,
+                7,
+                39,
+                19,
+                4
+              ],
+              "n": 69,
+              "sd": 0.724347768092742
+            },
+            "urgency": {
+              "hist": [
+                4,
+                0,
+                41,
+                17,
+                7
+              ],
+              "n": 69,
+              "sd": 0.879173964527716
+            },
+            "warmth": {
+              "hist": [
+                6,
+                21,
+                27,
+                10,
+                5
+              ],
+              "n": 69,
+              "sd": 1.0254071276121002
+            }
+          },
+          "worst_axis_mae": 0.8309859154929577
+        }
+      }
+    }
+  },
+  "external_dependencies": {
+    "failure_behavior": "not_applicable_no_remote_or_paid_runtime_dependency",
+    "used": false
+  },
+  "input_counts": {
+    "messages": 402,
+    "occurrences": 833
+  },
+  "invariant_violations_encountered": {
+    "items": [],
+    "note": "No validator-invariant failure was recorded after the first validated vertical slice. Intentionally corrupted regression fixtures are not counted as development incidents."
+  },
+  "llm_usage": {
+    "calls": 0,
+    "cost": 0,
+    "used": false
+  },
+  "output_counts": {
+    "canonical_parties": 25,
+    "message_participants": 402,
+    "party_assignments": 833,
+    "possible_same_party": 3,
+    "relationship_edges": 0,
+    "relationship_tone_profiles": 64,
+    "tone_observations": 402
+  },
+  "output_hashes": {
+    "authored_region_report.jsonl": "95d9badec46eae71dc109bb08459353f5a4af402dabe56db0767612af6d67e63",
+    "canonical_parties.jsonl": "6233b068f05772b71d6d7b3edc5da3720d548a898590a6d48d01348520fc7af4",
+    "message_participants.jsonl": "6762fc318398e7ac3653641b7a637d3f6ac2108d0d369ae5997093ef3637b87b",
+    "party_assignments.jsonl": "7535ab8521eb73ff94e4a9e3cbbe19159734961ba18f82bf88edb4b6761bcec0",
+    "possible_same_party.jsonl": "124a45bfdbc403653a70f22101e01683a2893f498594060108db380a474b4d50",
+    "relationship_edges.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "relationship_tone_profiles.jsonl": "225e5d43deec78a478c7708a8b90171df677bfad7a7e85326a2079c53bdfa195",
+    "tone_observations.jsonl": "c210b5e22a809b8c637d722f5be925a74cae35e7163e52b4413c5ad2a5728710"
+  },
+  "party_diagnostics": {
+    "addresses_per_party": {
+      "histogram": {
+        "1": 17,
+        "2": 8
+      },
+      "max": 2,
+      "mean": 1.32,
+      "min": 1
+    },
+    "canonical_party_count": 25,
+    "canonical_party_count_by_kind": {
+      "AUTOMATED": 2,
+      "DISTRIBUTION_LIST": 1,
+      "PERSON": 18,
+      "ROLE_MAILBOX": 4
+    },
+    "canonical_party_count_by_org": {
+      "org_original": 25
+    },
+    "occurrences_per_party": {
+      "histogram": {
+        "1": 4,
+        "123": 1,
+        "15": 1,
+        "18": 1,
+        "198": 1,
+        "2": 2,
+        "27": 2,
+        "3": 2,
+        "4": 1,
+        "40": 1,
+        "42": 1,
+        "44": 1,
+        "49": 3,
+        "6": 2,
+        "60": 1,
+        "62": 1
+      },
+      "max": 198,
+      "mean": 33.32,
+      "min": 1
+    },
+    "unresolved_pairs": {
+      "count": 3,
+      "denominator": 528,
+      "denominator_definition": "all same-organisation address-profile pairs evaluated by the resolver",
+      "rate": 0.005681818181818182
+    }
+  },
+  "party_metrics": {
+    "confusion": {
+      "DIFFERENT_PARTY->DIFFERENT_PARTY": 40,
+      "POSSIBLE_SAME_PARTY->DIFFERENT_PARTY": 6,
+      "POSSIBLE_SAME_PARTY->POSSIBLE_SAME_PARTY": 12,
+      "SAME_PARTY->SAME_PARTY": 24
+    },
+    "hard_merge_precision": 1.0,
+    "missing_assignments": 0,
+    "pair_macro_f1": 0.9100775193798448,
+    "per_class": {
+      "DIFFERENT_PARTY": {
+        "f1": 0.9302325581395349,
+        "precision": 0.8695652173913043,
+        "recall": 1.0,
+        "support": 40
+      },
+      "POSSIBLE_SAME_PARTY": {
+        "f1": 0.8,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "support": 18
+      },
+      "SAME_PARTY": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 24
+      }
+    }
+  },
+  "prediction_breakdown": {
+    "by_language": {
+      "en": {
+        "coverage": 0.9354838709677419,
+        "insufficient_evidence": 16,
+        "messages": 248,
+        "scored": 232
+      },
+      "fr": {
+        "coverage": 1.0,
+        "insufficient_evidence": 0,
+        "messages": 41,
+        "scored": 41
+      },
+      "nl": {
+        "coverage": 0.9380530973451328,
+        "insufficient_evidence": 7,
+        "messages": 113,
+        "scored": 106
+      }
+    },
+    "by_organisation": {
+      "org_original": {
+        "coverage": 0.9427860696517413,
+        "insufficient_evidence": 23,
+        "messages": 402,
+        "scored": 379
+      }
+    }
+  },
+  "relationship_edge_audit": {
+    "candidate_relations": {
+      "CLIENT_OF": 1,
+      "EXTERNAL_COUNSEL_FOR": 9
+    },
+    "candidates_found": 10,
+    "decision": "emit_no_edges_without_two_unambiguous_canonical_endpoints",
+    "methodology": "development-only authored-text predicate audit; tone, frequency, titles, signatures, threading, organisation, and workspace are not relationship-edge evidence",
+    "production_grade_candidates": 0,
+    "rejection_reasons": {
+      "referenced_firm_not_canonical_endpoint": 1,
+      "unnamed_client_endpoint": 9
+    },
+    "relationship_edges_emitted": 0
+  },
+  "risk_coverage": {
+    "area_under_risk_coverage_curve": 0.513157,
+    "max_observed_coverage": 0.971831,
+    "note": "Confidence is a coarse heuristic, not a calibrated probability; ties are aggregated at the same threshold.",
+    "points": [
+      {
+        "coverage": 0.535211,
+        "covered": 38,
+        "eligible": 71,
+        "min_confidence": 0.72,
+        "risk_mean_absolute_error": 0.526316
+      },
+      {
+        "coverage": 0.915493,
+        "covered": 65,
+        "eligible": 71,
+        "min_confidence": 0.58,
+        "risk_mean_absolute_error": 0.529231
+      },
+      {
+        "coverage": 0.971831,
+        "covered": 69,
+        "eligible": 71,
+        "min_confidence": 0.46,
+        "risk_mean_absolute_error": 0.536232
+      }
+    ],
+    "risk_definition": "mean per-message absolute error across eligible unmasked tone axes",
+    "unique_confidence_levels": 3
+  },
+  "runtime": {
+    "machine": {
+      "cpu_count": 12,
+      "machine": "arm64",
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "python_version": "3.11.9",
+      "release": "25.6.0",
+      "system": "Darwin",
+      "total_memory_bytes": 25769803776
+    },
+    "peak_memory_measurement": "resource.getrusage(RUSAGE_CHILDREN).ru_maxrss",
+    "peak_rss_bytes": 34947072,
+    "pipeline_wall_seconds": 2.784638
+  },
+  "separation": {
+    "enforcement_note": "Identity and participation are computed before tone; tone fields are never inputs to canonicalization, threading, audience, or access decisions.",
+    "tone_keys_in_identity_outputs": {
+      "count": 0,
+      "examples": []
+    },
+    "tone_used_in_access_decisions": false,
+    "tone_used_in_identity_layer": false
+  },
+  "temporal_trend_diagnostics": {
+    "early_late_delta_summary": {
+      "deference": {
+        "max": 0.333,
+        "mean": -0.029,
+        "median": 0.0,
+        "min": -0.75,
+        "support": 24
+      },
+      "directness": {
+        "max": 0.833,
+        "mean": 0.11,
+        "median": 0.1805,
+        "min": -0.6,
+        "support": 24
+      },
+      "formality": {
+        "max": 0.8,
+        "mean": -0.137,
+        "median": 0.0,
+        "min": -1.4,
+        "support": 24
+      },
+      "urgency": {
+        "max": 0.75,
+        "mean": -0.112,
+        "median": 0.0,
+        "min": -2.0,
+        "support": 24
+      },
+      "warmth": {
+        "max": 1,
+        "mean": -0.089,
+        "median": 0.0,
+        "min": -2,
+        "support": 24
+      }
+    },
+    "eligible_for_numeric_early_late_analysis": 24,
+    "methodology": {
+      "delta": "unweighted_late_mean_minus_early_mean_per_tone_axis",
+      "interpretation": "development_numeric_diagnostic_not_production_trend",
+      "minimum_observations_per_side": 3,
+      "minimum_scored_observations": 6,
+      "minimum_time_span_days": 30,
+      "split": "calendar_midpoint_of_oldest_and_newest_scored_observation"
+    },
+    "production_trend_policy": "remain_null_without_stronger_longitudinal_semantics",
+    "profiles_with_enough_scored_samples": 30,
+    "profiles_with_valid_temporal_ordering": 50,
+    "rejection_reasons": {
+      "insufficient_late_support": 6,
+      "insufficient_samples": 34
+    },
+    "scored_sample_count_distribution": {
+      "1": 14,
+      "10": 3,
+      "11": 1,
+      "12": 3,
+      "13": 2,
+      "14": 1,
+      "15": 1,
+      "2": 7,
+      "22": 1,
+      "27": 1,
+      "3": 3,
+      "4": 5,
+      "5": 5,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 4
+    },
+    "time_span_days": {
+      "buckets": {
+        "30_to_lt_60_days": 3,
+        "7_to_lt_30_days": 3,
+        "at_least_60_days": 36,
+        "gt_0_lt_7_days": 8,
+        "zero": 14
+      },
+      "max": 84.192,
+      "mean": 43.337,
+      "median": 63.957,
+      "min": 0.0,
+      "valid_profiles": 64
+    },
+    "total_directional_profiles": 64
+  },
+  "thread_diagnostics": {
+    "thread_count": 178,
+    "thread_size_distribution": {
+      "histogram": {
+        "1": 33,
+        "2": 89,
+        "20": 1,
+        "3": 51,
+        "4": 3,
+        "6": 1
+      },
+      "max": 20,
+      "mean": 2.258426966292135,
+      "median": 2.0,
+      "min": 1
+    }
+  },
+  "tone_metrics": {
+    "abstention": {
+      "coverage_of_scorable": 0.971830985915493,
+      "dodge": 2,
+      "f1": 0.9,
+      "over_claim": 0,
+      "over_claim_rate": 0.0,
+      "precision": 0.8181818181818182,
+      "recall": 1.0,
+      "true_abstain": 9
+    },
+    "acts_macro_f1": 0.9362332112332112,
+    "mean_axis_mae": 0.5774647887323943,
+    "mean_off_by_one": 0.9098591549295774,
+    "per_act": {
+      "APOLOGY": {
+        "f1": 0.923076923076923,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "support": 7
+      },
+      "APPROVAL": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 20
+      },
+      "COMPLAINT": {
+        "f1": 0.888888888888889,
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 5
+      },
+      "ESCALATION": {
+        "f1": 0.888888888888889,
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 5
+      },
+      "FYI": {
+        "f1": 0.8750000000000001,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "support": 9
+      },
+      "REQUEST": {
+        "f1": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9565217391304348,
+        "support": 23
+      },
+      "SOCIAL": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 3
+      }
+    },
+    "per_axis": {
+      "deference": {
+        "confusion": {
+          "1->3": 2,
+          "2->3": 20,
+          "3->3": 23,
+          "3->4": 2,
+          "3->5": 1,
+          "4->3": 13,
+          "4->4": 1,
+          "4->5": 2,
+          "5->3": 3,
+          "5->4": 1,
+          "5->5": 1
+        },
+        "mae_penalised": 0.7605633802816901,
+        "n": 71,
+        "n_scored": 69,
+        "off_by_one_accuracy": 0.8873239436619719
+      },
+      "directness": {
+        "confusion": {
+          "1->1": 2,
+          "2->2": 3,
+          "2->3": 10,
+          "3->3": 12,
+          "3->4": 4,
+          "4->3": 8,
+          "4->4": 18,
+          "5->3": 6,
+          "5->4": 2,
+          "5->5": 4
+        },
+        "mae_penalised": 0.5633802816901409,
+        "n": 71,
+        "n_scored": 69,
+        "off_by_one_accuracy": 0.8873239436619719
+      },
+      "formality": {
+        "confusion": {
+          "1->2": 1,
+          "1->3": 7,
+          "2->2": 6,
+          "2->3": 24,
+          "3->3": 8,
+          "3->4": 3,
+          "4->4": 3,
+          "5->4": 13,
+          "5->5": 4
+        },
+        "mae_penalised": 0.8309859154929577,
+        "n": 71,
+        "n_scored": 69,
+        "off_by_one_accuracy": 0.8732394366197183
+      },
+      "urgency": {
+        "confusion": {
+          "1->1": 3,
+          "2->1": 1,
+          "3->3": 41,
+          "3->4": 6,
+          "4->4": 11,
+          "5->5": 7
+        },
+        "mae_penalised": 0.15492957746478872,
+        "n": 71,
+        "n_scored": 69,
+        "off_by_one_accuracy": 0.971830985915493
+      },
+      "warmth": {
+        "confusion": {
+          "1->1": 6,
+          "1->2": 1,
+          "1->3": 1,
+          "2->2": 16,
+          "2->3": 16,
+          "3->2": 4,
+          "3->3": 4,
+          "3->4": 1,
+          "4->3": 4,
+          "4->4": 4,
+          "5->3": 2,
+          "5->4": 5,
+          "5->5": 5
+        },
+        "mae_penalised": 0.5774647887323944,
+        "n": 71,
+        "n_scored": 69,
+        "off_by_one_accuracy": 0.9295774647887324
+      }
+    },
+    "predicted_distribution": {
+      "deference": {
+        "hist": [
+          0,
+          0,
+          61,
+          4,
+          4
+        ],
+        "n": 69,
+        "sd": 0.5095187197462883
+      },
+      "directness": {
+        "hist": [
+          2,
+          3,
+          36,
+          24,
+          4
+        ],
+        "n": 69,
+        "sd": 0.779650878626827
+      },
+      "formality": {
+        "hist": [
+          0,
+          7,
+          39,
+          19,
+          4
+        ],
+        "n": 69,
+        "sd": 0.724347768092742
+      },
+      "urgency": {
+        "hist": [
+          4,
+          0,
+          41,
+          17,
+          7
+        ],
+        "n": 69,
+        "sd": 0.879173964527716
+      },
+      "warmth": {
+        "hist": [
+          6,
+          21,
+          27,
+          10,
+          5
+        ],
+        "n": 69,
+        "sd": 1.0254071276121002
+      }
+    },
+    "worst_axis_mae": 0.8309859154929577
+  }
+}

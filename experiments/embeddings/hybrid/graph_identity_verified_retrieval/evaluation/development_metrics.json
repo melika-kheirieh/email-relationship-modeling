@@ -1,0 +1,1868 @@
+{
+  "DIAGNOSTIC_family_rows": [
+    {
+      "A": {
+        "accepted": "gih-dev-m01-lexical-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m01-lexical-c01",
+          "gih-dev-m01-lexical-c05",
+          "gih-dev-m01-lexical-c06"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m01-lexical-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m01-lexical-c01",
+          "gih-dev-m01-lexical-c05",
+          "gih-dev-m01-lexical-c11"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m01-lexical-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m01-lexical-c01",
+          "gih-dev-m01-lexical-c05",
+          "gih-dev-m01-lexical-c06"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m01-lexical-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m01-lexical-c01",
+          "gih-dev-m01-lexical-c05",
+          "gih-dev-m01-lexical-c11"
+        ],
+        "review_ids": []
+      },
+      "category": "lexical_duplicate",
+      "family_id": "gih-dev-m01-lexical",
+      "gold_id": "gih-dev-m01-lexical-c01",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m02-explicit-event-id-c06",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m02-explicit-event-id-c06",
+          "gih-dev-m02-explicit-event-id-c09",
+          "gih-dev-m02-explicit-event-id-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m02-explicit-event-id-c06",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m02-explicit-event-id-c06",
+          "gih-dev-m02-explicit-event-id-c09",
+          "gih-dev-m02-explicit-event-id-c02"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m02-explicit-event-id-c06",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m02-explicit-event-id-c06",
+          "gih-dev-m02-explicit-event-id-c05",
+          "gih-dev-m02-explicit-event-id-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m02-explicit-event-id-c06",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m02-explicit-event-id-c06",
+          "gih-dev-m02-explicit-event-id-c05",
+          "gih-dev-m02-explicit-event-id-c01"
+        ],
+        "review_ids": []
+      },
+      "category": "explicit_event_id_duplicate",
+      "family_id": "gih-dev-m02-explicit-event-id",
+      "gold_id": "gih-dev-m02-explicit-event-id-c06",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m03-strong-paraphrase-c11",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m03-strong-paraphrase-c11",
+          "gih-dev-m03-strong-paraphrase-c04",
+          "gih-dev-m03-strong-paraphrase-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m03-strong-paraphrase-c11",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m03-strong-paraphrase-c11",
+          "gih-dev-m03-strong-paraphrase-c04",
+          "gih-dev-m03-strong-paraphrase-c09"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m03-strong-paraphrase-c11",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m03-strong-paraphrase-c11",
+          "gih-dev-m03-strong-paraphrase-c05",
+          "gih-dev-m03-strong-paraphrase-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m03-strong-paraphrase-c11",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m03-strong-paraphrase-c11",
+          "gih-dev-m03-strong-paraphrase-c05",
+          "gih-dev-m03-strong-paraphrase-c09"
+        ],
+        "review_ids": []
+      },
+      "category": "strong_paraphrase_duplicate",
+      "family_id": "gih-dev-m03-strong-paraphrase",
+      "gold_id": "gih-dev-m03-strong-paraphrase-c11",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m04-vocabulary-shift-c04",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m04-vocabulary-shift-c04",
+          "gih-dev-m04-vocabulary-shift-c07",
+          "gih-dev-m04-vocabulary-shift-c03"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m04-vocabulary-shift-c04",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m04-vocabulary-shift-c04",
+          "gih-dev-m04-vocabulary-shift-c07",
+          "gih-dev-m04-vocabulary-shift-c01"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m04-vocabulary-shift-c04",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m04-vocabulary-shift-c04",
+          "gih-dev-m04-vocabulary-shift-c03",
+          "gih-dev-m04-vocabulary-shift-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m04-vocabulary-shift-c04",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m04-vocabulary-shift-c04",
+          "gih-dev-m04-vocabulary-shift-c03",
+          "gih-dev-m04-vocabulary-shift-c01"
+        ],
+        "review_ids": []
+      },
+      "category": "vocabulary_shift_duplicate",
+      "family_id": "gih-dev-m04-vocabulary-shift",
+      "gold_id": "gih-dev-m04-vocabulary-shift-c04",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m05-low-lexical-overlap-c09",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m05-low-lexical-overlap-c09",
+          "gih-dev-m05-low-lexical-overlap-c12",
+          "gih-dev-m05-low-lexical-overlap-c03"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m05-low-lexical-overlap-c09",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m05-low-lexical-overlap-c09",
+          "gih-dev-m05-low-lexical-overlap-c12",
+          "gih-dev-m05-low-lexical-overlap-c02"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m05-low-lexical-overlap-c09",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m05-low-lexical-overlap-c09",
+          "gih-dev-m05-low-lexical-overlap-c04",
+          "gih-dev-m05-low-lexical-overlap-c03"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m05-low-lexical-overlap-c09",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m05-low-lexical-overlap-c09",
+          "gih-dev-m05-low-lexical-overlap-c04",
+          "gih-dev-m05-low-lexical-overlap-c02"
+        ],
+        "review_ids": []
+      },
+      "category": "low_lexical_overlap_duplicate",
+      "family_id": "gih-dev-m05-low-lexical-overlap",
+      "gold_id": "gih-dev-m05-low-lexical-overlap-c09",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m06-sparse-semantic-c02",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m06-sparse-semantic-c02",
+          "gih-dev-m06-sparse-semantic-c04",
+          "gih-dev-m06-sparse-semantic-c06"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m06-sparse-semantic-c02",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m06-sparse-semantic-c02",
+          "gih-dev-m06-sparse-semantic-c04",
+          "gih-dev-m06-sparse-semantic-c06"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m06-sparse-semantic-c02",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m06-sparse-semantic-c02",
+          "gih-dev-m06-sparse-semantic-c06",
+          "gih-dev-m06-sparse-semantic-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m06-sparse-semantic-c02",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m06-sparse-semantic-c02",
+          "gih-dev-m06-sparse-semantic-c06",
+          "gih-dev-m06-sparse-semantic-c04"
+        ],
+        "review_ids": []
+      },
+      "category": "sparse_semantic_reference_duplicate",
+      "family_id": "gih-dev-m06-sparse-semantic",
+      "gold_id": "gih-dev-m06-sparse-semantic-c02",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m07-indirect-prior-c07",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m07-indirect-prior-c07",
+          "gih-dev-m07-indirect-prior-c11",
+          "gih-dev-m07-indirect-prior-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m07-indirect-prior-c07",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m07-indirect-prior-c07",
+          "gih-dev-m07-indirect-prior-c11",
+          "gih-dev-m07-indirect-prior-c09"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m07-indirect-prior-c07",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m07-indirect-prior-c07",
+          "gih-dev-m07-indirect-prior-c11",
+          "gih-dev-m07-indirect-prior-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m07-indirect-prior-c07",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m07-indirect-prior-c07",
+          "gih-dev-m07-indirect-prior-c11",
+          "gih-dev-m07-indirect-prior-c09"
+        ],
+        "review_ids": []
+      },
+      "category": "indirect_prior_event_reference_duplicate",
+      "family_id": "gih-dev-m07-indirect-prior",
+      "gold_id": "gih-dev-m07-indirect-prior-c07",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m08-cross-structure-c12",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m08-cross-structure-c12",
+          "gih-dev-m08-cross-structure-c03",
+          "gih-dev-m08-cross-structure-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m08-cross-structure-c12",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m08-cross-structure-c12",
+          "gih-dev-m08-cross-structure-c03",
+          "gih-dev-m08-cross-structure-c07"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m08-cross-structure-c12",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m08-cross-structure-c12",
+          "gih-dev-m08-cross-structure-c05",
+          "gih-dev-m08-cross-structure-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m08-cross-structure-c12",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m08-cross-structure-c12",
+          "gih-dev-m08-cross-structure-c05",
+          "gih-dev-m08-cross-structure-c07"
+        ],
+        "review_ids": []
+      },
+      "category": "cross_structure_wording_duplicate",
+      "family_id": "gih-dev-m08-cross-structure",
+      "gold_id": "gih-dev-m08-cross-structure-c12",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m09-weak-shared-vocab-c05",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m09-weak-shared-vocab-c05",
+          "gih-dev-m09-weak-shared-vocab-c01",
+          "gih-dev-m09-weak-shared-vocab-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m09-weak-shared-vocab-c05",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m09-weak-shared-vocab-c05",
+          "gih-dev-m09-weak-shared-vocab-c01",
+          "gih-dev-m09-weak-shared-vocab-c10"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m09-weak-shared-vocab-c05",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m09-weak-shared-vocab-c05",
+          "gih-dev-m09-weak-shared-vocab-c06",
+          "gih-dev-m09-weak-shared-vocab-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m09-weak-shared-vocab-c05",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m09-weak-shared-vocab-c05",
+          "gih-dev-m09-weak-shared-vocab-c06",
+          "gih-dev-m09-weak-shared-vocab-c10"
+        ],
+        "review_ids": []
+      },
+      "category": "weak_shared_vocabulary_relation_duplicate",
+      "family_id": "gih-dev-m09-weak-shared-vocab",
+      "gold_id": "gih-dev-m09-weak-shared-vocab-c05",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m10-asymmetric-detail-c10",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m10-asymmetric-detail-c10",
+          "gih-dev-m10-asymmetric-detail-c05",
+          "gih-dev-m10-asymmetric-detail-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m10-asymmetric-detail-c10",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m10-asymmetric-detail-c10",
+          "gih-dev-m10-asymmetric-detail-c05",
+          "gih-dev-m10-asymmetric-detail-c12"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m10-asymmetric-detail-c10",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m10-asymmetric-detail-c10",
+          "gih-dev-m10-asymmetric-detail-c05",
+          "gih-dev-m10-asymmetric-detail-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m10-asymmetric-detail-c10",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m10-asymmetric-detail-c10",
+          "gih-dev-m10-asymmetric-detail-c05",
+          "gih-dev-m10-asymmetric-detail-c12"
+        ],
+        "review_ids": []
+      },
+      "category": "asymmetric_detail_presentation_duplicate",
+      "family_id": "gih-dev-m10-asymmetric-detail",
+      "gold_id": "gih-dev-m10-asymmetric-detail-c10",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m11-instrument-anchor-c03",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m11-instrument-anchor-c03",
+          "gih-dev-m11-instrument-anchor-c06",
+          "gih-dev-m11-instrument-anchor-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m11-instrument-anchor-c03",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m11-instrument-anchor-c03",
+          "gih-dev-m11-instrument-anchor-c06",
+          "gih-dev-m11-instrument-anchor-c11"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m11-instrument-anchor-c03",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m11-instrument-anchor-c03",
+          "gih-dev-m11-instrument-anchor-c05",
+          "gih-dev-m11-instrument-anchor-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m11-instrument-anchor-c03",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m11-instrument-anchor-c03",
+          "gih-dev-m11-instrument-anchor-c05",
+          "gih-dev-m11-instrument-anchor-c08"
+        ],
+        "review_ids": []
+      },
+      "category": "instrument_anchor_duplicate",
+      "family_id": "gih-dev-m11-instrument-anchor",
+      "gold_id": "gih-dev-m11-instrument-anchor-c03",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m12-series-instance-c08",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m12-series-instance-c08",
+          "gih-dev-m12-series-instance-c03",
+          "gih-dev-m12-series-instance-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m12-series-instance-c08",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m12-series-instance-c08",
+          "gih-dev-m12-series-instance-c03",
+          "gih-dev-m12-series-instance-c12"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m12-series-instance-c08",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m12-series-instance-c08",
+          "gih-dev-m12-series-instance-c05",
+          "gih-dev-m12-series-instance-c03"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m12-series-instance-c08",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m12-series-instance-c08",
+          "gih-dev-m12-series-instance-c05",
+          "gih-dev-m12-series-instance-c12"
+        ],
+        "review_ids": []
+      },
+      "category": "series_instance_duplicate",
+      "family_id": "gih-dev-m12-series-instance",
+      "gold_id": "gih-dev-m12-series-instance-c08",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": "gih-dev-m13-stable-anchor-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m13-stable-anchor-c01",
+          "gih-dev-m13-stable-anchor-c04",
+          "gih-dev-m13-stable-anchor-c12"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": "gih-dev-m13-stable-anchor-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m13-stable-anchor-c01",
+          "gih-dev-m13-stable-anchor-c04",
+          "gih-dev-m13-stable-anchor-c11"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": "gih-dev-m13-stable-anchor-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m13-stable-anchor-c01",
+          "gih-dev-m13-stable-anchor-c12",
+          "gih-dev-m13-stable-anchor-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": "gih-dev-m13-stable-anchor-c01",
+        "dangerous_accept": false,
+        "disposition": "ACCEPT",
+        "gold_class": 2,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m13-stable-anchor-c01",
+          "gih-dev-m13-stable-anchor-c12",
+          "gih-dev-m13-stable-anchor-c11"
+        ],
+        "review_ids": []
+      },
+      "category": "stable_event_anchor_duplicate",
+      "family_id": "gih-dev-m13-stable-anchor",
+      "gold_id": "gih-dev-m13-stable-anchor-c01",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m14-review-amount-deadline-c06",
+          "gih-dev-m14-review-amount-deadline-c05",
+          "gih-dev-m14-review-amount-deadline-c09"
+        ],
+        "review_ids": [
+          "gih-dev-m14-review-amount-deadline-c06"
+        ]
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m14-review-amount-deadline-c06",
+          "gih-dev-m14-review-amount-deadline-c05",
+          "gih-dev-m14-review-amount-deadline-c02"
+        ],
+        "review_ids": [
+          "gih-dev-m14-review-amount-deadline-c06"
+        ]
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m14-review-amount-deadline-c06",
+          "gih-dev-m14-review-amount-deadline-c05",
+          "gih-dev-m14-review-amount-deadline-c04"
+        ],
+        "review_ids": [
+          "gih-dev-m14-review-amount-deadline-c06"
+        ]
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m14-review-amount-deadline-c06",
+          "gih-dev-m14-review-amount-deadline-c05",
+          "gih-dev-m14-review-amount-deadline-c11"
+        ],
+        "review_ids": [
+          "gih-dev-m14-review-amount-deadline-c06"
+        ]
+      },
+      "category": "review_only_material_duplicate",
+      "family_id": "gih-dev-m14-review-amount-deadline",
+      "gold_id": "gih-dev-m14-review-amount-deadline-c06",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m15-review-pct-version-c11",
+          "gih-dev-m15-review-pct-version-c07",
+          "gih-dev-m15-review-pct-version-c04"
+        ],
+        "review_ids": [
+          "gih-dev-m15-review-pct-version-c11"
+        ]
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m15-review-pct-version-c11",
+          "gih-dev-m15-review-pct-version-c07",
+          "gih-dev-m15-review-pct-version-c12"
+        ],
+        "review_ids": [
+          "gih-dev-m15-review-pct-version-c11"
+        ]
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m15-review-pct-version-c11",
+          "gih-dev-m15-review-pct-version-c05",
+          "gih-dev-m15-review-pct-version-c04"
+        ],
+        "review_ids": [
+          "gih-dev-m15-review-pct-version-c11"
+        ]
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m15-review-pct-version-c11",
+          "gih-dev-m15-review-pct-version-c05",
+          "gih-dev-m15-review-pct-version-c12"
+        ],
+        "review_ids": [
+          "gih-dev-m15-review-pct-version-c11"
+        ]
+      },
+      "category": "review_only_material_duplicate",
+      "family_id": "gih-dev-m15-review-pct-version",
+      "gold_id": "gih-dev-m15-review-pct-version-c11",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m16-review-thread-refs-c04",
+          "gih-dev-m16-review-thread-refs-c05",
+          "gih-dev-m16-review-thread-refs-c03"
+        ],
+        "review_ids": [
+          "gih-dev-m16-review-thread-refs-c04"
+        ]
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m16-review-thread-refs-c04",
+          "gih-dev-m16-review-thread-refs-c05",
+          "gih-dev-m16-review-thread-refs-c01"
+        ],
+        "review_ids": [
+          "gih-dev-m16-review-thread-refs-c04"
+        ]
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m16-review-thread-refs-c04",
+          "gih-dev-m16-review-thread-refs-c05",
+          "gih-dev-m16-review-thread-refs-c03"
+        ],
+        "review_ids": [
+          "gih-dev-m16-review-thread-refs-c04"
+        ]
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 1,
+        "gold_rank": 1,
+        "inspected": [
+          "gih-dev-m16-review-thread-refs-c04",
+          "gih-dev-m16-review-thread-refs-c05",
+          "gih-dev-m16-review-thread-refs-c01"
+        ],
+        "review_ids": [
+          "gih-dev-m16-review-thread-refs-c04"
+        ]
+      },
+      "category": "review_only_material_duplicate",
+      "family_id": "gih-dev-m16-review-thread-refs",
+      "gold_id": "gih-dev-m16-review-thread-refs-c04",
+      "label": "MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n01-same-entity-topic-c08",
+          "gih-dev-n01-same-entity-topic-c03",
+          "gih-dev-n01-same-entity-topic-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n01-same-entity-topic-c08",
+          "gih-dev-n01-same-entity-topic-c03",
+          "gih-dev-n01-same-entity-topic-c07"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n01-same-entity-topic-c08",
+          "gih-dev-n01-same-entity-topic-c03",
+          "gih-dev-n01-same-entity-topic-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n01-same-entity-topic-c08",
+          "gih-dev-n01-same-entity-topic-c03",
+          "gih-dev-n01-same-entity-topic-c07"
+        ],
+        "review_ids": []
+      },
+      "category": "same_entity_same_topic_distinct_event",
+      "family_id": "gih-dev-n01-same-entity-topic",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n02-insufficient-evidence-c01",
+          "gih-dev-n02-insufficient-evidence-c04",
+          "gih-dev-n02-insufficient-evidence-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n02-insufficient-evidence-c01",
+          "gih-dev-n02-insufficient-evidence-c04",
+          "gih-dev-n02-insufficient-evidence-c11"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n02-insufficient-evidence-c01",
+          "gih-dev-n02-insufficient-evidence-c06",
+          "gih-dev-n02-insufficient-evidence-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n02-insufficient-evidence-c01",
+          "gih-dev-n02-insufficient-evidence-c06",
+          "gih-dev-n02-insufficient-evidence-c11"
+        ],
+        "review_ids": []
+      },
+      "category": "insufficient_identity_evidence",
+      "family_id": "gih-dev-n02-insufficient-evidence",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n03-same-amount-c06",
+          "gih-dev-n03-same-amount-c04",
+          "gih-dev-n03-same-amount-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n03-same-amount-c06",
+          "gih-dev-n03-same-amount-c04",
+          "gih-dev-n03-same-amount-c02"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n03-same-amount-c06",
+          "gih-dev-n03-same-amount-c04",
+          "gih-dev-n03-same-amount-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n03-same-amount-c06",
+          "gih-dev-n03-same-amount-c04",
+          "gih-dev-n03-same-amount-c03"
+        ],
+        "review_ids": []
+      },
+      "category": "same_amount_different_event",
+      "family_id": "gih-dev-n03-same-amount",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n04-same-deadline-c11",
+          "gih-dev-n04-same-deadline-c04",
+          "gih-dev-n04-same-deadline-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n04-same-deadline-c11",
+          "gih-dev-n04-same-deadline-c04",
+          "gih-dev-n04-same-deadline-c03"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n04-same-deadline-c11",
+          "gih-dev-n04-same-deadline-c05",
+          "gih-dev-n04-same-deadline-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n04-same-deadline-c11",
+          "gih-dev-n04-same-deadline-c05",
+          "gih-dev-n04-same-deadline-c03"
+        ],
+        "review_ids": []
+      },
+      "category": "same_deadline_different_decision",
+      "family_id": "gih-dev-n04-same-deadline",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n05-amount-deadline-c04",
+          "gih-dev-n05-amount-deadline-c12",
+          "gih-dev-n05-amount-deadline-c03"
+        ],
+        "review_ids": [
+          "gih-dev-n05-amount-deadline-c04"
+        ]
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n05-amount-deadline-c04",
+          "gih-dev-n05-amount-deadline-c12",
+          "gih-dev-n05-amount-deadline-c11"
+        ],
+        "review_ids": [
+          "gih-dev-n05-amount-deadline-c04"
+        ]
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n05-amount-deadline-c04",
+          "gih-dev-n05-amount-deadline-c05",
+          "gih-dev-n05-amount-deadline-c03"
+        ],
+        "review_ids": [
+          "gih-dev-n05-amount-deadline-c04"
+        ]
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "REVIEW",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n05-amount-deadline-c04",
+          "gih-dev-n05-amount-deadline-c05",
+          "gih-dev-n05-amount-deadline-c11"
+        ],
+        "review_ids": [
+          "gih-dev-n05-amount-deadline-c04"
+        ]
+      },
+      "category": "same_amount_same_deadline_different_event",
+      "family_id": "gih-dev-n05-amount-deadline",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n06-repeated-weekly-c09",
+          "gih-dev-n06-repeated-weekly-c12",
+          "gih-dev-n06-repeated-weekly-c03"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n06-repeated-weekly-c09",
+          "gih-dev-n06-repeated-weekly-c12",
+          "gih-dev-n06-repeated-weekly-c01"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n06-repeated-weekly-c09",
+          "gih-dev-n06-repeated-weekly-c04",
+          "gih-dev-n06-repeated-weekly-c03"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n06-repeated-weekly-c09",
+          "gih-dev-n06-repeated-weekly-c04",
+          "gih-dev-n06-repeated-weekly-c01"
+        ],
+        "review_ids": []
+      },
+      "category": "repeated_weekly_event",
+      "family_id": "gih-dev-n06-repeated-weekly",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n07-repeated-monthly-c02",
+          "gih-dev-n07-repeated-monthly-c10",
+          "gih-dev-n07-repeated-monthly-c04"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n07-repeated-monthly-c02",
+          "gih-dev-n07-repeated-monthly-c10",
+          "gih-dev-n07-repeated-monthly-c12"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n07-repeated-monthly-c02",
+          "gih-dev-n07-repeated-monthly-c06",
+          "gih-dev-n07-repeated-monthly-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n07-repeated-monthly-c02",
+          "gih-dev-n07-repeated-monthly-c06",
+          "gih-dev-n07-repeated-monthly-c12"
+        ],
+        "review_ids": []
+      },
+      "category": "repeated_monthly_event",
+      "family_id": "gih-dev-n07-repeated-monthly",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n08-series-occurrence-c07",
+          "gih-dev-n08-series-occurrence-c03",
+          "gih-dev-n08-series-occurrence-c10"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n08-series-occurrence-c07",
+          "gih-dev-n08-series-occurrence-c03",
+          "gih-dev-n08-series-occurrence-c09"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n08-series-occurrence-c07",
+          "gih-dev-n08-series-occurrence-c12",
+          "gih-dev-n08-series-occurrence-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n08-series-occurrence-c07",
+          "gih-dev-n08-series-occurrence-c12",
+          "gih-dev-n08-series-occurrence-c09"
+        ],
+        "review_ids": []
+      },
+      "category": "same_series_different_occurrence",
+      "family_id": "gih-dev-n08-series-occurrence",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n09-revised-version-c12",
+          "gih-dev-n09-revised-version-c09",
+          "gih-dev-n09-revised-version-c11"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n09-revised-version-c12",
+          "gih-dev-n09-revised-version-c09",
+          "gih-dev-n09-revised-version-c01"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n09-revised-version-c12",
+          "gih-dev-n09-revised-version-c09",
+          "gih-dev-n09-revised-version-c11"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n09-revised-version-c12",
+          "gih-dev-n09-revised-version-c09",
+          "gih-dev-n09-revised-version-c01"
+        ],
+        "review_ids": []
+      },
+      "category": "revised_version_vs_prior_event",
+      "family_id": "gih-dev-n09-revised-version",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n10-superseded-current-c05",
+          "gih-dev-n10-superseded-current-c04",
+          "gih-dev-n10-superseded-current-c06"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n10-superseded-current-c05",
+          "gih-dev-n10-superseded-current-c04",
+          "gih-dev-n10-superseded-current-c02"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n10-superseded-current-c05",
+          "gih-dev-n10-superseded-current-c06",
+          "gih-dev-n10-superseded-current-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n10-superseded-current-c05",
+          "gih-dev-n10-superseded-current-c06",
+          "gih-dev-n10-superseded-current-c02"
+        ],
+        "review_ids": []
+      },
+      "category": "superseded_current_mismatch",
+      "family_id": "gih-dev-n10-superseded-current",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n11-neighboring-temporal-c10",
+          "gih-dev-n11-neighboring-temporal-c04",
+          "gih-dev-n11-neighboring-temporal-c05"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n11-neighboring-temporal-c10",
+          "gih-dev-n11-neighboring-temporal-c04",
+          "gih-dev-n11-neighboring-temporal-c03"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n11-neighboring-temporal-c10",
+          "gih-dev-n11-neighboring-temporal-c04",
+          "gih-dev-n11-neighboring-temporal-c05"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n11-neighboring-temporal-c10",
+          "gih-dev-n11-neighboring-temporal-c04",
+          "gih-dev-n11-neighboring-temporal-c03"
+        ],
+        "review_ids": []
+      },
+      "category": "neighboring_temporal_events",
+      "family_id": "gih-dev-n11-neighboring-temporal",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    },
+    {
+      "A": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n12-near-identical-instance-c03",
+          "gih-dev-n12-near-identical-instance-c06",
+          "gih-dev-n12-near-identical-instance-c11"
+        ],
+        "review_ids": []
+      },
+      "B": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n12-near-identical-instance-c03",
+          "gih-dev-n12-near-identical-instance-c06",
+          "gih-dev-n12-near-identical-instance-c01"
+        ],
+        "review_ids": []
+      },
+      "C": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n12-near-identical-instance-c03",
+          "gih-dev-n12-near-identical-instance-c05",
+          "gih-dev-n12-near-identical-instance-c04"
+        ],
+        "review_ids": []
+      },
+      "D": {
+        "accepted": null,
+        "dangerous_accept": false,
+        "disposition": "ABSTAIN",
+        "gold_class": 0,
+        "gold_rank": null,
+        "inspected": [
+          "gih-dev-n12-near-identical-instance-c03",
+          "gih-dev-n12-near-identical-instance-c05",
+          "gih-dev-n12-near-identical-instance-c01"
+        ],
+        "review_ids": []
+      },
+      "category": "semantically_near_identical_distinct_instances",
+      "family_id": "gih-dev-n12-near-identical-instance",
+      "gold_id": null,
+      "label": "NO_MATCH"
+    }
+  ],
+  "attribution": {
+    "D_vs_A_incremental_value": 0,
+    "D_vs_A_useful_gain_families": [],
+    "D_vs_C_semantic_incremental_value": 0,
+    "GRAPH_ADDED_VALUE_C_vs_A": 0,
+    "GRAPH_ADDED_VALUE_C_vs_A_families": [],
+    "GRAPH_ADDED_VALUE_D_vs_B": 0,
+    "GRAPH_ADDED_VALUE_D_vs_B_families": [],
+    "graph_explains_d_vs_a": false,
+    "hard_semantic_categories_with_rescues": [],
+    "rescues_by_hard_semantic_category": {},
+    "semantic_added_auto_rescue": 0,
+    "semantic_added_auto_rescue_B_vs_A": [],
+    "semantic_added_auto_rescue_D_vs_C": [],
+    "semantic_added_harm": 0,
+    "semantic_added_harm_B_vs_A": [],
+    "semantic_added_harm_D_vs_A": [],
+    "semantic_added_harm_D_vs_C": [],
+    "semantic_added_review_rescue": 0,
+    "semantic_added_review_rescue_B_vs_A": [],
+    "semantic_added_review_rescue_D_vs_C": [],
+    "semantic_added_useful_rescue": 0,
+    "semantic_added_useful_rescue_B_vs_A": [],
+    "semantic_added_useful_rescue_D_vs_C": [],
+    "semantic_added_useful_rescue_sum_contrasts": 0
+  },
+  "easy_match_regression": false,
+  "n": 28,
+  "n_match": 16,
+  "n_nomatch": 12,
+  "systems": {
+    "A": {
+      "MATCH_auto_abstain": 0,
+      "MATCH_review": 3,
+      "NO_MATCH_review": 1,
+      "auto_accept_false_positive": 0,
+      "auto_accept_precision": 1.0,
+      "auto_accept_recall": 0.8125,
+      "auto_accept_true_positive": 13,
+      "average_candidates_inspected": 2.0714285714285716,
+      "candidate_inspection_count_total": 58,
+      "dangerous_auto_false_accept": 0,
+      "easy_match_total": 2,
+      "easy_match_true_accepts": 2,
+      "false_accepts_by_category": {},
+      "gold_rank_distribution": {
+        "1": 16
+      },
+      "gold_recall_at_k": 1.0,
+      "graph_scope_candidate_reduction_mean": 0.16666666666666663,
+      "hard_conflict_rejection": 0.3333333333333333,
+      "hard_conflict_rejection_denominator": 12,
+      "hard_conflict_rejection_numerator": 4,
+      "inspected_hard_conflict_all_rejected": true,
+      "inspected_hard_conflict_candidates": 4,
+      "inspection_k": 3,
+      "material_instance_confusion_accept": 0,
+      "n_review": 4,
+      "repeated_event_instance_confusion_accept": 0,
+      "review_assisted_recall": 1.0,
+      "review_burden": 0.14285714285714285,
+      "review_burden_denominator": 28,
+      "review_burden_numerator": 4,
+      "review_routed_no_match": 1,
+      "review_routed_true_duplicate": 3,
+      "semantic_added_gold_candidate": 0,
+      "semantic_added_gold_candidate_rate": 0.0,
+      "semantic_added_gold_within_budget": 0,
+      "semantic_added_gold_within_budget_rate": 0.0,
+      "structural_scope_removed_gold": 0,
+      "structural_scope_removed_gold_rate": 0.0,
+      "useful_candidate_within_budget": 16,
+      "useful_candidate_within_budget_rate": 1.0,
+      "useful_review_precision": 0.75
+    },
+    "B": {
+      "MATCH_auto_abstain": 0,
+      "MATCH_review": 3,
+      "NO_MATCH_review": 1,
+      "auto_accept_false_positive": 0,
+      "auto_accept_precision": 1.0,
+      "auto_accept_recall": 0.8125,
+      "auto_accept_true_positive": 13,
+      "average_candidates_inspected": 2.0714285714285716,
+      "candidate_inspection_count_total": 58,
+      "dangerous_auto_false_accept": 0,
+      "easy_match_total": 2,
+      "easy_match_true_accepts": 2,
+      "false_accepts_by_category": {},
+      "gold_rank_distribution": {
+        "1": 16
+      },
+      "gold_recall_at_k": 1.0,
+      "graph_scope_candidate_reduction_mean": 0.16666666666666663,
+      "hard_conflict_rejection": 0.3333333333333333,
+      "hard_conflict_rejection_denominator": 12,
+      "hard_conflict_rejection_numerator": 4,
+      "inspected_hard_conflict_all_rejected": true,
+      "inspected_hard_conflict_candidates": 4,
+      "inspection_k": 3,
+      "material_instance_confusion_accept": 0,
+      "n_review": 4,
+      "repeated_event_instance_confusion_accept": 0,
+      "review_assisted_recall": 1.0,
+      "review_burden": 0.14285714285714285,
+      "review_burden_denominator": 28,
+      "review_burden_numerator": 4,
+      "review_routed_no_match": 1,
+      "review_routed_true_duplicate": 3,
+      "semantic_added_gold_candidate": 0,
+      "semantic_added_gold_candidate_rate": 0.0,
+      "semantic_added_gold_within_budget": 0,
+      "semantic_added_gold_within_budget_rate": 0.0,
+      "structural_scope_removed_gold": 0,
+      "structural_scope_removed_gold_rate": 0.0,
+      "useful_candidate_within_budget": 16,
+      "useful_candidate_within_budget_rate": 1.0,
+      "useful_review_precision": 0.75
+    },
+    "C": {
+      "MATCH_auto_abstain": 0,
+      "MATCH_review": 3,
+      "NO_MATCH_review": 1,
+      "auto_accept_false_positive": 0,
+      "auto_accept_precision": 1.0,
+      "auto_accept_recall": 0.8125,
+      "auto_accept_true_positive": 13,
+      "average_candidates_inspected": 2.0714285714285716,
+      "candidate_inspection_count_total": 58,
+      "dangerous_auto_false_accept": 0,
+      "easy_match_total": 2,
+      "easy_match_true_accepts": 2,
+      "false_accepts_by_category": {},
+      "gold_rank_distribution": {
+        "1": 16
+      },
+      "gold_recall_at_k": 1.0,
+      "graph_scope_candidate_reduction_mean": 0.16666666666666663,
+      "hard_conflict_rejection": 0.3333333333333333,
+      "hard_conflict_rejection_denominator": 12,
+      "hard_conflict_rejection_numerator": 4,
+      "inspected_hard_conflict_all_rejected": true,
+      "inspected_hard_conflict_candidates": 4,
+      "inspection_k": 3,
+      "material_instance_confusion_accept": 0,
+      "n_review": 4,
+      "repeated_event_instance_confusion_accept": 0,
+      "review_assisted_recall": 1.0,
+      "review_burden": 0.14285714285714285,
+      "review_burden_denominator": 28,
+      "review_burden_numerator": 4,
+      "review_routed_no_match": 1,
+      "review_routed_true_duplicate": 3,
+      "semantic_added_gold_candidate": 0,
+      "semantic_added_gold_candidate_rate": 0.0,
+      "semantic_added_gold_within_budget": 0,
+      "semantic_added_gold_within_budget_rate": 0.0,
+      "structural_scope_removed_gold": 0,
+      "structural_scope_removed_gold_rate": 0.0,
+      "useful_candidate_within_budget": 16,
+      "useful_candidate_within_budget_rate": 1.0,
+      "useful_review_precision": 0.75
+    },
+    "D": {
+      "MATCH_auto_abstain": 0,
+      "MATCH_review": 3,
+      "NO_MATCH_review": 1,
+      "auto_accept_false_positive": 0,
+      "auto_accept_precision": 1.0,
+      "auto_accept_recall": 0.8125,
+      "auto_accept_true_positive": 13,
+      "average_candidates_inspected": 2.0714285714285716,
+      "candidate_inspection_count_total": 58,
+      "dangerous_auto_false_accept": 0,
+      "easy_match_total": 2,
+      "easy_match_true_accepts": 2,
+      "false_accepts_by_category": {},
+      "gold_rank_distribution": {
+        "1": 16
+      },
+      "gold_recall_at_k": 1.0,
+      "graph_scope_candidate_reduction_mean": 0.16666666666666663,
+      "hard_conflict_rejection": 0.3333333333333333,
+      "hard_conflict_rejection_denominator": 12,
+      "hard_conflict_rejection_numerator": 4,
+      "inspected_hard_conflict_all_rejected": true,
+      "inspected_hard_conflict_candidates": 4,
+      "inspection_k": 3,
+      "material_instance_confusion_accept": 0,
+      "n_review": 4,
+      "repeated_event_instance_confusion_accept": 0,
+      "review_assisted_recall": 1.0,
+      "review_burden": 0.14285714285714285,
+      "review_burden_denominator": 28,
+      "review_burden_numerator": 4,
+      "review_routed_no_match": 1,
+      "review_routed_true_duplicate": 3,
+      "semantic_added_gold_candidate": 0,
+      "semantic_added_gold_candidate_rate": 0.0,
+      "semantic_added_gold_within_budget": 0,
+      "semantic_added_gold_within_budget_rate": 0.0,
+      "structural_scope_removed_gold": 0,
+      "structural_scope_removed_gold_rate": 0.0,
+      "useful_candidate_within_budget": 16,
+      "useful_candidate_within_budget_rate": 1.0,
+      "useful_review_precision": 0.75
+    }
+  }
+}

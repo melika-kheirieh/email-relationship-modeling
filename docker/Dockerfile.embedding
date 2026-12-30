@@ -1,0 +1,44 @@
+# CPU-only embedding-experiment image. Independent of the production Dockerfile.
+# Public reproduction: docs/embeddings/PORTABILITY.md
+FROM python:3.11.15-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONHASHSEED=0 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    TZ=UTC \
+    HF_HOME=/models/huggingface \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    TOKENIZERS_PARALLELISM=false
+
+WORKDIR /app
+
+# libgomp1 is the OpenMP runtime used by scikit-learn on Debian slim.
+# Compilers (gcc/g++/git) are not installed.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY docker/requirements.embedding.txt docker/requirements.embedding.txt
+COPY docker/verify_cpu_torch.py docker/verify_cpu_torch.py
+
+# Step 1: CPU-only torch from the official PyTorch CPU index.
+# Plain PyPI torch==2.13.0 on Linux resolves CUDA 13 extras.
+RUN python -m pip install --no-cache-dir \
+      --index-url https://download.pytorch.org/whl/cpu \
+      torch==2.13.0
+
+# Step 2: remaining pinned experiment dependencies. Torch is omitted from
+# this file so pip does not replace the CPU wheel with a CUDA build.
+RUN python -m pip install --no-cache-dir -r docker/requirements.embedding.txt
+
+RUN python docker/verify_cpu_torch.py
+
+COPY tools/embedding_portability_smoke.py tools/embedding_portability_smoke.py
+COPY experiments/embeddings experiments/embeddings
+COPY docs/embeddings docs/embeddings
+
+RUN mkdir -p /models/huggingface
+
+# Model weights are not baked into this image. Mount HF_HOME at runtime.
+CMD ["python", "tools/embedding_portability_smoke.py"]

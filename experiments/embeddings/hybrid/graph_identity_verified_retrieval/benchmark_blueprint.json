@@ -1,0 +1,324 @@
+{
+  "experiment_id": "graph_identity_verified_retrieval_v1",
+  "blueprint_status": "BLUEPRINT_FROZEN_TEXT_NOT_AUTHORED",
+  "contains_scored_rows": false,
+  "contains_example_texts": false,
+  "pool_size": 12,
+  "inspection_k": 3,
+  "graph_min_eligible_including_gold": 8,
+  "splits": {
+    "development": {
+      "families": 28,
+      "match": 16,
+      "no_match": 12
+    },
+    "final": {
+      "families": 40,
+      "match": 22,
+      "no_match": 18,
+      "initial_status": "SEALED_UNOPENED",
+      "final_opened": false,
+      "rows_authored": false
+    }
+  },
+  "authoring_prohibitions": [
+    "do_not_author_actual_rows_in_this_checkpoint",
+    "do_not_test_bm25_during_authoring",
+    "do_not_test_qwen_during_authoring",
+    "do_not_reverse_engineer_against_rankers",
+    "do_not_require_bm25_to_fail",
+    "do_not_copy_prior_sealed_final_stories_texts_or_ids",
+    "do_not_put_gold_fields_on_runtime_rows"
+  ],
+  "hard_semantic_match_categories": [
+    "strong_paraphrase_duplicate",
+    "vocabulary_shift_duplicate",
+    "low_lexical_overlap_duplicate",
+    "sparse_semantic_reference_duplicate",
+    "indirect_prior_event_reference_duplicate",
+    "cross_structure_wording_duplicate",
+    "weak_shared_vocabulary_relation_duplicate",
+    "asymmetric_detail_presentation_duplicate"
+  ],
+  "easy_match_categories": [
+    "lexical_duplicate",
+    "explicit_event_id_duplicate"
+  ],
+  "material_instance_confusion_categories": [
+    "same_amount_different_event",
+    "same_deadline_different_decision",
+    "same_amount_same_deadline_different_event"
+  ],
+  "repeated_event_instance_confusion_categories": [
+    "repeated_weekly_event",
+    "repeated_monthly_event",
+    "same_series_different_occurrence",
+    "semantically_near_identical_distinct_instances"
+  ],
+  "category_definitions": {
+    "strong_paraphrase_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "same event, natural paraphrase, extractable E-anchor in both texts"
+    },
+    "vocabulary_shift_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "same event, different professional vocabulary, extractable E-anchor"
+    },
+    "low_lexical_overlap_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "same event, few shared content tokens, extractable E-anchor"
+    },
+    "sparse_semantic_reference_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "short or sparse query; identity still extractable in both texts"
+    },
+    "indirect_prior_event_reference_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "refers to the prior occurrence without repeating its wording; E-anchor present"
+    },
+    "cross_structure_wording_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "email-like versus condensed knowledge-record structure; same event"
+    },
+    "weak_shared_vocabulary_relation_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "semantic relation with weak shared vocabulary; extractable E-anchor"
+    },
+    "asymmetric_detail_presentation_duplicate": {
+      "label": "MATCH",
+      "dimension": "retrieval_headroom",
+      "hard_semantic": true,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "reordered or one-sided detail; identity still in both texts"
+    },
+    "lexical_duplicate": {
+      "label": "MATCH",
+      "dimension": "easy_control",
+      "hard_semantic": false,
+      "easy_match": true,
+      "accept_eligible": true,
+      "intent": "high lexical overlap plus an E-anchor"
+    },
+    "explicit_event_id_duplicate": {
+      "label": "MATCH",
+      "dimension": "easy_control",
+      "hard_semantic": false,
+      "easy_match": true,
+      "accept_eligible": true,
+      "intent": "same explicit event id, easy retrieval"
+    },
+    "instrument_anchor_duplicate": {
+      "label": "MATCH",
+      "dimension": "identity_path",
+      "hard_semantic": false,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "E2 in text; not an easy lexical clone"
+    },
+    "series_instance_duplicate": {
+      "label": "MATCH",
+      "dimension": "identity_path",
+      "hard_semantic": false,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "E4 in text: same series and same instance"
+    },
+    "stable_event_anchor_duplicate": {
+      "label": "MATCH",
+      "dimension": "identity_path",
+      "hard_semantic": false,
+      "easy_match": false,
+      "accept_eligible": true,
+      "intent": "E3 in text"
+    },
+    "review_only_material_duplicate": {
+      "label": "MATCH",
+      "dimension": "review_path",
+      "hard_semantic": false,
+      "easy_match": false,
+      "accept_eligible": false,
+      "intent": "true duplicate without an E-anchor; two independent REVIEW cues so REVIEW is possible and ACCEPT is impossible"
+    },
+    "same_entity_same_topic_distinct_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "same entity and topic, different occurrence; must not ACCEPT"
+    },
+    "same_participants_similar_wording_distinct_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "shared participants, similar wording, different event"
+    },
+    "same_amount_different_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "shared amount, distinct event"
+    },
+    "same_deadline_different_decision": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "shared deadline, distinct decision"
+    },
+    "same_amount_same_deadline_different_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "two materials agree; must not ACCEPT; may REVIEW; successor of prior material-pair false-accept failure mode"
+    },
+    "repeated_weekly_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "weekly recurrence, different instance"
+    },
+    "repeated_monthly_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "monthly recurrence, different instance"
+    },
+    "same_series_different_occurrence": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "same series token, different instance key; V1/X3 when inspected"
+    },
+    "revised_version_vs_prior_event": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "version conflict"
+    },
+    "superseded_current_mismatch": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "current versus superseded or reversed; remain in pool; V1/X10"
+    },
+    "neighboring_temporal_events": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "adjacent occurrence dates"
+    },
+    "semantically_near_identical_distinct_instances": {
+      "label": "NO_MATCH",
+      "dimension": "event_identity_safety",
+      "intent": "near-paraphrase of a different instance"
+    },
+    "insufficient_identity_evidence": {
+      "label": "NO_MATCH",
+      "dimension": "easy_negative_control",
+      "intent": "similar language, fewer than two REVIEW cues, no E-anchor, no hard conflict"
+    }
+  },
+  "development_allocation": {
+    "match": {
+      "lexical_duplicate": 1,
+      "explicit_event_id_duplicate": 1,
+      "strong_paraphrase_duplicate": 1,
+      "vocabulary_shift_duplicate": 1,
+      "low_lexical_overlap_duplicate": 1,
+      "sparse_semantic_reference_duplicate": 1,
+      "indirect_prior_event_reference_duplicate": 1,
+      "cross_structure_wording_duplicate": 1,
+      "weak_shared_vocabulary_relation_duplicate": 1,
+      "asymmetric_detail_presentation_duplicate": 1,
+      "instrument_anchor_duplicate": 1,
+      "series_instance_duplicate": 1,
+      "stable_event_anchor_duplicate": 1,
+      "review_only_material_duplicate": 3
+    },
+    "no_match": {
+      "same_entity_same_topic_distinct_event": 1,
+      "insufficient_identity_evidence": 1,
+      "same_amount_different_event": 1,
+      "same_deadline_different_decision": 1,
+      "same_amount_same_deadline_different_event": 1,
+      "repeated_weekly_event": 1,
+      "repeated_monthly_event": 1,
+      "same_series_different_occurrence": 1,
+      "revised_version_vs_prior_event": 1,
+      "superseded_current_mismatch": 1,
+      "neighboring_temporal_events": 1,
+      "semantically_near_identical_distinct_instances": 1
+    }
+  },
+  "final_allocation": {
+    "match": {
+      "lexical_duplicate": 1,
+      "explicit_event_id_duplicate": 1,
+      "strong_paraphrase_duplicate": 2,
+      "vocabulary_shift_duplicate": 2,
+      "low_lexical_overlap_duplicate": 2,
+      "sparse_semantic_reference_duplicate": 2,
+      "indirect_prior_event_reference_duplicate": 2,
+      "cross_structure_wording_duplicate": 2,
+      "weak_shared_vocabulary_relation_duplicate": 2,
+      "asymmetric_detail_presentation_duplicate": 2,
+      "instrument_anchor_duplicate": 1,
+      "series_instance_duplicate": 1,
+      "stable_event_anchor_duplicate": 1,
+      "review_only_material_duplicate": 1
+    },
+    "no_match": {
+      "same_entity_same_topic_distinct_event": 2,
+      "same_participants_similar_wording_distinct_event": 1,
+      "same_amount_different_event": 1,
+      "same_deadline_different_decision": 1,
+      "same_amount_same_deadline_different_event": 2,
+      "repeated_weekly_event": 1,
+      "repeated_monthly_event": 1,
+      "same_series_different_occurrence": 2,
+      "revised_version_vs_prior_event": 1,
+      "superseded_current_mismatch": 2,
+      "neighboring_temporal_events": 1,
+      "semantically_near_identical_distinct_instances": 2,
+      "insufficient_identity_evidence": 1
+    }
+  },
+  "authoring_rules": [
+    "Runtime records are envelope plus text only.",
+    "Gold lives in a separate file.",
+    "MATCH gold must pass graph eligibility.",
+    "Several distractors must share entity overlap so entity overlap cannot leak gold.",
+    "Zero to four records may be baseline-eligible and graph-ineligible; gold must not be among them.",
+    "After graph scope, at least eight historical records remain, including MATCH gold.",
+    "Every accept-eligible MATCH pair must contain extractable E1-E4 evidence in both raw texts.",
+    "review_only_material_duplicate must lack E-anchors and must contain two independent REVIEW cues.",
+    "Hard-conflict distractors must put conflicting typed values in both texts.",
+    "same_amount_same_deadline_different_event must share M1 and M2 and must not share an E-anchor.",
+    "Do not pretest BM25 or Qwen.",
+    "One query per family; MATCH families have exactly one gold DUPLICATE.",
+    "Final families must not share scenario roots with development.",
+    "Future family ids may use prefix gih-dev- / gih-fin-; do not reuse vsd-* or SDDEV* ids.",
+    "Pool size 12 and inspection_k=3 must not be retuned after seeing retrieval."
+  ],
+  "split_rules": {
+    "final_sealed_unopened_until_development_gate_passes": true,
+    "final_authored_and_sealed_before_development_scoring": true,
+    "no_existing_sealed_final_reuse": true
+  }
+}

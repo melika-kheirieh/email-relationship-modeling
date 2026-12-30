@@ -1,0 +1,11 @@
+# Domains that must never appear anywhere in this corpus. A second fence
+# behind the RFC 2606 allowlist: the allowlist proves a domain is reserved,
+# this list proves specific real domains are absent even if the allowlist
+# logic were ever loosened.
+gmail.com
+outlook.com
+hotmail.com
+yahoo.com
+proton.me
+telenet.be
+skynet.be

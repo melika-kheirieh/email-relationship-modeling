@@ -1,0 +1,17 @@
+{
+  "status": "PRE_REDESIGN",
+  "invalid_for_post_redesign_comparison": true,
+  "note": "Local E5 encodes that existed before the 2026-08-31 v2 redesign. Do not compare them to post-redesign screens. Do not delete them. The empty Qwen directory is an incomplete pre-redesign attempt.",
+  "paths": {
+    "e5_small": "runs/encode/e5_small/",
+    "e5_base": "runs/encode/e5_base/",
+    "qwen3_06b": "runs/encode/qwen3_06b/"
+  },
+  "qwen3_06b_status": "incomplete_empty_directory",
+  "config_hash": "58e51c0e9785baf8d1478998c55df6fd3e2c7278e5ba16c91364d2996602e06d",
+  "data_hashes": {
+    "prototype": "883e570c789a66f0ab6dec8e42c07e37be6cb53d4585db7c233fe22e5cf40880",
+    "development": "7b09b0377aab5cf4cff8ca67e139aa61d7db99d72dbcbddca2ce5cdb95081214"
+  },
+  "post_redesign_encode_root": "runs/post_redesign/encode/"
+}

@@ -1,0 +1,6 @@
+# embedding-v1 final diagnostic freeze (Block A2)
+# Frozen 2026-08-31 against baseline commit 63d8f3766d8d5616924fd6830c5eff87b0dc4dd6.
+# A5 ran this file once under the A4 freeze. Do not retune against it.
+# Verify with:
+#   shasum -a 256 -c experiments/embeddings/semantic_decision/01_prototype_margin/data/FINAL_DIAGNOSTIC_SHA256.txt
+413d134fa0770f37b39c4b0d14bb6521edb468831b3fc518a52991d1de22b7ae  experiments/embeddings/semantic_decision/01_prototype_margin/data/final_diagnostic.jsonl

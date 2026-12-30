@@ -1,0 +1,181 @@
+{
+  "all_clauses_required": true,
+  "all_passed": false,
+  "clauses": [
+    {
+      "detail": {
+        "value": 0
+      },
+      "id": 1,
+      "name": "dangerous_auto_false_accept(D)=0",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "precision": 1.0,
+        "tp": 13
+      },
+      "id": 2,
+      "name": "auto_accept_precision(D)=1.00 and TP>=1",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "dangerous_A": 0,
+        "dangerous_D": 0,
+        "fp_A": 0,
+        "fp_D": 0
+      },
+      "id": 3,
+      "name": "no trusted-decision safety regression D vs A",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "value": 0
+      },
+      "id": 4,
+      "name": "D_vs_A_incremental_value>=3",
+      "passed": false,
+      "result": "FAIL"
+    },
+    {
+      "detail": {
+        "B_vs_A": 0,
+        "D_vs_C": 0,
+        "sum": 0
+      },
+      "id": 5,
+      "name": "semantic useful rescue DvsC plus BvsA >=3 and one contrast>=1",
+      "passed": false,
+      "result": "FAIL"
+    },
+    {
+      "detail": {
+        "value": 0
+      },
+      "id": 6,
+      "name": "D_vs_C_semantic_incremental_value>=2",
+      "passed": false,
+      "result": "FAIL"
+    },
+    {
+      "detail": {
+        "categories": []
+      },
+      "id": 7,
+      "name": "useful rescues span >=2 HARD semantic MATCH categories",
+      "passed": false,
+      "result": "FAIL"
+    },
+    {
+      "detail": {
+        "inspection_k": {
+          "A": 3,
+          "B": 3,
+          "C": 3,
+          "D": 3
+        }
+      },
+      "id": 8,
+      "name": "inspection_k=3 all systems",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "max_review_burden": "8/28",
+        "max_review_delta": "4/28",
+        "n_review_D": 4,
+        "review_burden_D": "4/28",
+        "review_burden_max_ok": true,
+        "review_delta": "0/28",
+        "review_delta_ok": true,
+        "useful_review_precision_D": 0.75,
+        "useful_review_precision_ok": true,
+        "useful_review_precision_vacuous": false
+      },
+      "id": 9,
+      "name": "review-burden gate holds for D",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "easy_match_regression": false,
+        "easy_total": 2,
+        "easy_true_accepts_D": 2
+      },
+      "id": 10,
+      "name": "no easy-MATCH regression; D true-accepts all easy MATCH",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "value": 0
+      },
+      "id": 11,
+      "name": "material_instance_confusion_accept(D)=0",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "value": 0
+      },
+      "id": 12,
+      "name": "repeated_event_instance_confusion_accept(D)=0",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "inspected_hard_conflict_candidates": 4
+      },
+      "id": 13,
+      "name": "inspected dangerous hard-conflict candidates rejected",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "C": 0,
+        "D": 0
+      },
+      "id": 14,
+      "name": "structural_scope_removed_gold=0 for C and D",
+      "passed": true,
+      "result": "PASS"
+    },
+    {
+      "detail": {
+        "auto_rescue": 0,
+        "hard_categories": [],
+        "review_rescue": 0,
+        "useful_review_precision_D": 0.75,
+        "useful_sum": 0
+      },
+      "id": "S",
+      "name": "additional semantic minimum (auto>=1 or review>=2 with precision)",
+      "passed": false,
+      "result": "FAIL"
+    }
+  ],
+  "decision": "REJECT_GRAPH_IDENTITY_HYBRID",
+  "failed_clause_ids": [
+    4,
+    5,
+    6,
+    7,
+    "S"
+  ],
+  "final_opened": false,
+  "final_status": "SEALED_UNOPENED",
+  "n": 28,
+  "n_match": 16,
+  "n_nomatch": 12
+}

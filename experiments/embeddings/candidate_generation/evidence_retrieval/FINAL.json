@@ -1,0 +1,92 @@
+{
+  "experiment": "evidence_retrieval_v1",
+  "status": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+  "canonical_representation": "corrected Qwen query/document asymmetric retrieval contract",
+  "canonical_result": "development_results.json",
+  "pre_amendment_result": "development_pre_amendment.json",
+  "pre_amendment_is_canonical": false,
+  "development_gate": "FAILED",
+  "development_gate_detail": {
+    "recall_at_5_floor_met": true,
+    "semantic_win_breadth_gate_failed": true,
+    "genuine_semantic_wins": 1,
+    "winning_categories": ["sparse_context"],
+    "min_genuine_semantic_wins_required": 3,
+    "min_hard_categories_required": 2,
+    "catastrophic_lexical_easy_regression": false,
+    "unrelated_retrieval_collapse": false,
+    "verdict": "DO_NOT_OPEN_FINAL"
+  },
+  "final_status": "SEALED_UNOPENED",
+  "final_scored": false,
+  "final_rankings_inspected": false,
+  "production_integration_authorised": false,
+  "canonical_representation_contract": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "instruction": "Represent this professional email text for retrieving semantically related prior email context and evidence.",
+    "query_format": "Instruct: {instruction}\\nQuery:{text}",
+    "document_format": "raw_text_no_prefix",
+    "device": "cpu",
+    "pooling": "last_token",
+    "normalization": "l2",
+    "padding": "left"
+  },
+  "amendment": {
+    "id": "representation_contract_v1_asymmetric",
+    "original_development_observed": true,
+    "representation_contract_objectively_corrected": true,
+    "benchmark_labels_gates_bm25_rrf_unchanged": true,
+    "final_unopened_throughout": true,
+    "pre_amendment_artifacts": [
+      "development_pre_amendment.json",
+      "config.pre_amendment.json",
+      "freeze_manifest.pre_amendment.json"
+    ]
+  },
+  "canonical_dev_metrics": {
+    "bm25": {
+      "recall_at_1": 0.3,
+      "recall_at_3": 0.65,
+      "recall_at_5": 0.75,
+      "mrr": 0.491,
+      "ndcg_at_5": 0.537,
+      "hard_negative_above_all_relevant_rate": 0.7
+    },
+    "qwen_corrected": {
+      "recall_at_1": 0.45,
+      "recall_at_3": 0.75,
+      "recall_at_5": 0.75,
+      "mrr": 0.645,
+      "ndcg_at_5": 0.638,
+      "hard_negative_above_all_relevant_rate": 0.4
+    },
+    "rrf_corrected": {
+      "recall_at_1": 0.35,
+      "recall_at_3": 0.75,
+      "recall_at_5": 0.75,
+      "mrr": 0.582,
+      "ndcg_at_5": 0.588,
+      "hard_negative_above_all_relevant_rate": 0.6
+    }
+  },
+  "genuine_semantic_wins": 1,
+  "winning_categories": ["sparse_context"],
+  "conclusion": "Qwen showed some aggregate retrieval signal relative to BM25, but the corrected retrieval design did not demonstrate sufficiently broad or reliable semantic wins on development data to justify opening the sealed final set.",
+  "does_not_claim": [
+    "embeddings do not work for retrieval",
+    "Qwen is worse than lexical retrieval in general",
+    "candidate-generation embeddings are disproven",
+    "production integration is justified"
+  ],
+  "dataset_hashes": {
+    "corpus": "336a63a8a9a1b60966ea645e9467dbbe812716dbe4757e97092ac6e450a885bc",
+    "development": "660b4fff4feb63e5c63b8928a5bf41d408784e4b4c61a408296a069edeef7f45",
+    "final": "d3aeb64e6334943c8bba0ead699d1d621aded732f9ec29d806427d278134d89a",
+    "relevance": "58ffdf551e2384f92475b651bd413e642c9ef15dc61c56d782a81e22ee70af19",
+    "families": "0ff8974952027e4adbef83eab62677f73106bc09bd42729b4736f8205ff1a977"
+  },
+  "amended_freeze_config_hash": "38cab2e580b3490874382058fc1fd9de2faee44f81ac70fcc81c068524eb4a15",
+  "pre_amendment_config_hash": "d298524e4a42ae5f1e1e9769091d4509b187965b75bed6373e0bad33c9567bd8"
+}

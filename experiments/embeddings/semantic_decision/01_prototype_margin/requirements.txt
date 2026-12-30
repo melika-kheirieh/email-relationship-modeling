@@ -1,0 +1,15 @@
+# Experiment-only runtime for A3.
+# Keep this separate from the production requirements so the offline rule-only
+# pipeline remains lightweight and does not depend on embedding packages.
+
+transformers==5.16.1
+torch==2.13.0
+huggingface-hub==1.29.0
+tokenizers==0.23.1
+safetensors==0.8.0
+numpy==2.4.6
+pyyaml==6.0.3
+regex==2026.8.31
+filelock==3.32.4
+packaging==26.3
+tqdm==4.70.0

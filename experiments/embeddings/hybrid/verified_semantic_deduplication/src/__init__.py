@@ -1,0 +1,13 @@
+"""Hybrid Verified Semantic Deduplication — frozen deterministic runtime."""
+
+from __future__ import annotations
+
+IMPLEMENTATION_FIXTURES_EXCLUDED_FROM_BENCHMARK = True
+IMPLEMENTATION_STATUS = "IMPLEMENTATION_FROZEN_BENCHMARK_NOT_CREATED"
+EXPECTED_PROTOCOL_SHA256 = (
+    "627b02c4791b9b33a6681d37b18eac3b71ff31fa90d320b4b39c865f0bce5135"
+)
+INSPECTION_K = 5
+QWEN_RESERVED_MAX = 2
+BM25_K1 = 1.5
+BM25_B = 0.75

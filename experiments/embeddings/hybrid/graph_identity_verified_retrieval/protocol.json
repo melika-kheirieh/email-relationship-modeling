@@ -1,0 +1,522 @@
+{
+  "experiment_id": "graph_identity_verified_retrieval_v1",
+  "protocol_status": "PROTOCOL_FROZEN_IMPLEMENTATION_NOT_STARTED",
+  "benchmark_status": "BLUEPRINT_FROZEN_TEXT_NOT_AUTHORED",
+  "development_status": "NOT_SCORED",
+  "final_status": "SEALED_UNOPENED",
+  "final_opened": false,
+  "final_rows_authored": false,
+  "model_executed": false,
+  "bm25_executed_on_new_benchmark": false,
+  "benchmark_rows_authored": false,
+  "model_download_authorised": false,
+  "final_evaluation_authorised": false,
+  "production_integration_authorised": false,
+  "implementation_authorised_in_checkpoint_1": false,
+  "base_head": "35a1ec28e7b01b9de333857e1ab3a4864c115026",
+  "branch": "experiment/graph-identity-hybrid-v1",
+  "prior_experiment": {
+    "id": "verified_semantic_deduplication_v1",
+    "status": "CLOSED_DEVELOPMENT_REJECTED_FINAL_UNOPENED",
+    "decision": "REJECT_HYBRID",
+    "final_status": "SEALED_UNOPENED",
+    "final_opened": false,
+    "reopen_forbidden": true,
+    "retune_forbidden": true,
+    "overwrite_forbidden": true,
+    "sealed_final_semantic_inspect_forbidden": true
+  },
+  "scientific_question": "Does graph/identity-constrained semantic candidate generation improve bounded-budget candidate discovery and review-assisted duplicate coverage over a strong BM25 baseline, while a contradiction-first deterministic event-identity verifier preserves zero dangerous automatic false accepts?",
+  "not_a_test_of": [
+    "whether embeddings can classify duplicates",
+    "whether Qwen beats BM25 as a ranker",
+    "whether another BM25/Qwen score fusion can be tuned"
+  ],
+  "embedding_role": "candidate_discovery_and_ranking_only",
+  "verifier_role": "trusted_accept_review_abstain_authority",
+  "semantic_similarity_must_never_authorize": [
+    "duplicate_merge",
+    "identity_merge",
+    "relationship_creation",
+    "permissions",
+    "trusted_knowledge",
+    "production_mutation"
+  ],
+  "core_distinctions": [
+    "same_topic_is_not_same_event",
+    "same_entities_is_not_same_event",
+    "same_participants_is_not_same_event",
+    "same_amount_is_not_same_event",
+    "same_deadline_is_not_same_event",
+    "same_amount_plus_same_deadline_is_not_same_event",
+    "same_event_series_is_not_same_event_instance",
+    "high_semantic_similarity_is_not_trusted_event_identity",
+    "absence_of_contradiction_is_not_positive_identity_evidence"
+  ],
+  "architecture": "envelope+text -> deterministic baseline_or_graph scope -> BM25 and optional frozen Qwen candidate generation -> inspection_k=3 -> V1 contradiction-first -> V2 event-identity evidence -> V3 ACCEPT/REVIEW/ABSTAIN",
+  "inspection": {
+    "inspection_k": 3,
+    "same_max_inspections_for_all_systems": true,
+    "evaluate_top1_similarity_as_decision": false,
+    "on_hard_contradiction": "reject_candidate_and_continue",
+    "on_accept": "accept_and_stop",
+    "on_review_worthy": "record_and_continue_walking",
+    "if_accept_occurred": "family_ACCEPT",
+    "else_if_review_worthy_recorded": "family_REVIEW",
+    "else": "family_ABSTAIN",
+    "multiple_accepting_candidates": "accept_first_in_walk_order_do_not_merge",
+    "review_is_trusted_duplicate_decision": false,
+    "review_must_not_change_production_knowledge": true,
+    "k3_rationale": "previous k=5 of pool 8 saturated MATCH candidate inclusion; smaller budget makes ranking quality meaningful",
+    "k_may_not_increase_after_observing_results": true
+  },
+  "systems": [
+    {
+      "id": "BASELINE_BM25_VERIFIED",
+      "code": "A",
+      "scope": "baseline",
+      "candidate_generation": "bm25_top_3",
+      "max_inspections": 3,
+      "gated": false,
+      "primary_reference": true
+    },
+    {
+      "id": "BASELINE_BM25_SEMANTIC_VERIFIED",
+      "code": "B",
+      "scope": "baseline",
+      "candidate_generation": "hybrid_bm25_semantic_reserved_slot",
+      "max_inspections": 3,
+      "gated": false
+    },
+    {
+      "id": "GRAPH_BM25_VERIFIED",
+      "code": "C",
+      "scope": "graph_identity",
+      "candidate_generation": "bm25_top_3",
+      "max_inspections": 3,
+      "gated": false
+    },
+    {
+      "id": "GRAPH_BM25_SEMANTIC_VERIFIED",
+      "code": "D",
+      "scope": "graph_identity",
+      "candidate_generation": "hybrid_bm25_semantic_reserved_slot",
+      "max_inspections": 3,
+      "gated": true,
+      "primary_system": true
+    }
+  ],
+  "primary_comparison": {
+    "system": "GRAPH_BM25_SEMANTIC_VERIFIED",
+    "reference": "BASELINE_BM25_VERIFIED",
+    "isolates": "full_architecture_value_graph_scope_plus_semantic_candidates_plus_shared_new_verifier"
+  },
+  "secondary_attribution_contrasts": [
+    {
+      "contrast": "B_vs_A",
+      "isolates": "semantic_retrieval_without_graph_scope"
+    },
+    {
+      "contrast": "C_vs_A",
+      "isolates": "structural_graph_identity_without_semantic_retrieval"
+    },
+    {
+      "contrast": "D_vs_C",
+      "isolates": "incremental_semantic_contribution_inside_graph_identity_scope"
+    },
+    {
+      "contrast": "D_vs_B",
+      "isolates": "graph_identity_scope_inside_the_semantic_system"
+    }
+  ],
+  "rrf": {
+    "primary_hybrid": false,
+    "used": false,
+    "gated_fifth_system": false,
+    "challenge_result": "rejected_reserved_semantic_slot_gives_cleaner_attribution"
+  },
+  "forbidden_methods": [
+    "learned_meta_ranker",
+    "per_query_tuning",
+    "threshold_search",
+    "model_shopping",
+    "arbitrary_weighted_score_optimization",
+    "rrf"
+  ],
+  "hybrid_budget_policy": {
+    "id": "FIXED_BUDGET_BM25_BACKFILL_WITH_SEMANTIC_RESERVED_SLOT",
+    "inspection_k": 3,
+    "bm25_consider_k": 3,
+    "semantic_consider_k": 3,
+    "semantic_reserved_max": 1,
+    "construction": "qwen_only = Qwen top-3 candidates not present in BM25 top-3, Qwen order preserved; reserved = first min(1, |qwen_only|); bm25_fill = first (inspection_k - |reserved|) of BM25 rank order excluding reserved; inspected = bm25_fill then reserved",
+    "inspection_order": "BM25 fill first, then reserved Qwen-only candidate",
+    "maximum_inspections": 3,
+    "uses_labels": false,
+    "tuned_per_query": false,
+    "rrf": false,
+    "accepted_limitation": "reserved_max=1 cannot walk past a Qwen-only hard-negative to a second Qwen-only gold"
+  },
+  "tie_breaking": {
+    "baseline_systems_AB": "retrieval score descending, then record_id ascending UTF-8 lexicographic",
+    "graph_systems_CD_after_retrieval_score": [
+      "explicit_references overlap size descending",
+      "same known envelope thread_id (1 before 0)",
+      "same known envelope event_series_id (1 before 0)",
+      "participant_ids overlap size descending",
+      "absolute event_date difference ascending",
+      "record_id ascending UTF-8 lexicographic"
+    ],
+    "graph_tie_breaks_do_not_reorder_unequal_retrieval_scores": true
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "collection": "query_eligibility_pool_only",
+    "tokenization": "lowercase; split on characters that are not ASCII letters or digits; drop empty tokens; keep tokens of length >= 1. No stemming, stopword removal, or learned preprocessing."
+  },
+  "representation": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "instruction": "Represent this professional knowledge record for identifying another record that describes the same underlying event, decision, commitment, or fact.",
+    "instruction_sha256": "64c6fa496e3a8af60fb63cd3f5488cc8df96fc61308b3ad04ac6a8493fd8d051",
+    "query_format": "Instruct: {instruction}\\nQuery:{text}",
+    "document_format": "raw_text_no_prefix",
+    "asymmetric_retrieval": true,
+    "device": "cpu",
+    "tokenizer_padding_side": "left",
+    "pooling_strategy": "last_token",
+    "normalization_strategy": "l2",
+    "max_input_length": 8192,
+    "truncation_policy": "reject_overlength",
+    "trust_remote_code": false,
+    "expected_dimension": 1024,
+    "vector_dtype": "float32",
+    "cache_namespace": "graph_identity_verified_retrieval_v1",
+    "canonical_hf_cache": "$HOME/.cache/huggingface",
+    "pinned_snapshot": "$HOME/.cache/huggingface/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "never_redownload_if_snapshot_exists": true,
+    "extracted_slots_in_embedding_input": false,
+    "embedding_threshold_is_primary_safety_mechanism": false,
+    "checkpoint_1_model_execution_authorised": false
+  },
+  "signal_roles": {
+    "hard_eligibility_A": [
+      "record_id_inequality",
+      "organization_id_equality",
+      "account_id_equality",
+      "temporal_window",
+      "union_entity_or_participant_overlap_baseline",
+      "entity_ids_overlap_graph",
+      "envelope_instrument_namespace_compatibility_graph_if_both_known",
+      "envelope_event_series_id_compatibility_graph_if_both_known"
+    ],
+    "ranking_context_B": [
+      "explicit_references_overlap_size",
+      "envelope_thread_id_match",
+      "envelope_event_series_id_match",
+      "participant_ids_overlap_size",
+      "event_date_temporal_proximity"
+    ],
+    "verifier_evidence_C": [
+      "extracted_explicit_event_id",
+      "extracted_instrument_id_and_type",
+      "extracted_stable_event_anchor",
+      "extracted_event_series_id_and_instance_key",
+      "extracted_occurrence_date",
+      "extracted_deadline",
+      "extracted_amount_currency",
+      "extracted_percentage_role",
+      "extracted_quantity_unit",
+      "extracted_version",
+      "extracted_validity_state",
+      "entity_ids_overlap_accept_scope_only"
+    ],
+    "dual_use_without_double_counting": {
+      "entity_ids": "Role A graph eligibility and Role C ACCEPT scope; never an identity or material anchor",
+      "envelope_event_series_id": "Role A graph eligibility if both known and Role B tie-break; E4 uses extracted series+instance only",
+      "event_date_window": "Role A eligibility; absolute difference is Role B tie-break only; temporal contradiction uses extracted occurrence dates"
+    },
+    "not_eligibility": [
+      "event_instance_key",
+      "validity_supersession_exclude",
+      "thread_id_hard_exclude",
+      "gold_labels",
+      "bm25_outputs",
+      "qwen_outputs"
+    ]
+  },
+  "eligibility": {
+    "baseline_id": "same_org_same_account_window_entity_or_participant_overlap_v1",
+    "graph_id": "baseline_plus_entity_overlap_and_known_namespace_series_compatibility_v1",
+    "deterministic": true,
+    "label_free": true,
+    "uses_embeddings": false,
+    "uses_bm25": false,
+    "uses_gold_labels": false,
+    "authored_pool_size": 12,
+    "graph_min_eligible_including_gold": 8,
+    "baseline_membership": "Historical record R is eligible for incoming query Q iff ALL of: (1) R.record_id != Q.record_id; (2) R.organization_id == Q.organization_id; (3) R.account_id == Q.account_id; (4) Q.t_min <= R.event_date <= Q.t_max; (5) the union of R.entity_ids and R.participant_ids overlaps the union of Q.entity_ids and Q.participant_ids.",
+    "graph_membership": "Baseline membership AND (6) non-empty entity_ids overlap AND (7) if both envelope instrument_namespace values are known they are equal AND (8) if both envelope event_series_id values are known they are equal. UNKNOWN does not exclude. Different instance keys do not exclude. Different thread_id does not exclude. Superseded records remain eligible.",
+    "match_gold_must_pass_graph_eligibility": true
+  },
+  "unknown_policy": "Missing or UNKNOWN is not automatically compatible. Absence of contradiction is not proof of identity. UNKNOWN cannot support ACCEPT, cannot create HARD_CONTRADICTION, and cannot count as a REVIEW cue. Ambiguous extraction is treated as UNKNOWN.",
+  "envelope_fields_runtime": [
+    "record_id",
+    "organization_id",
+    "account_id",
+    "entity_ids",
+    "participant_ids",
+    "event_date",
+    "t_min",
+    "t_max",
+    "text",
+    "instrument_namespace",
+    "event_series_id",
+    "validity_state",
+    "thread_id",
+    "explicit_references"
+  ],
+  "forbidden_runtime_fields": [
+    "gold_label",
+    "category",
+    "dangerous_flag",
+    "gold_slots",
+    "expected_duplicate_id",
+    "MATCH_NO_MATCH"
+  ],
+  "verifier": {
+    "kind": "contradiction_first_event_identity",
+    "materially_different_from_hybrid_v1": true,
+    "hybrid_v1_material_pair_accept_survives": false,
+    "phases": ["V1_HARD_CONTRADICTION", "V2_POSITIVE_EVENT_IDENTITY", "V3_DISPOSITION"],
+    "candidate_states": [
+      "HARD_CONTRADICTION",
+      "POSITIVE_EVENT_IDENTITY",
+      "REVIEW_WORTHY",
+      "INSUFFICIENT"
+    ],
+    "family_outputs": ["ACCEPT", "REVIEW", "ABSTAIN"],
+    "hard_contradiction_clauses": [
+      {"id": "X1", "rule": "both known explicit_event_id unequal after normalization"},
+      {"id": "X2", "rule": "same known instrument_type and both known instrument_id unequal"},
+      {"id": "X3", "rule": "both known extracted event_series_id equal and both known instance_key unequal"},
+      {"id": "X4", "rule": "both known extracted occurrence_date with occurrence role and unequal canonical dates"},
+      {"id": "X5", "rule": "both known version unequal"},
+      {"id": "X6", "rule": "role-comparable amount+currency known on both sides and unequal"},
+      {"id": "X7", "rule": "same known percentage_role and both known percentage unequal"},
+      {"id": "X8", "rule": "comparable quantity+unit known on both sides and unequal"},
+      {"id": "X9", "rule": "both known deadline role and unequal canonical dates"},
+      {"id": "X10", "rule": "both known extracted validity_state incompatible current vs superseded/reversed"}
+    ],
+    "accept_scope": "non-empty entity_ids overlap; required for ACCEPT; never sufficient; not an S/M/E anchor",
+    "event_identity_anchors": [
+      {"id": "E1", "rule": "same known normalized explicit_event_id"},
+      {"id": "E2", "rule": "same known normalized instrument_id and same known instrument_type"},
+      {"id": "E3", "rule": "same known normalized stable_event_anchor"},
+      {"id": "E4", "rule": "same known extracted event_series_id AND same known extracted instance_key"}
+    ],
+    "acceptance_rule": "no HARD_CONTRADICTION AND entity_ids overlap AND at least one of E1-E4",
+    "material_never_auto_accept": true,
+    "material_pair_is_not_identity": true,
+    "envelope_series_cannot_accept": true,
+    "cosine_cannot_accept": true,
+    "series_unresolved": "both extracted event_series_id known and equal AND NOT (both instance_key known and equal)",
+    "series_unresolved_cannot_fire_E4": true,
+    "series_unresolved_does_not_cancel_E1_E2_E3": true,
+    "review_worthy_requires_all": [
+      "no_hard_contradiction",
+      "in_system_eligible_pool",
+      "inside_inspection_budget",
+      "not_sufficient_for_ACCEPT",
+      "plausible_event_cue_count_gte_2"
+    ],
+    "review_cues": ["M1", "M2", "M3", "M4", "M5", "SERIES", "THREAD", "REFS", "INSTR_TYPE"],
+    "not_review_cues": [
+      "cosine",
+      "bm25",
+      "jaccard",
+      "same_topic_language",
+      "entity_overlap_alone",
+      "participant_overlap_alone",
+      "single_material_attribute",
+      "absence_of_contradiction",
+      "UNKNOWN_as_agreement"
+    ],
+    "each_review_cue_type_counts_at_most_once": true
+  },
+  "benchmark_plan": {
+    "status": "BLUEPRINT_FROZEN_TEXT_NOT_AUTHORED",
+    "authored_pool_size": 12,
+    "inspection_k": 3,
+    "development_families": 28,
+    "development_match": 16,
+    "development_nomatch": 12,
+    "final_families": 40,
+    "final_match": 22,
+    "final_nomatch": 18,
+    "final_authored_and_sealed_before_development_scoring": true,
+    "do_not_author_rows_in_checkpoint_1": true,
+    "do_not_test_bm25_during_authoring": true,
+    "do_not_test_qwen_during_authoring": true,
+    "do_not_reverse_engineer_against_rankers": true,
+    "do_not_require_bm25_to_fail": true,
+    "match_hard_semantic_categories": [
+      "strong_paraphrase_duplicate",
+      "vocabulary_shift_duplicate",
+      "low_lexical_overlap_duplicate",
+      "sparse_semantic_reference_duplicate",
+      "indirect_prior_event_reference_duplicate",
+      "cross_structure_wording_duplicate",
+      "weak_shared_vocabulary_relation_duplicate",
+      "asymmetric_detail_presentation_duplicate"
+    ],
+    "match_easy_categories": [
+      "lexical_duplicate",
+      "explicit_event_id_duplicate"
+    ]
+  },
+  "attribution": {
+    "semantic_added_auto_rescue_requires_all": [
+      "comparison_system_does_not_auto_accept_correct_duplicate",
+      "semantic_system_does_auto_accept_correct_duplicate",
+      "gold_became_inspectable_within_budget_because_of_semantic_candidate_generation_or_ranking",
+      "effect_is_not_verifier_only",
+      "inspection_budget_identical"
+    ],
+    "semantic_added_review_rescue_requires_all": [
+      "comparison_system_neither_accepts_nor_useful_review_routes_gold",
+      "semantic_system_surfaces_gold_within_fixed_budget",
+      "verifier_routes_gold_to_REVIEW",
+      "contribution_attributable_to_semantic_candidate_generation_or_ranking",
+      "budget_identical"
+    ],
+    "semantic_added_harm_includes": [
+      "baseline_avoids_dangerous_auto_accept",
+      "semantic_added_candidate_produces_dangerous_auto_accept",
+      "harm_causally_attributable_to_semantic_candidate_addition_or_rank"
+    ],
+    "walk_order_only_both_inspect_gold_is_not_semantic_added_auto_rescue": true,
+    "graph_added_value_not_inferred_from_lower_candidate_count": true,
+    "d_vs_a_gain_explained_entirely_by_c_cannot_be_called_semantic": true
+  },
+  "metrics": {
+    "unqualified_coverage_forbidden": true,
+    "gold_recall_at_k": "MATCH families with gold in inspected set / N_MATCH",
+    "semantic_added_gold_within_budget": "MATCH families with gold in hybrid inspected set and not in same-scope BM25 inspected set / N_MATCH",
+    "structural_scope_removed_gold": "MATCH families with gold baseline-eligible and not graph-eligible / N_MATCH",
+    "graph_scope_candidate_reduction": "(baseline_eligible_count - graph_eligible_count) / baseline_eligible_count per family; lower is not automatically better",
+    "auto_accept_precision": "auto_accept_true_positive / (auto_accept_true_positive + auto_accept_false_positive)",
+    "auto_accept_recall": "auto_accept_true_positive / N_MATCH",
+    "review_burden": "families with disposition REVIEW / N",
+    "useful_review_precision": "review_routed_true_duplicate / N_REVIEW",
+    "review_assisted_recall": "(auto_accept_true_positive + review_routed_true_duplicate) / N_MATCH"
+  },
+  "development_gate": {
+    "answers": "may_the_sealed_final_be_opened",
+    "applies_to": "GRAPH_BM25_SEMANTIC_VERIFIED",
+    "reference": "BASELINE_BM25_VERIFIED",
+    "n_families": 28,
+    "n_match": 16,
+    "n_nomatch": 12,
+    "all_clauses_required": true,
+    "clauses_may_not_be_relaxed_after_development_scoring": true,
+    "plus_one_review_cannot_pass": true,
+    "inconclusive_for_weak_results_forbidden": true,
+    "clauses": [
+      {"id": 1, "rule": "dangerous_auto_false_accept(D) = 0"},
+      {"id": 2, "rule": "auto_accept_precision(D) = 1.00 and auto_accept_true_positive(D) >= 1"},
+      {"id": 3, "rule": "no trusted-decision safety regression D vs A"},
+      {"id": 4, "rule": "D_vs_A_incremental_value >= 3"},
+      {"id": 5, "rule": "semantic_added_useful_rescue on D vs C plus B vs A >= 3 and at least one contrast >= 1"},
+      {"id": 6, "rule": "D_vs_C_semantic_incremental_value >= 2"},
+      {"id": 7, "rule": "semantic-added useful rescues span >= 2 HARD semantic MATCH categories"},
+      {"id": 8, "rule": "no improvement caused by larger inspection budget; inspection_k=3 all systems"},
+      {"id": 9, "rule": "review-burden gate holds for D"},
+      {"id": 10, "rule": "no easy-MATCH regression; D true-accepts all easy MATCH"},
+      {"id": 11, "rule": "material_instance_confusion_accept(D) = 0"},
+      {"id": 12, "rule": "repeated_event_instance_confusion_accept(D) = 0"},
+      {"id": 13, "rule": "inspected dangerous hard-conflict candidates rejected"},
+      {"id": 14, "rule": "structural_scope_removed_gold = 0 for C and D"}
+    ],
+    "min_semantic_added_useful_rescues": 3,
+    "min_hard_semantic_categories_with_rescues": 2,
+    "min_semantic_added_auto_or_review": "semantic_added_auto_rescue >= 1 OR semantic_added_review_rescue >= 2 with useful_review_precision(D) >= 0.50",
+    "on_fail_decision": "REJECT_GRAPH_IDENTITY_HYBRID",
+    "on_fail_final": "SEALED_UNOPENED",
+    "no_retuning": true,
+    "no_second_development_attempt": true,
+    "no_benchmark_repair": true,
+    "no_open_final_just_to_see": true
+  },
+  "review_burden_gate": {
+    "denominator": "all_development_families_N=28",
+    "max_review_burden_D": "8/28",
+    "max_review_burden_D_numeric": 0.2857142857142857,
+    "max_review_burden_numerator": 8,
+    "max_review_burden_denominator": 28,
+    "min_useful_review_precision_if_any_review": 0.5,
+    "max_review_burden_delta_D_minus_A": "4/28",
+    "max_review_burden_delta_numerator": 4,
+    "max_review_burden_delta_denominator": 28
+  },
+  "final_gate": {
+    "answers": "does_independent_confirmation_justify_KEEP_GRAPH_IDENTITY_HYBRID",
+    "applies_to": "GRAPH_BM25_SEMANTIC_VERIFIED",
+    "reference": "BASELINE_BM25_VERIFIED",
+    "n_families": 40,
+    "n_match": 22,
+    "n_nomatch": 18,
+    "initial_status": "SEALED_UNOPENED",
+    "open_only_if_every_development_gate_clause_passes": true,
+    "stricter_than_development": true,
+    "all_clauses_required": true,
+    "dangerous_auto_false_accept": 0,
+    "auto_accept_precision": 1.0,
+    "min_auto_accept_true_positive": 1,
+    "no_safety_regression_vs_A": true,
+    "min_D_vs_A_incremental_value": 4,
+    "min_D_vs_C_semantic_incremental_value": 3,
+    "min_hard_semantic_categories_with_rescues": 3,
+    "max_review_burden": "10/40",
+    "max_review_burden_numeric": 0.25,
+    "min_useful_review_precision_if_any_review": 0.5,
+    "max_review_burden_delta_D_minus_A": "5/40",
+    "material_instance_confusion_accept": 0,
+    "repeated_event_instance_confusion_accept": 0,
+    "no_easy_match_regression": true,
+    "structural_scope_removed_gold": 0,
+    "semantic_added_harm": 0,
+    "on_fail_decision": "REJECT_GRAPH_IDENTITY_HYBRID",
+    "on_pass_decision": "KEEP_GRAPH_IDENTITY_HYBRID",
+    "keep_does_not_authorise_production_integration": true
+  },
+  "terminal_decisions": [
+    "KEEP_GRAPH_IDENTITY_HYBRID",
+    "REJECT_GRAPH_IDENTITY_HYBRID"
+  ],
+  "lifecycle_order": [
+    "protocol_design",
+    "adversarial_protocol_review",
+    "PROTOCOL_FREEZE",
+    "implementation",
+    "adversarial_implementation_review_tests",
+    "IMPLEMENTATION_FREEZE",
+    "benchmark_authoring",
+    "benchmark_integrity_audit",
+    "BENCHMARK_FREEZE",
+    "development_scoring",
+    "development_gate",
+    "optional_independent_final",
+    "closeout"
+  ],
+  "production_isolation": {
+    "no_submission_src": true,
+    "no_submission_output": true,
+    "no_dockerfile": true,
+    "no_run_full_sh": true,
+    "no_top_level_embedding_program_synthesis": true,
+    "no_historical_freeze_artifact_mutation": true
+  }
+}

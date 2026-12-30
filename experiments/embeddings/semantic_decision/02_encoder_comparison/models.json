@@ -1,0 +1,54 @@
+{
+  "experiment_id": "embedding-v2",
+  "status": "screening",
+  "pinned_before_any_v2_model_run": true,
+  "qwen_instruction_frozen_before_comparative_results": true,
+  "qwen_instruction_file": "qwen_instruction.txt",
+  "candidates": {
+    "e5_small": {
+      "role": "control",
+      "model_id": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "tokenizer_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "format_kind": "e5_query_prefix",
+      "prefix": "query: ",
+      "instruction": null,
+      "pooling_strategy": "mean",
+      "normalization_strategy": "l2",
+      "expected_dimension": 384,
+      "max_input_length": 512,
+      "tokenizer_padding_side": "right",
+      "source": "Hugging Face model card, classification/symmetric-features rule: use query: prefix"
+    },
+    "e5_base": {
+      "role": "capacity_control",
+      "model_id": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "tokenizer_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "format_kind": "e5_query_prefix",
+      "prefix": "query: ",
+      "instruction": null,
+      "pooling_strategy": "mean",
+      "normalization_strategy": "l2",
+      "expected_dimension": 768,
+      "max_input_length": 512,
+      "tokenizer_padding_side": "right",
+      "source": "Hugging Face model card, same classification-feature prefix as e5-small"
+    },
+    "qwen3_06b": {
+      "role": "different_modern_architecture",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "format_kind": "qwen_instruct_query",
+      "prefix": null,
+      "instruction_file": "qwen_instruction.txt",
+      "pooling_strategy": "last_token",
+      "normalization_strategy": "l2",
+      "expected_dimension": 1024,
+      "max_input_length": 8192,
+      "tokenizer_padding_side": "left",
+      "source": "Hugging Face model card transformers usage: Instruct: {task}\\nQuery:{query}; last-token pool; L2"
+    }
+  }
+}

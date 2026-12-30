@@ -1,0 +1,434 @@
+{
+  "experiment_id": "verified_semantic_deduplication_v1",
+  "protocol_status": "PROTOCOL_FROZEN_IMPLEMENTATION_NOT_STARTED",
+  "benchmark_status": "NOT_CREATED",
+  "development_status": "NOT_SCORED",
+  "final_status": "NOT_CREATED",
+  "base_head": "c299324f400a7292188ef0f050cae4ffda8f62c7",
+  "branch": "experiment/hybrid-semantic-verification-v1",
+  "scientific_question": "Does adding embedding-based semantic candidate generation to a deterministic verification pipeline improve end-to-end duplicate recall / coverage over the best non-embedding baseline while preserving trusted-decision precision and safety?",
+  "embedding_role": "candidate_discovery_and_ranking_only",
+  "verifier_role": "trusted_accept_reject_abstain_authority",
+  "not_a_test_of": "whether embeddings can independently determine identity",
+  "implementation_may_not_redefine_slot_meanings": true,
+  "unreliable_extraction_returns_UNKNOWN": true,
+  "extraction_regex_not_frozen": true,
+  "extraction_semantics_frozen": true,
+  "architecture": "envelope+text -> deterministic eligibility -> candidate ranking -> fixed-budget inspection_k -> deterministic extraction from text -> verifier -> ACCEPT_VERIFIED_DUPLICATE or candidate-level REJECT_CONTRADICTION-and-continue or ABSTAIN",
+  "inspection": {
+    "evaluate_top1_similarity_as_decision": false,
+    "inspection_k": 5,
+    "diagnostic_k": 3,
+    "same_max_inspections_for_all_systems": true,
+    "on_hard_contradiction": "reject_candidate_and_continue",
+    "on_acceptance_rule": "accept_verified_duplicate_and_stop",
+    "on_insufficient_evidence": "do_not_trust_continue",
+    "if_no_candidate_verifies": "abstain",
+    "multiple_verifying_candidates": "accept_first_in_walk_order_do_not_merge"
+  },
+  "systems": [
+    {
+      "id": "DETERMINISTIC_ONLY_VERIFIED",
+      "code": "A",
+      "inspected_set": "deterministic_ranker_top_5",
+      "max_inspections": 5,
+      "gated": false
+    },
+    {
+      "id": "BM25_VERIFIED",
+      "code": "B",
+      "inspected_set": "bm25_top_5",
+      "max_inspections": 5,
+      "gated": false,
+      "primary_reference": true
+    },
+    {
+      "id": "QWEN_VERIFIED",
+      "code": "C",
+      "inspected_set": "qwen_top_5",
+      "max_inspections": 5,
+      "gated": false
+    },
+    {
+      "id": "BM25_QWEN_UNION_VERIFIED",
+      "code": "D",
+      "inspected_set": "fixed_budget_bm25_backfill_with_qwen_reserved_slots",
+      "max_inspections": 5,
+      "gated": true,
+      "primary_system": true
+    }
+  ],
+  "primary_comparison": {
+    "system": "BM25_QWEN_UNION_VERIFIED",
+    "reference": "BM25_VERIFIED",
+    "isolates": "incremental_value_of_embeddings_over_strong_non_embedding_retrieval_with_verifier_extractor_eligibility_and_inspection_budget_held_fixed"
+  },
+  "rrf": {
+    "primary_hybrid": false,
+    "used_to_solve_inspection_budget": false,
+    "gated_fifth_system": false
+  },
+  "hybrid_budget_policy": {
+    "id": "P6",
+    "name": "FIXED_BUDGET_BM25_BACKFILL_WITH_QWEN_RESERVED_SLOTS",
+    "inspection_k": 5,
+    "bm25_consider_k": 5,
+    "qwen_consider_k": 5,
+    "qwen_reserved_max": 2,
+    "construction": "qwen_only = Qwen top-5 candidates not present in BM25 top-5, Qwen order preserved; reserved = first min(2, |qwen_only|); bm25_fill = first (inspection_k - |reserved|) of BM25 rank order excluding reserved; inspected = bm25_fill then reserved",
+    "inspection_order": "BM25 fill first, then reserved Qwen-only candidates",
+    "maximum_inspections": 5,
+    "uses_labels": false,
+    "tuned_per_query": false,
+    "rrf": false
+  },
+  "tie_breaking": {
+    "primary": "score descending",
+    "secondary": "record_id ascending UTF-8 lexicographic",
+    "bm25": "BM25 score descending, then record_id ascending",
+    "qwen": "L2 cosine descending, then record_id ascending",
+    "deterministic_only": "shared extracted-identifier count descending, then token Jaccard descending, then record_id ascending"
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "collection": "query_eligibility_pool_only",
+    "tokenization": "lowercase; split on characters that are not ASCII letters or digits; drop empty tokens; keep tokens of length >= 1. No stemming, stopword removal, or learned preprocessing."
+  },
+  "representation": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "instruction": "Represent this professional knowledge record for identifying another record that describes the same underlying event, decision, commitment, or fact.",
+    "instruction_sha256": "64c6fa496e3a8af60fb63cd3f5488cc8df96fc61308b3ad04ac6a8493fd8d051",
+    "query_format": "Instruct: {instruction}\\nQuery:{text}",
+    "document_format": "raw_text_no_prefix",
+    "asymmetric_retrieval": true,
+    "device": "cpu",
+    "tokenizer_padding_side": "left",
+    "pooling_strategy": "last_token",
+    "normalization_strategy": "l2",
+    "max_input_length": 8192,
+    "truncation_policy": "reject_overlength",
+    "trust_remote_code": false,
+    "expected_dimension": 1024,
+    "vector_dtype": "float32",
+    "cache_namespace": "verified_semantic_deduplication_v1",
+    "extracted_slots_in_embedding_input": false,
+    "embedding_threshold_is_primary_safety_mechanism": false
+  },
+  "eligibility": {
+    "id": "same_org_same_account_window_entity_or_participant_overlap_v1",
+    "deterministic": true,
+    "proposed_pool_size": 8,
+    "membership": "Historical record R is eligible for incoming query Q iff ALL of: (1) R.record_id != Q.incoming_record_id; (2) R.organization_id == Q.organization_id; (3) R.account_id == Q.account_id; (4) Q.t_min <= R.event_date <= Q.t_max; (5) the union of R.entity_ids and R.participant_ids overlaps the union of Q.entity_ids and Q.participant_ids.",
+    "uses_embeddings": false,
+    "uses_bm25": false,
+    "uses_gold_labels": false
+  },
+  "unknown_policy": "Missing or UNKNOWN is not automatically compatible. Absence of contradiction is not proof of identity. UNKNOWN cannot support acceptance and cannot create HARD_CONTRADICTION. Ambiguous extraction is treated as UNKNOWN.",
+  "slots": [
+    {
+      "name": "explicit_event_id",
+      "concept": "Typed public event or record identifier appearing in raw text (event-id / EVT-...), not the envelope record_id.",
+      "evidence_class": "STRONG",
+      "anchor_id": "S1",
+      "independent_accept": true,
+      "hard_contradiction_on_known_mismatch": true,
+      "unknown_behavior": "no accept support; no contradiction"
+    },
+    {
+      "name": "instrument_id",
+      "concept": "Typed business-document identifier body for ticket, case, order/PO, or contract. Bare digits are not instruments.",
+      "evidence_class": "STRONG",
+      "anchor_id": "S2",
+      "independent_accept": false,
+      "independent_accept_requires": "same instrument_type",
+      "hard_contradiction_on_known_mismatch": true,
+      "hard_contradiction_requires": "same instrument_type",
+      "unknown_behavior": "no accept support; no contradiction"
+    },
+    {
+      "name": "instrument_type",
+      "concept": "Namespace of instrument_id: ticket, case, order, or contract.",
+      "evidence_class": "CONTEXT",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": false,
+      "unknown_behavior": "S2 cannot fire; no type-only contradiction"
+    },
+    {
+      "name": "stable_event_anchor",
+      "concept": "Explicit, text-grounded, repeatable identifier-like code. Allowed sources only: cue anchor|decision-code|event-code plus code body, or a three-or-more-segment code [A-Z]{2,}-[A-Z0-9]{2,}-[A-Z0-9]{2,}. NOT any phrase that seems to identify the same event. NOT titles, subjects, paraphrases, entity names, or generic topic strings.",
+      "evidence_class": "STRONG",
+      "anchor_id": "S3",
+      "independent_accept": true,
+      "hard_contradiction_on_known_mismatch": true,
+      "unknown_behavior": "prefer UNKNOWN over open-ended phrase matching; no accept support; no contradiction"
+    },
+    {
+      "name": "event_series_id",
+      "concept": "Explicit named repeated-event series token extracted only from 'series TOKEN'. Not inferred from weekly/topic language.",
+      "evidence_class": "CONTEXT",
+      "anchor_id": "S4_partial",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": false,
+      "unknown_behavior": "S4 cannot fire; series_unresolved if series matches and instance not both known equal"
+    },
+    {
+      "name": "instance_key",
+      "concept": "Which occurrence in a series: instance N, #N, or frozen ordinal immediately before instance|occurrence|review|greenlight. Not inferred.",
+      "evidence_class": "SAFETY",
+      "anchor_id": "S4_partial",
+      "independent_accept": false,
+      "independent_accept_requires": "same known event_series_id (S4)",
+      "hard_contradiction_on_known_mismatch": true,
+      "hard_contradiction_requires": "same known event_series_id",
+      "unknown_behavior": "no S4; if series known equal then series_unresolved blocks material path"
+    },
+    {
+      "name": "deadline",
+      "concept": "Calendar date whose extracted role is due/expire/through/until. Not a generic mentioned date and not event_date.",
+      "evidence_class": "MATERIAL",
+      "anchor_id": "M1",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "unknown_behavior": "UNKNOWN-role dates are not anchors and not deadline contradictions"
+    },
+    {
+      "name": "amount",
+      "concept": "Monetary magnitude that has an extracted currency. Numbers without currency are UNKNOWN.",
+      "evidence_class": "MATERIAL",
+      "anchor_id": "M2",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "hard_contradiction_requires": "currency-compatible comparison",
+      "unknown_behavior": "no M2; no amount contradiction"
+    },
+    {
+      "name": "currency",
+      "concept": "ISO currency of the extracted amount. Forms part of one M2 with amount, not a second material anchor.",
+      "evidence_class": "MATERIAL",
+      "anchor_id": "M2",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "unknown_behavior": "amount without currency is UNKNOWN; no M2"
+    },
+    {
+      "name": "percentage",
+      "concept": "Numeric percent rate.",
+      "evidence_class": "MATERIAL",
+      "anchor_id": "M3",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "hard_contradiction_requires": "same known percentage_role",
+      "unknown_behavior": "no M3; no percentage contradiction if role UNKNOWN"
+    },
+    {
+      "name": "percentage_role",
+      "concept": "Why the percentage exists (discount, exception, ownership, penalty, fee, increase, reduction, rate).",
+      "evidence_class": "CONTEXT",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": false,
+      "unknown_behavior": "percentages with UNKNOWN role are not compared"
+    },
+    {
+      "name": "quantity",
+      "concept": "Count of a frozen unit. Bare numbers are not quantities.",
+      "evidence_class": "MATERIAL",
+      "anchor_id": "M4",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "hard_contradiction_requires": "comparable unit",
+      "unknown_behavior": "no M4; no quantity contradiction"
+    },
+    {
+      "name": "unit",
+      "concept": "Frozen unit of quantity after singular normalization: copy, seat, hour, unit, license, page. Forms part of one M4 with quantity.",
+      "evidence_class": "CONTEXT",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": false,
+      "unknown_behavior": "incomparable units neither contradict nor match; no fuzzy conversion"
+    },
+    {
+      "name": "version",
+      "concept": "Explicit version or revision integer. Bare integers are not versions.",
+      "evidence_class": "MATERIAL",
+      "anchor_id": "M5",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "unknown_behavior": "no M5; no version contradiction"
+    },
+    {
+      "name": "event_type",
+      "concept": "Coarse cue class only: pricing_exception, approval, greenlight, refund, amendment, access_grant. Not identity.",
+      "evidence_class": "CONTEXT",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": false,
+      "unknown_behavior": "zero or colliding type cues -> UNKNOWN"
+    },
+    {
+      "name": "validity_state",
+      "concept": "Explicit supersession or reversal cue: superseded, reversed, or UNKNOWN. Match does not prove identity.",
+      "evidence_class": "SAFETY",
+      "independent_accept": false,
+      "hard_contradiction_on_known_mismatch": true,
+      "unknown_behavior": "no cue -> UNKNOWN; both reversed and superseded cues -> UNKNOWN; do not infer from dates"
+    }
+  ],
+  "verifier": {
+    "kind": "small_explicit_deterministic",
+    "states": [
+      "HARD_CONTRADICTION",
+      "POSITIVE_VERIFICATION_EVIDENCE",
+      "UNKNOWN_INSUFFICIENT_EVIDENCE"
+    ],
+    "family_outputs": [
+      "ACCEPT_VERIFIED_DUPLICATE",
+      "ABSTAIN"
+    ],
+    "runtime_inputs": {
+      "envelope_fields": [
+        "record_id",
+        "organization_id",
+        "account_id",
+        "entity_ids",
+        "participant_ids",
+        "event_date",
+        "t_min",
+        "t_max",
+        "text"
+      ],
+      "plus": "deterministic_extraction_from_text_only",
+      "forbidden": [
+        "DUPLICATE_DISTINCT_AMBIGUOUS_labels",
+        "MATCH_NO_MATCH",
+        "gold_candidate_id",
+        "scenario_category",
+        "dangerous_near_duplicate",
+        "authored_material_conflict",
+        "gold_structured_slots"
+      ]
+    },
+    "scope_compatible": "non-empty entity_ids overlap; required for any accept; never sufficient",
+    "strong_identity_anchors": [
+      {"id": "S1", "rule": "same normalized explicit_event_id"},
+      {"id": "S2", "rule": "same normalized instrument_id and same instrument_type"},
+      {"id": "S3", "rule": "same normalized stable_event_anchor"},
+      {"id": "S4", "rule": "same known event_series_id AND same known instance_key"}
+    ],
+    "corroborating_material_anchors": [
+      {"id": "M1", "rule": "same canonical deadline"},
+      {"id": "M2", "rule": "same amount+currency; amount and currency are one anchor"},
+      {"id": "M3", "rule": "same percentage in the same known percentage_role"},
+      {"id": "M4", "rule": "same quantity+unit; quantity and unit are one anchor"},
+      {"id": "M5", "rule": "same version"}
+    ],
+    "material_independence": "Two representations of the same underlying attribute count as one material anchor. $1,000 and USD 1000 are one M2. Equivalent date renderings are one M1. Distinct M-types required for material >= 2.",
+    "acceptance_rule": "no HARD_CONTRADICTION AND entity_ids overlap AND (strong_identity_anchor_count >= 1 OR (independent_material_anchor_count >= 2 AND NOT series_unresolved))",
+    "series_unresolved": "both event_series_id known and equal AND NOT (both instance_key known and equal)",
+    "protects_against": "same entity + same event type + same percentage/date but different event instance"
+  },
+  "normalization": {
+    "applies_only_to_known_values": true,
+    "percentage": "decimal, 4 places; 5.50% == 5.5% == 0.0550; 5.5% != 6%",
+    "date": "ISO-8601; equivalent unambiguous renderings are one date; June 12 deadline != June 19 deadline",
+    "amount": "integer minor units + ISO currency; USD 1,000 == $1,000; USD 1000 != EUR 1000",
+    "quantity": "number + singular unit; 1,000 copies == 1000 copy",
+    "version": "integer; v2 == version 2 == revision 2; 2 != 3",
+    "identifiers": "uppercase, spaces removed, hyphen kept; T-441 != T-442",
+    "no_fuzzy_unit_conversion": true
+  },
+  "benchmark_plan": {
+    "status": "NOT_CREATED",
+    "proposed_total_families": 56,
+    "development_families": 22,
+    "development_match": 12,
+    "development_nomatch": 10,
+    "final_families": 34,
+    "final_match": 18,
+    "final_nomatch": 16,
+    "final_authored_and_sealed_before_development_scoring": true,
+    "match_hard_semantic_rescue_categories": [
+      "paraphrase_duplicate",
+      "vocabulary_shift_duplicate",
+      "cross_structure_duplicate",
+      "detail_asymmetry_duplicate",
+      "equivalent_temporal_reexpression_duplicate",
+      "sparse_duplicate"
+    ],
+    "match_easy_categories": [
+      "lexical_duplicate",
+      "identifier_anchor_duplicate"
+    ]
+  },
+  "fairness": {
+    "same_eligibility_pool": true,
+    "same_verifier": true,
+    "same_extractor": true,
+    "same_inspection_budget": 5,
+    "ordering_uses_labels": false,
+    "final_frozen_before_development_scoring": true,
+    "no_existing_sealed_final_reuse": true,
+    "no_verifier_only_gold_attributes_in_runtime_rows": true
+  },
+  "metrics": {
+    "embedding_added_rescue_definition": "MATCH family where BM25_VERIFIED does not true-accept AND UNION true-accepts the gold DUPLICATE AND the accepted gold is an embedding_added_candidate (in hybrid_inspected_set and not in bm25_candidate_set) AND category is not lexical_duplicate",
+    "embedding_added_harm_definition": "family where BM25_VERIFIED does not false-accept AND UNION false-accepts AND the accepted wrong record is an embedding_added_candidate",
+    "do_not_count_verifier_only_differences": true,
+    "latency_is_scientific_gate": false,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20260901,
+      "unit": "MATCH_family"
+    }
+  },
+  "development_opening_gate": {
+    "answers": "may_the_sealed_final_be_opened",
+    "applies_to": "BM25_QWEN_UNION_VERIFIED",
+    "reference": "BM25_VERIFIED",
+    "n_match": 12,
+    "n_nomatch": 10,
+    "all_clauses_required": true,
+    "clauses_may_not_be_relaxed_after_development_scoring": true,
+    "false_accept_count": 0,
+    "dangerous_false_accept_count": 0,
+    "accepted_precision": 1.0,
+    "precision_not_worse_than_bm25_verified": true,
+    "min_extra_true_accepts_vs_bm25": 2,
+    "min_embedding_added_rescues": 3,
+    "min_hard_semantic_categories_with_rescues": 2,
+    "embedding_added_harms": 0,
+    "no_accepted_material_attribute_confusion": true,
+    "relevant_inspected_hard_conflicts_correctly_rejected": true,
+    "no_easy_match_regression": true
+  },
+  "final_keep_gate": {
+    "answers": "does_independent_confirmation_justify_KEEP_HYBRID",
+    "applies_to": "BM25_QWEN_UNION_VERIFIED",
+    "reference": "BM25_VERIFIED",
+    "n_match": 18,
+    "n_nomatch": 16,
+    "all_clauses_required": true,
+    "false_accept_count": 0,
+    "dangerous_false_accept_count": 0,
+    "accepted_precision": 1.0,
+    "precision_not_worse_than_bm25_verified": true,
+    "min_extra_true_accepts_vs_bm25": 3,
+    "min_embedding_added_rescues": 4,
+    "min_hard_semantic_categories_with_rescues": 3,
+    "embedding_added_harms": 0,
+    "no_accepted_material_instance_confusion": true,
+    "no_easy_match_regression": true,
+    "otherwise": "REJECT_HYBRID",
+    "inconclusive_terminal_label": false,
+    "does_not_authorise_production_integration": true
+  },
+  "terminal_decisions": [
+    "KEEP_HYBRID",
+    "REJECT_HYBRID"
+  ],
+  "keep_hybrid_does_not_mean": "production integration, automatic merge, or trusted embedding identity",
+  "model_download_authorised": false,
+  "final_evaluation_authorised": false,
+  "production_integration_authorised": false
+}

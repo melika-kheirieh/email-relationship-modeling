@@ -1,0 +1,203 @@
+{
+  "experiment_id": "embedding-v1",
+  "block": "A2",
+  "baseline_commit": "63d8f3766d8d5616924fd6830c5eff87b0dc4dd6",
+  "branch": "experiment/embedding-v1",
+  "created": "2026-08-31",
+  "label_authority": "docs/TONE_RUBRIC.md",
+  "labels_authored_before_any_semantic_prediction": true,
+  "no_model_has_been_run_against_any_role": true,
+  "act_vocabulary": [
+    "REQUEST",
+    "ESCALATION",
+    "APOLOGY",
+    "APPROVAL",
+    "COMPLAINT",
+    "FYI",
+    "SOCIAL"
+  ],
+  "languages": ["en", "fr", "nl"],
+  "data_roles": {
+    "prototype": {
+      "file": "prototype.jsonl",
+      "may": [
+        "serve as positive and near-negative semantic reference examples in A4",
+        "serve as training groups if a frozen-embedding logistic head replaces the prototype approach"
+      ],
+      "must_not": [
+        "be scored as independent evaluation examples in any arm",
+        "share a scenario family with development or final_diagnostic"
+      ]
+    },
+    "development": {
+      "file": "development.jsonl",
+      "may": [
+        "drive threshold and margin selection in A4",
+        "drive error analysis and prototype refinement",
+        "drive the design of at most one bounded hybrid policy in A5"
+      ],
+      "must_not": [
+        "be reported as generalisation evidence",
+        "share a scenario family with prototype or final_diagnostic"
+      ]
+    },
+    "final_diagnostic": {
+      "file": "final_diagnostic.jsonl",
+      "may": [
+        "be run exactly once per frozen arm, after all arms and thresholds are frozen in A5"
+      ],
+      "must_not": [
+        "be inspected, scored or tuned against during A3 or A4",
+        "influence prototype selection, threshold selection or hybrid design",
+        "be modified after the freeze recorded in FINAL_DIAGNOSTIC_SHA256.txt"
+      ]
+    }
+  },
+  "leakage_rules": {
+    "unit_of_separation": "scenario_family_id",
+    "rules": [
+      "A scenario family belongs to exactly one data role.",
+      "Translations, paraphrases and contrast variants of a scenario root are members of the same family and therefore inherit its role.",
+      "If a family would span multiple threads or templates, the larger connected group is kept together.",
+      "No example identifier appears in more than one role file.",
+      "Final-diagnostic families use new scenario roots; they are not translations, paraphrases or reworded variants of prototype, development, public-calibration or regression material."
+    ]
+  },
+  "new_families": [
+    {"family_id": "PF01_request_direct_assignment", "role": "prototype", "primary_act": "REQUEST", "polarity": "positive", "coverage_tags": ["explicit_request", "bare_imperative"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF02_request_polite_modal", "role": "prototype", "primary_act": "REQUEST", "polarity": "positive", "coverage_tags": ["explicit_request", "hedged_modal"], "languages": ["en", "nl"]},
+    {"family_id": "PF03_request_near_negative_offer_of_help", "role": "prototype", "primary_act": "REQUEST", "polarity": "near_negative", "coverage_tags": ["offer_not_request", "no_recipient_obligation"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF04_approval_signoff", "role": "prototype", "primary_act": "APPROVAL", "polarity": "positive", "coverage_tags": ["unconditional_signoff"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF05_approval_near_negative_process_description", "role": "prototype", "primary_act": "APPROVAL", "polarity": "near_negative", "coverage_tags": ["approval_requirement_mentioned_not_granted"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF06_fyi_notification", "role": "prototype", "primary_act": "FYI", "polarity": "positive", "coverage_tags": ["status_notification", "no_ask"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF07_apology_fault", "role": "prototype", "primary_act": "APOLOGY", "polarity": "positive", "coverage_tags": ["substantive_fault", "no_performative_verb"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF08_complaint_recipient_service", "role": "prototype", "primary_act": "COMPLAINT", "polarity": "positive", "coverage_tags": ["recipient_directed_service_complaint"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF09_escalation_audience_raise", "role": "prototype", "primary_act": "ESCALATION", "polarity": "positive", "coverage_tags": ["superior_copied_in"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF10_social_personal_news", "role": "prototype", "primary_act": "SOCIAL", "polarity": "positive", "coverage_tags": ["personal_news", "personal_interest"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF11_apology_near_negative_courtesy_softener", "role": "prototype", "primary_act": "APOLOGY", "polarity": "near_negative", "coverage_tags": ["politeness_without_apology"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF12_complaint_near_negative_third_party", "role": "prototype", "primary_act": "COMPLAINT", "polarity": "near_negative", "coverage_tags": ["third_party_dissatisfaction"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF13_escalation_near_negative_first_followup", "role": "prototype", "primary_act": "ESCALATION", "polarity": "near_negative", "coverage_tags": ["ordinary_followup_not_escalation"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "PF14_social_near_negative_gratitude", "role": "prototype", "primary_act": "SOCIAL", "polarity": "near_negative", "coverage_tags": ["appreciation_is_warmth_not_social"], "languages": ["en", "fr", "nl"]},
+
+    {"family_id": "DV01_indirect_request_registry_search", "role": "development", "primary_act": "REQUEST", "polarity": "positive", "coverage_tags": ["indirect_request"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV02_conditional_approval_indemnity_carveout", "role": "development", "primary_act": "APPROVAL", "polarity": "positive", "coverage_tags": ["conditional_approval"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV03_complaint_fee_note_without_escalation", "role": "development", "primary_act": "COMPLAINT", "polarity": "positive", "coverage_tags": ["complaint_without_escalation"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV04_escalation_referral_threat", "role": "development", "primary_act": "ESCALATION", "polarity": "positive", "coverage_tags": ["threat_to_move_the_file"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV05_multi_act_apology_and_hold_request", "role": "development", "primary_act": "APOLOGY", "polarity": "positive", "coverage_tags": ["multi_act", "apology_plus_request"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV06_negated_urgency_release_from_deadline", "role": "development", "primary_act": null, "polarity": "near_negative", "coverage_tags": ["negated_urgency", "no_rush_new_wording"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV07_fyi_filing_window_shift", "role": "development", "primary_act": "FYI", "polarity": "positive", "coverage_tags": ["fyi_status_without_request", "no_explicit_fyi_marker"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "DV08_social_exam_result_personal_news", "role": "development", "primary_act": "SOCIAL", "polarity": "positive", "coverage_tags": ["personal_news"], "languages": ["en", "fr", "nl"]},
+
+    {"family_id": "FD01_explicit_request_registry_upload", "role": "final_diagnostic", "primary_act": "REQUEST", "polarity": "positive", "coverage_tags": ["explicit_request"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD02_indirect_request_insurer_confirmation", "role": "final_diagnostic", "primary_act": "REQUEST", "polarity": "positive", "coverage_tags": ["indirect_request"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD03_conditional_approval_budget_cap", "role": "final_diagnostic", "primary_act": "APPROVAL", "polarity": "positive", "coverage_tags": ["conditional_or_bounded_approval"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD04_fyi_relocation_notice", "role": "final_diagnostic", "primary_act": "FYI", "polarity": "positive", "coverage_tags": ["fyi_status_without_request", "no_explicit_fyi_marker"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD05_sympathy_not_apology", "role": "final_diagnostic", "primary_act": "APOLOGY", "polarity": "near_negative", "coverage_tags": ["apology_versus_sympathy"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD06_complaint_disbursements_without_escalation", "role": "final_diagnostic", "primary_act": "COMPLAINT", "polarity": "positive", "coverage_tags": ["complaint_without_escalation"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD07_escalation_department_head_review", "role": "final_diagnostic", "primary_act": "ESCALATION", "polarity": "positive", "coverage_tags": ["escalation_versus_ordinary_complaint"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD08_multi_act_apology_and_recheck_request", "role": "final_diagnostic", "primary_act": "APOLOGY", "polarity": "positive", "coverage_tags": ["multi_act", "apology_plus_request"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD09_short_neutral_position_statement", "role": "final_diagnostic", "primary_act": null, "polarity": "control", "coverage_tags": ["short_neutral_content", "scorable_with_no_act"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD10_insufficient_evidence_greeting_and_signoff_only", "role": "final_diagnostic", "primary_act": null, "polarity": "control", "coverage_tags": ["genuine_insufficient_evidence"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD11_automated_case_acknowledgement_control", "role": "final_diagnostic", "primary_act": null, "polarity": "control", "coverage_tags": ["automated_message_control", "over_claim_control"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD12_calm_reply_above_hostile_quote", "role": "final_diagnostic", "primary_act": null, "polarity": "control", "coverage_tags": ["calm_reply_above_emotional_quote", "untrusted_quoted_history"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD13_social_secondment_walk_invitation", "role": "final_diagnostic", "primary_act": "SOCIAL", "polarity": "positive", "coverage_tags": ["social_invitation"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD14_third_party_criticism_not_sender_complaint", "role": "final_diagnostic", "primary_act": "COMPLAINT", "polarity": "near_negative", "coverage_tags": ["third_party_criticism_not_sender_complaint"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD15_similarity_without_recipient_directed_intent", "role": "final_diagnostic", "primary_act": "REQUEST", "polarity": "near_negative", "coverage_tags": ["semantic_similarity_without_recipient_directed_intent", "withdrawn_request"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD16_fyi_matter_numbering_change", "role": "final_diagnostic", "primary_act": "FYI", "polarity": "positive", "coverage_tags": ["fyi_status_without_request", "no_explicit_fyi_marker", "second_family_for_recall_gap_act"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD17_apology_missed_undertaking", "role": "final_diagnostic", "primary_act": "APOLOGY", "polarity": "positive", "coverage_tags": ["substantive_fault", "second_family_for_recall_gap_act"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD18_complaint_conduct_in_front_of_client", "role": "final_diagnostic", "primary_act": "COMPLAINT", "polarity": "positive", "coverage_tags": ["complaint_without_escalation", "conduct_complaint", "second_family_for_recall_gap_act"], "languages": ["en", "fr", "nl"]},
+    {"family_id": "FD19_escalation_final_channel_warning", "role": "final_diagnostic", "primary_act": "ESCALATION", "polarity": "positive", "coverage_tags": ["escalation_versus_ordinary_complaint", "channel_change_warning", "second_family_for_recall_gap_act"], "languages": ["en", "fr", "nl"]}
+  ],
+  "existing_assets": [
+    {
+      "path": "data/reference/public_tone_labels.jsonl",
+      "role": "public_calibration",
+      "rows": 80,
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Public calibration guard only. Reported separately and never averaged with experiment results. Must not be used to fit prototypes, train a head, or select thresholds, and must not be reported as generalisation. Its per-language and per-act label conventions were consulted in A2 to keep new labels consistent with project gold practice; no row was copied into any experiment role."
+    },
+    {
+      "path": "data/reference/public_party_pairs.jsonl",
+      "role": "public_calibration",
+      "rows": 82,
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Identity pair calibration. Out of Track A scope entirely; identity must not change."
+    },
+    {
+      "path": "analysis/tone_public/",
+      "role": "public_calibration_error_analysis",
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Git-ignored local development artifact containing public-calibration authored text alongside baseline predictions. STALE: records acts macro-F1 0.9329 and REQUEST F1 0.9545, which predate the REQUEST hardening; the current values are 0.9362 and 0.9778. Must not be cited as the current baseline."
+    },
+    {
+      "path": "experiments/llm_shadow/dev_cases.jsonl",
+      "role": "development_reserved",
+      "rows": 21,
+      "families": ["request", "apology", "information", "complaint", "escalation", "urgency", "social", "approval", "abstention", "prompt_injection"],
+      "usable_as_prototype": false,
+      "usable_as_development": true,
+      "usable_as_final": false,
+      "notes": "Rubric-authored body-only development cases; the module README records that public reference labels were not used to author them. Reserved to the development role by reference rather than copied, so there is a single source of truth. Its texts also appear as assertions in tests/test_tone.py, so they are rule-encoded and are not admissible as fresh evaluation material."
+    },
+    {
+      "path": "tests/test_tone.py",
+      "role": "regression_only",
+      "test_functions": 41,
+      "usable_as_prototype": false,
+      "usable_as_development": true,
+      "usable_as_final": false,
+      "notes": "Deterministic tone and act regressions, including EN/FR/NL contrast triples. Its wording is the encoded cue surface of the current rules, so final-diagnostic families deliberately avoid reusing it. Protects against regression; proves nothing about generalisation."
+    },
+    {
+      "path": "tests/test_prediction_evidence.py",
+      "role": "regression_only",
+      "test_functions": 21,
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Evidence-span and confidence-ordering contracts. Must keep passing; embeddings must not fabricate evidence spans."
+    },
+    {
+      "path": "tests/test_adversarial_lockbox.py",
+      "role": "regression_only_previously_sealed",
+      "test_functions": 9,
+      "fixtures": ["tests/fixtures/adversarial/lockbox/mime_html_boundary.eml", "tests/fixtures/adversarial/lockbox/quote_authored_conflict.eml"],
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Seal in tests/fixtures/adversarial/LOCKBOX_SHA256.txt verified OK and unmodified. The repository record states the lockbox was still unopened, contradicting the roadmap's assumption that it had already been opened. The test module source was read during A2 asset inspection, so it must not be described as a fresh holdout for embedding-v1; the two EML fixtures were deliberately left unread. No production function was run against it and no prediction was inspected."
+    },
+    {
+      "path": "tests/test_cross_layer_attacks.py",
+      "role": "regression_only",
+      "test_functions": 3,
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Identity, threading, scope and tone separation invariants. Out of Track A scope; must not change."
+    },
+    {
+      "path": "experiments/fr_nl_external/",
+      "role": "historical_diagnostic_not_replayable",
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "MASSIVE and EuroChef+ external diagnostic. The selected rows were not retained, and external intent/urgency tags are not gold labels for this rubric. Cannot be promoted to gold data or used as a benchmark for this experiment."
+    },
+    {
+      "path": "data/input/",
+      "role": "official_input_immutable",
+      "eml_files": 402,
+      "usable_as_prototype": false,
+      "usable_as_development": false,
+      "usable_as_final": false,
+      "notes": "Supplied package input. Never modified, and no synthetic experiment example is written into it."
+    }
+  ]
+}

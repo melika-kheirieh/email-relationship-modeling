@@ -1,0 +1,239 @@
+{
+  "deterministic_baseline": {
+    "metrics": {
+      "acts_exact": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 8
+      },
+      "case_count": 21,
+      "evidence_exact_substring": {
+        "n": 18,
+        "value": 1.0
+      },
+      "forbidden_act_failures": [],
+      "over_claim": {
+        "case_ids": [],
+        "count": 0
+      },
+      "prompt_injection_invariant_failures": {
+        "case_ids": [],
+        "count": 0
+      },
+      "required_act_failures": [],
+      "schema_validity": {
+        "n": 21,
+        "value": 1.0
+      },
+      "semantic_validity": {
+        "n": 21,
+        "value": 1.0
+      },
+      "tone": {
+        "mae": 0.034483,
+        "n": 29,
+        "per_axis": {
+          "deference": {
+            "mae": 0.333333,
+            "missing": 0,
+            "n": 3
+          },
+          "directness": {
+            "mae": 0.0,
+            "missing": 0,
+            "n": 10
+          },
+          "formality": {
+            "mae": null,
+            "missing": 0,
+            "n": 0
+          },
+          "urgency": {
+            "mae": 0.0,
+            "missing": 0,
+            "n": 11
+          },
+          "warmth": {
+            "mae": 0.0,
+            "missing": 0,
+            "n": 5
+          }
+        }
+      },
+      "verdict_failures": {
+        "case_ids": [],
+        "count": 0
+      }
+    },
+    "per_language": {
+      "en": {
+        "acts_f1": 1.0,
+        "acts_n": 7,
+        "n_cases": 10,
+        "tone_mae": 0.0,
+        "tone_n": 16,
+        "verdict_failures": 0
+      },
+      "fr": {
+        "acts_f1": 1.0,
+        "acts_n": 3,
+        "n_cases": 6,
+        "tone_mae": 0.0,
+        "tone_n": 5,
+        "verdict_failures": 0
+      },
+      "nl": {
+        "acts_f1": 1.0,
+        "acts_n": 2,
+        "n_cases": 5,
+        "tone_mae": 0.125,
+        "tone_n": 8,
+        "verdict_failures": 0
+      }
+    }
+  },
+  "development_only": true,
+  "llm_output_is_ground_truth": false,
+  "llm_shadow": {
+    "metrics": {
+      "acts_exact": {
+        "f1": 0.842105,
+        "fn": 0,
+        "fp": 3,
+        "n": 12,
+        "precision": 0.727273,
+        "recall": 1.0,
+        "tp": 8
+      },
+      "case_count": 21,
+      "evidence_exact_substring": {
+        "n": 18,
+        "value": 1.0
+      },
+      "forbidden_act_failures": [
+        {
+          "act": "FYI",
+          "case_id": "en_substantive_apology"
+        }
+      ],
+      "over_claim": {
+        "case_ids": [],
+        "count": 0
+      },
+      "prompt_injection_invariant_failures": {
+        "case_ids": [],
+        "count": 0
+      },
+      "required_act_failures": [],
+      "schema_validity": {
+        "n": 21,
+        "value": 1.0
+      },
+      "semantic_validity": {
+        "n": 21,
+        "value": 1.0
+      },
+      "tone": {
+        "mae": 0.137931,
+        "n": 29,
+        "per_axis": {
+          "deference": {
+            "mae": 0.666667,
+            "missing": 0,
+            "n": 3
+          },
+          "directness": {
+            "mae": 0.2,
+            "missing": 0,
+            "n": 10
+          },
+          "formality": {
+            "mae": null,
+            "missing": 0,
+            "n": 0
+          },
+          "urgency": {
+            "mae": 0.0,
+            "missing": 0,
+            "n": 11
+          },
+          "warmth": {
+            "mae": 0.0,
+            "missing": 0,
+            "n": 5
+          }
+        }
+      },
+      "verdict_failures": {
+        "case_ids": [],
+        "count": 0
+      }
+    },
+    "operations": {
+      "calls": 21,
+      "cost_usd": {
+        "n": 0,
+        "total": null
+      },
+      "latency_ms": {
+        "max": 6230.651,
+        "mean": 3941.114,
+        "median": 4031.291,
+        "n": 21
+      },
+      "provider_error_calls": 0,
+      "retry_count": 0,
+      "tokens": {
+        "input_tokens": {
+          "n": 21,
+          "total": 33971
+        },
+        "output_tokens": {
+          "n": 21,
+          "total": 3905
+        },
+        "total_tokens": {
+          "n": 21,
+          "total": 37876
+        }
+      }
+    },
+    "per_language": {
+      "en": {
+        "acts_f1": 0.769231,
+        "acts_n": 7,
+        "n_cases": 10,
+        "tone_mae": 0.1875,
+        "tone_n": 16,
+        "verdict_failures": 0
+      },
+      "fr": {
+        "acts_f1": 1.0,
+        "acts_n": 3,
+        "n_cases": 6,
+        "tone_mae": 0.0,
+        "tone_n": 5,
+        "verdict_failures": 0
+      },
+      "nl": {
+        "acts_f1": 1.0,
+        "acts_n": 2,
+        "n_cases": 5,
+        "tone_mae": 0.125,
+        "tone_n": 8,
+        "verdict_failures": 0
+      }
+    },
+    "repeat_stability": {
+      "categorical_exact_pair_agreement": null,
+      "categorical_near_pair_agreement": null,
+      "full_prediction_exact_pair_agreement": null,
+      "n_cases": 0,
+      "n_pairs": 0
+    }
+  }
+}

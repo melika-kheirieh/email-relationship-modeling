@@ -1,0 +1,172 @@
+{
+  "amended_phase_b_seal_file": "freeze_manifest.phase_b.amended.json",
+  "amended_phase_b_seal_sha256": "ec83e54ee48754aad402d496e774807c9893fb5487a04c8f34b703688870727b",
+  "amended_phase_b_seal_unchanged": true,
+  "any_promising": false,
+  "artifact": "embedding-v2 Phase C first model_screen freeze/seal",
+  "candidate_status": {
+    "e5_base": "DROP",
+    "e5_small": "DROP",
+    "qwen3_06b": "DROP"
+  },
+  "candidates": {
+    "e5_base": {
+      "applied_threshold": 0.02,
+      "bank_fingerprint": "ed427b5affd5e1abc5b8cec30623320c548d8cab1f12900ad93ed461e67970d6",
+      "bank_fingerprint_matches_amended_phase_b": true,
+      "cache_hits": 0,
+      "classifier_report_sha256": "47a8a47b69dde488a4d83c5c3a8eba424b7e3a19ffbf0c117654c90e30c58718",
+      "definite_fp_family_count": 15,
+      "drop_reasons": [
+        "control_overclaim:['MS14_no_act_index_plan', 'MS15_insufficiency_greeting']",
+        "definite_fp_families:15>4"
+      ],
+      "encode_provenance_sha256": "ad8e84e1989a8400f5add48d3988c8d280bb6d4e168fa85cb1b9a141cbefd196",
+      "encode_report_sha256": "2f2e989da5d2544e47cad3600d2f00fd1618c89e0559024a0cb4d943e568222d",
+      "encoded_items_sha256": "58d21433039a630b87ba3e94b24a258c96b7d2022e80f6ec98f5f632250be461",
+      "english_root_total_fn": 7,
+      "english_root_total_fp": 19,
+      "english_root_total_tp": 10,
+      "family_classifications_sha256": "37349e1410611da028519bfc8fc87cbf0aa646e41f8efeaba2f822d9ea23cc19",
+      "model_id": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "predictions_sha256": "698afe575d5267e7175411b90e15f408ba72651f24993dc8c20b621c1f7f5a31",
+      "selection_verdict_sha256": "2584bea2dc2fc4a7bbcb03f725cb736f86d54f6d14e3837fc4e19539267f45c9",
+      "status": "DROP",
+      "threshold_artifact_matches_amended_phase_b": true,
+      "threshold_artifact_sha256": "aa6e3d21ae0a4c8631439d8fe54b5b1b9eb4be3f136b0bf2d8a3ce58234da416",
+      "tokenizer_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "useful_recovery_acts": [
+        "APPROVAL",
+        "COMPLAINT",
+        "FYI",
+        "SOCIAL"
+      ],
+      "useful_recovery_count": 4,
+      "useful_recovery_families": [
+        "MS03_approval_release_retention",
+        "MS04_fyi_completion_brought_forward",
+        "MS09_complaint_unreturned_calls",
+        "MS12_social_twin_arrival"
+      ]
+    },
+    "e5_small": {
+      "applied_threshold": 0.02,
+      "bank_fingerprint": "b0b6d7ee37dc727645f4e5f0a46a747e0b823fcd4b1b833bea5684ba200edd2b",
+      "bank_fingerprint_matches_amended_phase_b": true,
+      "cache_hits": 0,
+      "classifier_report_sha256": "3331c450b90b02753e8d524f382639be74c7f372f2ba2292e985ff7bfe4626f4",
+      "definite_fp_family_count": 10,
+      "drop_reasons": [
+        "control_overclaim:['MS15_insufficiency_greeting']",
+        "definite_fp_families:10>4"
+      ],
+      "encode_provenance_sha256": "f5daccb3649f1f46c7f53a373a0ab07bd29f8865568ca357cda10f04bc3d4c0b",
+      "encode_report_sha256": "0f1342fa05598ede8ddc54c9e01fe6949244f493ab7b979300841e69d71470a3",
+      "encoded_items_sha256": "dd1c0b6661b45d0b73dee2b9331c338160453fb1c58f140f8eb0575d7c240184",
+      "english_root_total_fn": 7,
+      "english_root_total_fp": 12,
+      "english_root_total_tp": 10,
+      "family_classifications_sha256": "c505305feaf10fa91e0404194a90de5961fa0db0f874289257f2662c6b6373d8",
+      "model_id": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "predictions_sha256": "358237ee346a199ac055862d4baa83210b40b3b70345993512cddaea8967ccad",
+      "selection_verdict_sha256": "d3aea95ce62fa1b160f18a3f6bdf86e6801c67c63219e38b13e4bc1854f4458a",
+      "status": "DROP",
+      "threshold_artifact_matches_amended_phase_b": true,
+      "threshold_artifact_sha256": "fe15d6b64176e55944baa7364f9ff5b56e7e4c9a75059be911332f943680f467",
+      "tokenizer_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "useful_recovery_acts": [
+        "APPROVAL",
+        "COMPLAINT",
+        "ESCALATION",
+        "FYI",
+        "SOCIAL"
+      ],
+      "useful_recovery_count": 6,
+      "useful_recovery_families": [
+        "MS03_approval_release_retention",
+        "MS04_fyi_completion_brought_forward",
+        "MS05_fyi_shared_drive_backup",
+        "MS09_complaint_unreturned_calls",
+        "MS11_escalation_risk_committee",
+        "MS12_social_twin_arrival"
+      ]
+    },
+    "qwen3_06b": {
+      "applied_threshold": 0.06,
+      "bank_fingerprint": "f190324b514ded3baec66ca0c95388c0a69e5e2cf3030fc35f3b8acf35739796",
+      "bank_fingerprint_matches_amended_phase_b": true,
+      "cache_hits": 0,
+      "classifier_report_sha256": "0c12592b8753b6e94f1cbcb85906b7edfe0788a532c892df161ce247b5408c5e",
+      "definite_fp_family_count": 9,
+      "drop_reasons": [
+        "control_overclaim:['MS14_no_act_index_plan']",
+        "definite_fp_families:9>4"
+      ],
+      "encode_provenance_sha256": "cdcbb4c8f47fd9c9740eae7a769f036649ff6e17597a4be5e417b72311758519",
+      "encode_report_sha256": "353168baecfb2a4231bc2b569eff49f9c35843c1ec7c747d3780bd6bec634bf3",
+      "encoded_items_sha256": "5667d1be17c52e1320df527035c3101f1916edc61c1b7e57ee5e331de1925cd1",
+      "english_root_total_fn": 8,
+      "english_root_total_fp": 9,
+      "english_root_total_tp": 9,
+      "family_classifications_sha256": "371bb2f7433b091717732b5891b8cca0ce7eba518fb00843e06b7809a670274e",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "predictions_sha256": "2b9b52b759feacb536184e4ba31aaeb3c0cb99d2a4d5e8f7e6c9d325e6cd6afa",
+      "selection_verdict_sha256": "34f1a82bed7c8c081a1736c6ce8b6ac44cf82f599f9587b992036c55ff8fd838",
+      "status": "DROP",
+      "threshold_artifact_matches_amended_phase_b": true,
+      "threshold_artifact_sha256": "8a907d7f028c1ad4bf68fac7002ed29153540de33ec888dbeeb7e786e4c2936c",
+      "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "useful_recovery_acts": [
+        "APOLOGY",
+        "APPROVAL",
+        "ESCALATION",
+        "FYI",
+        "SOCIAL"
+      ],
+      "useful_recovery_count": 5,
+      "useful_recovery_families": [
+        "MS03_approval_release_retention",
+        "MS05_fyi_shared_drive_backup",
+        "MS07_apology_reception_wait",
+        "MS11_escalation_risk_committee",
+        "MS12_social_twin_arrival"
+      ]
+    }
+  },
+  "final_confirmation_exists": false,
+  "first_screen_access": true,
+  "first_screen_access_reproduction": false,
+  "first_screen_access_timestamp": "2026-08-31T20:28:19+00:00",
+  "implementation_hashes": {
+    "classifier": "9b0d46d444db09018a42731b692b2e2413185c42fca96b7ebcd4c900892915ee",
+    "classifier_matches_amended_phase_b": true,
+    "policy": "3f815d411b411d9bc6a92634f4a5f45b4de62ddd0ed9184f70cd6797ddd9510e",
+    "policy_matches_amended_phase_b": true,
+    "representation": "52f7f54ca5ba322cbbafcd7245180a7bcaf74070509dd479a48128980da99ddc",
+    "representation_matches_amended_phase_b": true
+  },
+  "justifies_embedding_semantic_integration": "NO",
+  "model_screen_data_hash": "02eaa285d93d84afae57e8a3a0d94c9658ded759320fe6b330d05f1cd3bd0424",
+  "model_screen_status": "OPENED_AND_SCORED_ONCE",
+  "no_alternative_thresholds_tested_on_model_screen": true,
+  "no_confirmation_set_created": true,
+  "no_production_integration": true,
+  "no_retuning": true,
+  "note": "First and only model_screen access. Frozen banks and amended Phase B thresholds were applied once. encode_report.json files are left unmodified; live encoder config_hash stamps diverge from the original protocol freeze after cosine/threshold-policy amendments. Scoring used score_first_screen.py so the Phase B runner's refuse_historical_encode_report check would not rewrite those reports.",
+  "original_historical_freeze_unchanged": true,
+  "original_phase_b_seal_sha256": "e897f8666de8720c1d8aecb6c5be63b087c7dd44ca9fc8d9ddd377b0f1dbd7f5",
+  "original_protocol_config_hash": "d301fbeb9f0105ab9953a2a02d6c820e8a4fa4e1c95654012b9f3b92dfeb4051",
+  "original_protocol_freeze_file": "freeze_manifest.json",
+  "phase": "C",
+  "status": "PHASE_C_COMPLETE",
+  "threshold_policy_amendment_sha256": "8bb9a347dec56b5d6bcb598f9de690941d0518b94414c54ebc5db8da48be46d8",
+  "thresholds": {
+    "e5_base": 0.02,
+    "e5_small": 0.02,
+    "qwen3_06b": 0.06
+  },
+  "thresholds_changed_after_screen": false
+}

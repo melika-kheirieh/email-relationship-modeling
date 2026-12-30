@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authored region report",
+  "type": "object",
+  "required": [
+    "message_id",
+    "part_ref",
+    "authored_spans"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_"
+    },
+    "part_ref": {
+      "type": "string"
+    },
+    "authored_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "span_start",
+          "span_end"
+        ],
+        "properties": {
+          "span_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "span_end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "method": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

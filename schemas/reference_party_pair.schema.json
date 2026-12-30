@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference party pair",
+  "type": "object",
+  "required": [
+    "pair_id",
+    "org_id",
+    "left_occurrence_id",
+    "right_occurrence_id",
+    "label"
+  ],
+  "properties": {
+    "pair_id": {
+      "type": "string",
+      "pattern": "^pair_"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "left_occurrence_id": {
+      "type": "string",
+      "pattern": "^occ_"
+    },
+    "right_occurrence_id": {
+      "type": "string",
+      "pattern": "^occ_"
+    },
+    "label": {
+      "enum": [
+        "SAME_PARTY",
+        "DIFFERENT_PARTY",
+        "POSSIBLE_SAME_PARTY"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

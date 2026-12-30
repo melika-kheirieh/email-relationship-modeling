@@ -1,0 +1,19 @@
+# Portability runtime for the embedding experiment image.
+# Torch is installed separately from the official PyTorch CPU index so Linux
+# does not resolve a CUDA 13 wheel. Do not add torch here.
+#
+# Pins match experiments/embeddings/semantic_decision/03_linear_probe/requirements.txt
+# (and 01/02 for the shared encoder stack). Historical experiment requirement
+# files remain the scientific provenance record and are not modified.
+
+scikit-learn==1.6.1
+numpy==2.4.6
+transformers==5.16.1
+huggingface-hub==1.29.0
+tokenizers==0.23.1
+safetensors==0.8.0
+pyyaml==6.0.3
+regex==2026.8.31
+filelock==3.32.4
+packaging==26.3
+tqdm==4.70.0

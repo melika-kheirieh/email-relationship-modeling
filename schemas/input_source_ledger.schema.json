@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source ledger row",
+  "type": "object",
+  "required": [
+    "source_event_id",
+    "message_id",
+    "org_id",
+    "workspace_id",
+    "eml_path",
+    "eml_sha256",
+    "source_system",
+    "mailbox_owner_address",
+    "ingested_at",
+    "schema_version"
+  ],
+  "properties": {
+    "source_event_id": {
+      "type": "string",
+      "pattern": "^event_"
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_[0-9a-f]{16}$"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_"
+    },
+    "eml_path": {
+      "type": "string",
+      "pattern": "^corpus/"
+    },
+    "eml_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_system": {
+      "enum": [
+        "outlook",
+        "gmail",
+        "m365_email"
+      ]
+    },
+    "mailbox_owner_address": {
+      "type": "string"
+    },
+    "ingested_at": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality report",
+  "type": "object",
+  "required": [
+    "input_counts",
+    "output_counts",
+    "coverage",
+    "party_metrics",
+    "tone_metrics",
+    "abstention",
+    "distributions",
+    "separation",
+    "runtime",
+    "configuration_fingerprint",
+    "output_hashes"
+  ],
+  "properties": {
+    "input_counts": {
+      "type": "object"
+    },
+    "output_counts": {
+      "type": "object"
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "party_metrics": {
+      "type": "object"
+    },
+    "tone_metrics": {
+      "type": "object"
+    },
+    "abstention": {
+      "type": "object"
+    },
+    "distributions": {
+      "type": "object"
+    },
+    "separation": {
+      "type": "object",
+      "required": [
+        "tone_used_in_identity_layer",
+        "tone_used_in_access_decisions",
+        "enforcement_note"
+      ],
+      "properties": {
+        "tone_used_in_identity_layer": {
+          "const": false
+        },
+        "tone_used_in_access_decisions": {
+          "const": false
+        },
+        "enforcement_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "runtime": {
+      "type": "object"
+    },
+    "llm_usage": {
+      "type": "object"
+    },
+    "configuration_fingerprint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_hashes": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
